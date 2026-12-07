@@ -7,217 +7,614 @@
 <meta name="theme-color" content="#0b0b0b">
 <meta name="description" content="Hade Ravielle — Website Creator. Explore creative website designs, projects and services.">
 <title>Hade Ravielle | Website Creator</title>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
 <style>
-:root{--bg:#0b0b0b;--panel:#141414;--gold:#d6b46a;--white:#f6f3ec;--muted:#aaa49a;--line:#302a20}
+:root{
+  --bg:#0b0b0b;
+  --panel:#141414;
+  --gold:#d6b46a;
+  --white:#f6f3ec;
+  --muted:#aaa49a;
+  --line:#302a20
+}
+
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--white);font-family:'DM Sans',sans-serif;line-height:1.65}
+body{
+  background:var(--bg);
+  color:var(--white);
+  font-family:'DM Sans',sans-serif;
+  line-height:1.65
+}
+
 a{color:inherit;text-decoration:none}
 button{font:inherit;cursor:pointer}
 .container{width:min(1120px,90%);margin:auto}
-header{position:sticky;top:0;z-index:20;background:#0b0b0bee;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
-nav{height:76px;display:flex;align-items:center;justify-content:space-between}
-.logo{font-family:'Playfair Display',serif;font-size:21px;color:var(--gold)}
-.logo span{display:block;font:10px 'DM Sans';letter-spacing:3px;color:var(--muted);text-transform:uppercase}
-.navlinks{display:flex;gap:25px;font-size:13px;color:#ddd}
+
+header{
+  position:sticky;
+  top:0;
+  z-index:20;
+  background:#0b0b0bee;
+  border-bottom:1px solid var(--line);
+  backdrop-filter:blur(12px)
+}
+
+nav{
+  height:76px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between
+}
+
+.logo{
+  font-family:'Playfair Display',serif;
+  font-size:21px;
+  color:var(--gold)
+}
+
+.logo span{
+  display:block;
+  font:10px 'DM Sans';
+  letter-spacing:3px;
+  color:var(--muted);
+  text-transform:uppercase
+}
+
+.navlinks{
+  display:flex;
+  gap:25px;
+  font-size:13px;
+  color:#ddd
+}
+
 .navlinks a:hover{color:var(--gold)}
-.menu{display:none;background:none;border:0;color:var(--gold);font-size:25px}
-.hero{min-height:650px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:50px;padding:80px 0}
-.eyebrow{color:var(--gold);letter-spacing:4px;text-transform:uppercase;font-size:11px;font-weight:700}
-h1,h2,h3{font-family:'Playfair Display',serif;font-weight:500;line-height:1.15}
-h1{font-size:clamp(46px,7vw,76px);margin:22px 0}
-h1 em{color:var(--gold);font-style:normal}
-.hero p,.section-intro{color:var(--muted);max-width:550px}
-.actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
-.btn{padding:13px 22px;border:1px solid var(--gold);display:inline-block;font-size:13px;transition:.25s}
-.btn.primary{background:var(--gold);color:#111;font-weight:700}
-.btn:hover{background:#f0d18c;color:#111}
-.hero-art{min-height:430px;border:1px solid #57472c;background:radial-gradient(circle at 50% 40%,#4b3820,#17130e 48%,#0d0d0d 75%);display:flex;align-items:center;justify-content:center;text-align:center;padding:35px;position:relative}
-.hero-art:before{content:"";position:absolute;inset:18px;border:1px solid #b18b4c55}
-.hero-art .monogram{font-family:'Playfair Display';font-size:130px;color:#d6b46a;line-height:1}
-.hero-art small{display:block;letter-spacing:5px;color:#d8c59f;font-size:10px;margin-top:18px}
-section{padding:95px 0;scroll-margin-top:75px}
+.menu{
+  display:none;
+  background:none;
+  border:0;
+  color:var(--gold);
+  font-size:25px
+}
+
+.hero{
+  min-height:650px;
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  align-items:center;
+  gap:50px;
+  padding:80px 0
+}
+
+.eyebrow{
+  color:var(--gold);
+  letter-spacing:4px;
+  text-transform:uppercase;
+  font-size:11px;
+  font-weight:700
+}
+
+h1,h2,h3{
+  font-family:'Playfair Display',serif;
+  font-weight:500;
+  line-height:1.15
+}
+
+h1{
+  font-size:clamp(46px,7vw,76px);
+  margin:22px 0
+}
+
+h1 em{
+  color:var(--gold);
+  font-style:normal
+}
+
+.hero p,.section-intro{
+  color:var(--muted);
+  max-width:550px
+}
+
+.actions{
+  display:flex;
+  gap:14px;
+  flex-wrap:wrap;
+  margin-top:30px
+}
+
+.btn{
+  padding:13px 22px;
+  border:1px solid var(--gold);
+  display:inline-block;
+  font-size:13px;
+  transition:.25s
+}
+
+.btn.primary{
+  background:var(--gold);
+  color:#111;
+  font-weight:700
+}
+
+.btn:hover{
+  background:#f0d18c;
+  color:#111
+}
+
+.hero-art{
+  min-height:430px;
+  border:1px solid #57472c;
+  background:radial-gradient(circle at 50% 40%,#4b3820,#17130e 48%,#0d0d0d 75%);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:35px;
+  position:relative
+}
+
+.hero-art:before{
+  content:"";
+  position:absolute;
+  inset:18px;
+  border:1px solid #b18b4c55
+}
+
+.hero-art .monogram{
+  font-family:'Playfair Display';
+  font-size:130px;
+  color:#d6b46a;
+  line-height:1
+}
+
+/* PROFILE PHOTO REPLACEMENT */
+.hero-art .profile-container{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  width:100%;
+  position:relative;
+  z-index:2
+}
+
+.hero-art .profile-photo{
+  display:block;
+  width:min(290px,80%);
+  aspect-ratio:1 / 1;
+  height:auto;
+  object-fit:contain;
+  filter:drop-shadow(0 0 18px rgba(214,180,106,.25))
+}
+
+.hero-art .profile-container small{
+  display:block;
+  letter-spacing:5px;
+  color:#d8c59f;
+  font-size:10px;
+  margin-top:18px
+}
+
+section{
+  padding:95px 0;
+  scroll-margin-top:75px
+}
+
 .section-head{margin-bottom:38px}
-.section-head h2{font-size:clamp(34px,5vw,48px);margin:12px 0}
-.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}
-.about-card{padding:38px;border:1px solid var(--line);background:linear-gradient(145deg,#191713,#101010)}
-.about-card .big{font:65px 'Playfair Display';color:var(--gold)}
-.about-card p,.about-copy p{color:var(--muted);margin-top:15px}
-.stats{display:flex;gap:35px;margin-top:28px}
-.stats strong{display:block;color:var(--gold);font:28px 'Playfair Display'}
-.stats span{font-size:11px;color:var(--muted)}
+
+.section-head h2{
+  font-size:clamp(34px,5vw,48px);
+  margin:12px 0
+}
+
+.about-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:55px;
+  align-items:center
+}
+
+.about-card{
+  padding:38px;
+  border:1px solid var(--line);
+  background:linear-gradient(145deg,#191713,#101010)
+}
+
+.about-card .big{
+  font:65px 'Playfair Display';
+  color:var(--gold)
+}
+
+.about-card p,.about-copy p{
+  color:var(--muted);
+  margin-top:15px
+}
+
+.stats{
+  display:flex;
+  gap:35px;
+  margin-top:28px
+}
+
+.stats strong{
+  display:block;
+  color:var(--gold);
+  font:28px 'Playfair Display'
+}
+
+.stats span{
+  font-size:11px;
+  color:var(--muted)
+}
+
 #portfolio{background:#101010}
-.projects{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.project{border:1px solid var(--line);background:var(--panel);cursor:pointer;transition:.25s;overflow:hidden}
-.project:hover{transform:translateY(-6px);border-color:var(--gold)}
-.project-image{height:205px;display:grid;place-items:center;text-align:center;padding:20px;background:linear-gradient(135deg,#302719,#121212)}
-.project-image span{font:32px 'Playfair Display';color:var(--gold)}
-.project-image small{display:block;color:#c4b99f;font-size:10px;letter-spacing:3px}
+
+.projects{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:22px
+}
+
+.project{
+  border:1px solid var(--line);
+  background:var(--panel);
+  cursor:pointer;
+  transition:.25s;
+  overflow:hidden
+}
+
+.project:hover{
+  transform:translateY(-6px);
+  border-color:var(--gold)
+}
+
+.project-image{
+  height:205px;
+  display:grid;
+  place-items:center;
+  text-align:center;
+  padding:20px;
+  background:linear-gradient(135deg,#302719,#121212)
+}
+
+.project-image span{
+  font:32px 'Playfair Display';
+  color:var(--gold)
+}
+
+.project-image small{
+  display:block;
+  color:#c4b99f;
+  font-size:10px;
+  letter-spacing:3px
+}
+
 .project-info{padding:21px}
 .project-info h3{font-size:22px}
-.project-info p{font-size:13px;color:var(--muted);margin:8px 0 14px}
-.view{color:var(--gold);font-size:12px}
-.note{font-size:12px;color:var(--muted);margin-top:20px}
-.services{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.service{padding:28px;border:1px solid var(--line);background:#111}
-.service .number{color:var(--gold);font-size:12px}
-.service h3{font-size:23px;margin:17px 0 10px}
-.service p{font-size:13px;color:var(--muted)}
+
+.project-info p{
+  font-size:13px;
+  color:var(--muted);
+  margin:8px 0 14px
+}
+
+.view{
+  color:var(--gold);
+  font-size:12px
+}
+
+.note{
+  font-size:12px;
+  color:var(--muted);
+  margin-top:20px
+}
+
+.services{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px
+}
+
+.service{
+  padding:28px;
+  border:1px solid var(--line);
+  background:#111
+}
+
+.service .number{
+  color:var(--gold);
+  font-size:12px
+}
+
+.service h3{
+  font-size:23px;
+  margin:17px 0 10px
+}
+
+.service p{
+  font-size:13px;
+  color:var(--muted)
+}
+
 #reviews{background:#101010}
-.review-layout{display:grid;grid-template-columns:1fr 1fr;gap:35px}
-.review-card,.review-form{padding:30px;border:1px solid var(--line);background:#151515}
-.review-card h3,.review-form h3{font-size:25px;margin-bottom:15px}
-.stars{color:var(--gold);letter-spacing:4px}
-.review-form label{display:block;font-size:12px;color:var(--muted);margin:15px 0 6px}
-.review-form input,.review-form textarea{width:100%;padding:12px;background:#0c0c0c;border:1px solid #39332a;color:white;font:inherit}
-.review-form textarea{min-height:100px;resize:vertical}
+
+.review-layout{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:35px
+}
+
+.review-card,.review-form{
+  padding:30px;
+  border:1px solid var(--line);
+  background:#151515
+}
+
+.review-card h3,.review-form h3{
+  font-size:25px;
+  margin-bottom:15px
+}
+
+.stars{
+  color:var(--gold);
+  letter-spacing:4px
+}
+
+.review-form label{
+  display:block;
+  font-size:12px;
+  color:var(--muted);
+  margin:15px 0 6px
+}
+
+.review-form input,.review-form textarea{
+  width:100%;
+  padding:12px;
+  background:#0c0c0c;
+  border:1px solid #39332a;
+  color:white;
+  font:inherit
+}
+
+.review-form textarea{
+  min-height:100px;
+  resize:vertical
+}
+
 .rating{display:flex;gap:8px}
-.rating button{border:0;background:none;color:#554c3c;font-size:27px}
+
+.rating button{
+  border:0;
+  background:none;
+  color:#554c3c;
+  font-size:27px
+}
+
 .rating button.active{color:var(--gold)}
-.review-form button.submit{margin-top:18px;background:var(--gold);color:#111;border:0;padding:13px 20px;font-weight:700}
-.review-list{display:grid;gap:14px;margin-top:20px}
-.review-item{border-top:1px solid var(--line);padding-top:15px}
-.review-item p{color:var(--muted);font-size:13px}
-.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:35px}
-.contact-links{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:25px}
-.contact-link{border:1px solid var(--line);padding:16px;color:var(--gold);font-size:13px}
-.contact-link:hover{border-color:var(--gold);background:#17130d}
-footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:12px}
-footer .container{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-.modal{display:none;position:fixed;inset:0;z-index:50;background:#000d;overflow:auto;padding:30px}
-.modal.open{display:grid;place-items:center}
-.modal-content{width:min(650px,100%);background:#151515;border:1px solid var(--gold);padding:35px;position:relative}
-.modal-content h2{font-size:34px;margin:12px 0}
-.modal-content p,.modal-content li{color:var(--muted);margin:10px 0}
+
+.review-form button.submit{
+  margin-top:18px;
+  background:var(--gold);
+  color:#111;
+  border:0;
+  padding:13px 20px;
+  font-weight:700
+}
+
+.review-list{
+  display:grid;
+  gap:14px;
+  margin-top:20px
+}
+
+.review-item{
+  border-top:1px solid var(--line);
+  padding-top:15px
+}
+
+.review-item p{
+  color:var(--muted);
+  font-size:13px
+}
+
+.contact-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:35px
+}
+
+.contact-links{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  margin-top:25px
+}
+
+.contact-link{
+  border:1px solid var(--line);
+  padding:16px;
+  color:var(--gold);
+  font-size:13px
+}
+
+.contact-link:hover{
+  border-color:var(--gold);
+  background:#17130d
+}
+
+footer{
+  border-top:1px solid var(--line);
+  padding:30px 0;
+  color:var(--muted);
+  font-size:12px
+}
+
+footer .container{
+  display:flex;
+  justify-content:space-between;
+  gap:20px;
+  flex-wrap:wrap
+}
+
+.modal{
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:50;
+  background:#000d;
+  overflow:auto;
+  padding:30px
+}
+
+.modal.open{
+  display:grid;
+  place-items:center
+}
+
+.modal-content{
+  width:min(650px,100%);
+  background:#151515;
+  border:1px solid var(--gold);
+  padding:35px;
+  position:relative
+}
+
+.modal-content h2{
+  font-size:34px;
+  margin:12px 0
+}
+
+.modal-content p,.modal-content li{
+  color:var(--muted);
+  margin:10px 0
+}
+
 .modal-content ul{padding-left:20px}
-.close{position:absolute;right:18px;top:12px;background:none;border:0;color:var(--gold);font-size:28px}
+
+.close{
+  position:absolute;
+  right:18px;
+  top:12px;
+  background:none;
+  border:0;
+  color:var(--gold);
+  font-size:28px
+}
+
 @media(max-width:800px){
- .hero{grid-template-columns:1fr;padding:65px 0}
- .hero-art{min-height:300px}
- .about-grid,.review-layout,.contact-grid{grid-template-columns:1fr}
- .projects,.services{grid-template-columns:1fr 1fr}
- .navlinks{display:none;position:absolute;top:76px;left:0;right:0;background:#101010;padding:25px;flex-direction:column}
- .navlinks.show{display:flex}
- .menu{display:block}
-}
-@media(max-width:520px){.projects,.services{grid-template-columns:1fr}.stats{gap:20px}.hero-art .monogram{font-size:100px}section{padding:70px 0}}
-
-/* MOBILE RESPONSIVE IMPROVEMENTS */
-@media screen and (max-width: 900px) {
-  .container {
-    width: 90%;
+  .hero{
+    grid-template-columns:1fr;
+    padding:65px 0
   }
 
-  nav {
-    height: 70px;
+  .hero-art{min-height:300px}
+
+  .about-grid,.review-layout,.contact-grid{
+    grid-template-columns:1fr
   }
 
-  .navlinks {
-    display: none;
-    position: absolute;
-    top: 70px;
-    left: 0;
-    right: 0;
-    padding: 24px 5%;
-    background: #101010;
-    flex-direction: column;
-    gap: 20px;
-    border-bottom: 1px solid var(--gold);
+  .projects,.services{
+    grid-template-columns:1fr 1fr
   }
 
-  .navlinks.show {
-    display: flex;
+  .navlinks{
+    display:none;
+    position:absolute;
+    top:76px;
+    left:0;
+    right:0;
+    background:#101010;
+    padding:25px;
+    flex-direction:column
   }
 
-  .menu {
-    display: block;
-  }
-
-  .hero {
-    grid-template-columns: 1fr;
-    min-height: auto;
-    padding: 65px 0;
-    gap: 35px;
-  }
-
-  .hero-art {
-    min-height: 260px;
-  }
-
-  .hero-art .monogram {
-    font-size: 100px;
-  }
-
-  .about-grid,
-  .review-layout,
-  .contact-grid {
-    grid-template-columns: 1fr;
-    gap: 30px;
-  }
-
-  .projects,
-  .services {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  section {
-    padding: 65px 0;
-  }
+  .navlinks.show{display:flex}
+  .menu{display:block}
 }
 
-@media screen and (max-width: 550px) {
-  h1 {
-    font-size: 45px;
-  }
-
-  .section-head h2 {
-    font-size: 36px;
-  }
-
-  .projects,
-  .services {
-    grid-template-columns: 1fr;
-  }
-
-  .project-image {
-    height: 220px;
-  }
-
-  .about-card {
-    padding: 25px;
-  }
-
-  .stats {
-    flex-wrap: wrap;
-  }
-
-  .contact-links {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .actions .btn {
-    text-align: center;
-    flex: 1;
-  }
-
-  .hero-art {
-    min-height: 230px;
-  }
-
-  .modal {
-    padding: 15px;
-  }
-
-  .modal-content {
-    padding: 25px;
-  }
+@media(max-width:520px){
+  .projects,.services{grid-template-columns:1fr}
+  .stats{gap:20px}
+  section{padding:70px 0}
 }
- 
+
+@media screen and (max-width:900px){
+  .container{width:90%}
+
+  nav{height:70px}
+
+  .navlinks{
+    display:none;
+    position:absolute;
+    top:70px;
+    left:0;
+    right:0;
+    padding:24px 5%;
+    background:#101010;
+    flex-direction:column;
+    gap:20px;
+    border-bottom:1px solid var(--gold)
+  }
+
+  .navlinks.show{display:flex}
+  .menu{display:block}
+
+  .hero{
+    grid-template-columns:1fr;
+    min-height:auto;
+    padding:65px 0;
+    gap:35px
+  }
+
+  .hero-art{min-height:260px}
+
+  .about-grid,.review-layout,.contact-grid{
+    grid-template-columns:1fr;
+    gap:30px
+  }
+
+  .projects,.services{
+    grid-template-columns:repeat(2,1fr)
+  }
+
+  section{padding:65px 0}
+}
+
+@media screen and (max-width:550px){
+  h1{font-size:45px}
+
+  .section-head h2{font-size:36px}
+
+  .projects,.services{grid-template-columns:1fr}
+
+  .project-image{height:220px}
+  .about-card{padding:25px}
+  .stats{flex-wrap:wrap}
+
+  .contact-links{grid-template-columns:1fr 1fr}
+
+  .actions .btn{
+    text-align:center;
+    flex:1
+  }
+
+  .hero-art{min-height:230px}
+
+  .hero-art .profile-photo{
+    width:min(230px,78%)
+  }
+
+  .modal{padding:15px}
+  .modal-content{padding:25px}
+}
 </style>
- <link rel="stylesheet" href="premium-redesign.css">
+
+<link rel="stylesheet" href="premium-redesign.css">
 </head>
+
 <body>
 <header>
  <div class="container">
@@ -225,7 +622,12 @@ footer .container{display:flex;justify-content:space-between;gap:20px;flex-wrap:
    <a class="logo" href="#home">HADE RAVIELLE<span>Website Creator</span></a>
    <button class="menu" onclick="document.querySelector('.navlinks').classList.toggle('show')" aria-label="Open menu">☰</button>
    <div class="navlinks">
-    <a href="#home">Home</a><a href="#about">About</a><a href="#portfolio">Portfolio</a><a href="#services">Services</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#portfolio">Portfolio</a>
+    <a href="#services">Services</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#contact">Contact</a>
    </div>
   </nav>
  </div>
@@ -242,113 +644,282 @@ footer .container{display:flex;justify-content:space-between;gap:20px;flex-wrap:
    <a class="btn" href="#portfolio">EXPLORE MY WORK</a>
   </div>
  </div>
- <div class="hero-art"><div><div class="monogram">HR.</div><small>DREAM · DESIGN · DEVELOP</small></div></div>
+
+ <div class="hero-art">
+  <div class="profile-container">
+   <img
+    class="profile-photo"
+    src="profile-photo-feathered.png"
+    alt="Hade Ravielle"
+   >
+   <small>DREAM · DESIGN · DEVELOP</small>
+  </div>
+ </div>
 </section>
 
 <section id="about">
  <div class="container about-grid">
-  <div class="about-card"><div class="eyebrow">A little introduction</div><div class="big">Hello.</div><h2>I'm Hade Ravielle.</h2><p>Website Creator · Designer · Digital Builder</p></div>
-  <div class="about-copy"><div class="eyebrow">About Me</div><div class="section-head"><h2>Design with purpose. Build with passion.</h2></div><p>I enjoy turning ideas into clean, engaging, and useful websites. My goal is to create digital experiences that look beautiful, work smoothly, and make it easy for visitors to connect with your brand.</p><div class="stats"><div><strong>Creative</strong><span>Thoughtful design</span></div><div><strong>Responsive</strong><span>Mobile-friendly builds</span></div></div></div>
+  <div class="about-card">
+   <div class="eyebrow">A little introduction</div>
+   <div class="big">Hello.</div>
+   <h2>I'm Hade Ravielle.</h2>
+   <p>Website Creator · Designer · Digital Builder</p>
+  </div>
+
+  <div class="about-copy">
+   <div class="eyebrow">About Me</div>
+   <div class="section-head">
+    <h2>Design with purpose. Build with passion.</h2>
+   </div>
+   <p>I enjoy turning ideas into clean, engaging, and useful websites. My goal is to create digital experiences that look beautiful, work smoothly, and make it easy for visitors to connect with your brand.</p>
+   <div class="stats">
+    <div><strong>Creative</strong><span>Thoughtful design</span></div>
+    <div><strong>Responsive</strong><span>Mobile-friendly builds</span></div>
+   </div>
+  </div>
  </div>
 </section>
 
 <section id="portfolio">
  <div class="container">
-  <div class="section-head"><div class="eyebrow">Selected work</div><h2>My Portfolio</h2><p class="section-intro">A closer look at the websites I've created. Select a project to explore its details and features.</p></div>
-  <div class="projects">
-   <article class="project" onclick="openProject(0)"><div class="project-image"><div><span>HR.</span><small>AUTHOR PORTFOLIO</small></div></div><div class="project-info"><h3>Author Portfolio</h3><p>A personal author website showcasing writing, identity, and creative work.</p><span class="view">VIEW PROJECT ↗</span></div></article>
-   <article class="project" onclick="openProject(1)"><div class="project-image"><div><span>PROJECT 02</span><small>YOUR NEXT SHOWCASE</small></div></div><div class="project-info"><h3>Project Showcase</h3><p>Replace this sample with details of another website you've created.</p><span class="view">VIEW PROJECT ↗</span></div></article>
-   <article class="project" onclick="openProject(2)"><div class="project-image"><div><span>PROJECT 03</span><small>YOUR NEXT SHOWCASE</small></div></div><div class="project-info"><h3>Creative Website</h3><p>Add another project here and let visitors discover what makes it special.</p><span class="view">VIEW PROJECT ↗</span></div></article>
+  <div class="section-head">
+   <div class="eyebrow">Selected work</div>
+   <h2>My Portfolio</h2>
+   <p class="section-intro">A closer look at the websites I've created. Select a project to explore its details and features.</p>
   </div>
+
+  <div class="projects">
+   <article class="project" onclick="openProject(0)">
+    <div class="project-image">
+     <div><span>HR.</span><small>AUTHOR PORTFOLIO</small></div>
+    </div>
+    <div class="project-info">
+     <h3>Author Portfolio</h3>
+     <p>A personal author website showcasing writing, identity, and creative work.</p>
+     <span class="view">VIEW PROJECT ↗</span>
+    </div>
+   </article>
+
+   <article class="project" onclick="openProject(1)">
+    <div class="project-image">
+     <div><span>PROJECT 02</span><small>YOUR NEXT SHOWCASE</small></div>
+    </div>
+    <div class="project-info">
+     <h3>Project Showcase</h3>
+     <p>Replace this sample with details of another website you've created.</p>
+     <span class="view">VIEW PROJECT ↗</span>
+    </div>
+   </article>
+
+   <article class="project" onclick="openProject(2)">
+    <div class="project-image">
+     <div><span>PROJECT 03</span><small>YOUR NEXT SHOWCASE</small></div>
+    </div>
+    <div class="project-info">
+     <h3>Creative Website</h3>
+     <p>Add another project here and let visitors discover what makes it special.</p>
+     <span class="view">VIEW PROJECT ↗</span>
+    </div>
+   </article>
+  </div>
+
   <p class="note">These are starter portfolio entries. We'll replace the samples with your real projects.</p>
  </div>
 </section>
 
 <section id="services">
  <div class="container">
-  <div class="section-head"><div class="eyebrow">What I can do</div><h2>Services</h2><p class="section-intro">Websites designed around your goals, your audience, and your ideas.</p></div>
+  <div class="section-head">
+   <div class="eyebrow">What I can do</div>
+   <h2>Services</h2>
+   <p class="section-intro">Websites designed around your goals, your audience, and your ideas.</p>
+  </div>
+
   <div class="services">
-   <div class="service"><span class="number">01 / DESIGN</span><h3>Website Design</h3><p>Clean, attractive layouts that reflect your identity and make a strong first impression.</p></div>
-   <div class="service"><span class="number">02 / DEVELOPMENT</span><h3>Website Creation</h3><p>Responsive websites designed to work across phones, tablets, and desktop screens.</p></div>
-   <div class="service"><span class="number">03 / IMPROVEMENT</span><h3>Website Updates</h3><p>Refresh existing pages, improve content presentation, and refine the visitor experience.</p></div>
+   <div class="service">
+    <span class="number">01 / DESIGN</span>
+    <h3>Website Design</h3>
+    <p>Clean, attractive layouts that reflect your identity and make a strong first impression.</p>
+   </div>
+   <div class="service">
+    <span class="number">02 / DEVELOPMENT</span>
+    <h3>Website Creation</h3>
+    <p>Responsive websites designed to work across phones, tablets, and desktop screens.</p>
+   </div>
+   <div class="service">
+    <span class="number">03 / IMPROVEMENT</span>
+    <h3>Website Updates</h3>
+    <p>Refresh existing pages, improve content presentation, and refine the visitor experience.</p>
+   </div>
   </div>
  </div>
 </section>
 
 <section id="reviews">
  <div class="container">
-  <div class="section-head"><div class="eyebrow">Kind words</div><h2>Client Reviews</h2><p class="section-intro">Have we worked together? Share your experience and leave a rating.</p></div>
+  <div class="section-head">
+   <div class="eyebrow">Kind words</div>
+   <h2>Client Reviews</h2>
+   <p class="section-intro">Have we worked together? Share your experience and leave a rating.</p>
+  </div>
+
   <div class="review-layout">
-   <div class="review-card"><h3>What clients say</h3><div class="stars">★★★★★</div><p class="note">Your approved client reviews will appear here.</p><div class="review-list" id="reviewList"><p class="note">No reviews have been submitted yet.</p></div></div>
-   <form class="review-form" onsubmit="submitReview(event)"><h3>Leave a Review</h3><label for="reviewName">Your name</label><input id="reviewName" required maxlength="60" placeholder="Enter your name"><label>Your rating</label><div class="rating" id="rating"><button type="button" data-value="1" aria-label="1 star">★</button><button type="button" data-value="2" aria-label="2 stars">★</button><button type="button" data-value="3" aria-label="3 stars">★</button><button type="button" data-value="4" aria-label="4 stars">★</button><button type="button" data-value="5" aria-label="5 stars">★</button></div><label for="reviewText">Your feedback</label><textarea id="reviewText" required maxlength="600" placeholder="Tell us about your experience..."></textarea><button class="submit" type="submit">SUBMIT REVIEW</button><p class="note">Demo only: reviews are saved in this browser, not published to a shared database yet.</p></form>
+   <div class="review-card">
+    <h3>What clients say</h3>
+    <div class="stars">★★★★★</div>
+    <p class="note">Your approved client reviews will appear here.</p>
+    <div class="review-list" id="reviewList">
+     <p class="note">No reviews have been submitted yet.</p>
+    </div>
+   </div>
+
+   <form class="review-form" onsubmit="submitReview(event)">
+    <h3>Leave a Review</h3>
+
+    <label for="reviewName">Your name</label>
+    <input id="reviewName" required maxlength="60" placeholder="Enter your name">
+
+    <label>Your rating</label>
+    <div class="rating" id="rating">
+     <button type="button" data-value="1" aria-label="1 star">★</button>
+     <button type="button" data-value="2" aria-label="2 stars">★</button>
+     <button type="button" data-value="3" aria-label="3 stars">★</button>
+     <button type="button" data-value="4" aria-label="4 stars">★</button>
+     <button type="button" data-value="5" aria-label="5 stars">★</button>
+    </div>
+
+    <label for="reviewText">Your feedback</label>
+    <textarea id="reviewText" required maxlength="600" placeholder="Tell us about your experience..."></textarea>
+
+    <button class="submit" type="submit">SUBMIT REVIEW</button>
+    <p class="note">Your review will be submitted for approval before appearing publicly.</p>
+   </form>
   </div>
  </div>
 </section>
 
 <section id="contact">
  <div class="container contact-grid">
-  <div><div class="eyebrow">Let's work together</div><h2 style="font-size:48px;margin:15px 0">Have an idea?<br><span style="color:var(--gold)">Let's build it.</span></h2><p class="section-intro">Tell me about your project. Contact me for a website inquiry, a free quotation, or a conversation about your ideas.</p><div class="actions"><a class="btn primary" href="mailto:YOUR_EMAIL_HERE?subject=Website%20Project%20Inquiry">REQUEST A QUOTE</a></div></div>
-  <div><div class="eyebrow">Get in touch</div><h2 style="font-size:30px;margin:12px 0">Connect with me</h2><div class="contact-links">
-   <a class="contact-link" href="mailto:YOUR_EMAIL_HERE">✉ Email ↗</a>
-   <a class="contact-link" href="https://instagram.com/YOUR_USERNAME" target="_blank" rel="noopener">◎ Instagram ↗</a>
-   <a class="contact-link" href="https://facebook.com/YOUR_USERNAME" target="_blank" rel="noopener">f Facebook ↗</a>
-   <a class="contact-link" href="https://t.me/YOUR_USERNAME" target="_blank" rel="noopener">➤ Telegram ↗</a>
-  </div><p class="note">We'll replace the placeholder links with your real contact details later.</p></div>
+  <div>
+   <div class="eyebrow">Let's work together</div>
+   <h2 style="font-size:48px;margin:15px 0">
+    Have an idea?<br>
+    <span style="color:var(--gold)">Let's build it.</span>
+   </h2>
+   <p class="section-intro">Tell me about your project. Contact me for a website inquiry, a free quotation, or a conversation about your ideas.</p>
+   <div class="actions">
+    <a class="btn primary" href="mailto:YOUR_EMAIL_HERE?subject=Website%20Project%20Inquiry">REQUEST A QUOTE</a>
+   </div>
+  </div>
+
+  <div>
+   <div class="eyebrow">Get in touch</div>
+   <h2 style="font-size:30px;margin:12px 0">Connect with me</h2>
+   <div class="contact-links">
+    <a class="contact-link" href="mailto:YOUR_EMAIL_HERE">✉ Email ↗</a>
+    <a class="contact-link" href="https://instagram.com/YOUR_USERNAME" target="_blank" rel="noopener">◎ Instagram ↗</a>
+    <a class="contact-link" href="https://facebook.com/YOUR_USERNAME" target="_blank" rel="noopener">f Facebook ↗</a>
+    <a class="contact-link" href="https://t.me/YOUR_USERNAME" target="_blank" rel="noopener">➤ Telegram ↗</a>
+   </div>
+   <p class="note">We'll replace the placeholder links with your real contact details later.</p>
+  </div>
  </div>
 </section>
 </main>
 
-<footer><div class="container"><span>© <span id="year"></span> Hade Ravielle. All rights reserved.</span><span>DREAM · DESIGN · DEVELOP</span></div></footer>
+<footer>
+ <div class="container">
+  <span>© <span id="year"></span> Hade Ravielle. All rights reserved.</span>
+  <span>DREAM · DESIGN · DEVELOP</span>
+ </div>
+</footer>
 
 <div class="modal" id="projectModal" onclick="if(event.target===this)closeProject()">
- <div class="modal-content"><button class="close" onclick="closeProject()" aria-label="Close">×</button><div class="eyebrow">Project details</div><h2 id="modalTitle">Project</h2><p id="modalDescription"></p><h3>Features</h3><ul id="modalFeatures"></ul><a id="modalLink" class="btn primary" href="#" target="_blank" rel="noopener">VISIT WEBSITE ↗</a></div>
+ <div class="modal-content">
+  <button class="close" onclick="closeProject()" aria-label="Close">×</button>
+  <div class="eyebrow">Project details</div>
+  <h2 id="modalTitle">Project</h2>
+  <p id="modalDescription"></p>
+  <h3>Features</h3>
+  <ul id="modalFeatures"></ul>
+  <a id="modalLink" class="btn primary" href="#" target="_blank" rel="noopener">VISIT WEBSITE ↗</a>
+ </div>
 </div>
 
 <script>
 document.getElementById('year').textContent=new Date().getFullYear();
+
 const projects=[
- {title:"Author Portfolio",description:"A personal author portfolio designed to introduce the author, showcase creative work, and provide clear ways for readers to connect.",features:["Personal introduction and author branding","Responsive layout for mobile and desktop","Social media links and contact section"],url:"https://haderavielle.github.io/portfolio"},
- {title:"Project Showcase",description:"This is a sample project entry. Replace it with a real project description when you're ready.",features:["Add the main website features here","Describe the design and visitor experience","Add a live website link"],url:""},
- {title:"Creative Website",description:"This is another sample entry for a future website project.",features:["Add project features here","Explain what makes the project unique","Add a live website link"],url:""}
+ {
+  title:"Author Portfolio",
+  description:"A personal author portfolio designed to introduce the author, showcase creative work, and provide clear ways for readers to connect.",
+  features:[
+   "Personal introduction and author branding",
+   "Responsive layout for mobile and desktop",
+   "Social media links and contact section"
+  ],
+  url:"https://haderavielle.github.io/portfolio"
+ },
+ {
+  title:"Project Showcase",
+  description:"This is a sample project entry. Replace it with a real project description when you're ready.",
+  features:[
+   "Add the main website features here",
+   "Describe the design and visitor experience",
+   "Add a live website link"
+  ],
+  url:""
+ },
+ {
+  title:"Creative Website",
+  description:"This is another sample entry for a future website project.",
+  features:[
+   "Add project features here",
+   "Explain what makes the project unique",
+   "Add a live website link"
+  ],
+  url:""
+ }
 ];
+
 function openProject(i){
- const p=projects[i];document.getElementById('modalTitle').textContent=p.title;
+ const p=projects[i];
+ document.getElementById('modalTitle').textContent=p.title;
  document.getElementById('modalDescription').textContent=p.description;
  document.getElementById('modalFeatures').innerHTML=p.features.map(x=>'<li>'+x+'</li>').join('');
- const link=document.getElementById('modalLink');link.style.display=p.url?'inline-block':'none';link.href=p.url||'#';
+
+ const link=document.getElementById('modalLink');
+ link.style.display=p.url?'inline-block':'none';
+ link.href=p.url||'#';
+
  document.getElementById('projectModal').classList.add('open');
 }
-function closeProject(){document.getElementById('projectModal').classList.remove('open')}
+
+function closeProject(){
+ document.getElementById('projectModal').classList.remove('open')
+}
+
 let selectedRating=0;
+
 document.querySelectorAll('#rating button').forEach(b=>b.addEventListener('click',()=>{
  selectedRating=Number(b.dataset.value);
  document.querySelectorAll('#rating button').forEach(x=>x.classList.toggle('active',Number(x.dataset.value)<=selectedRating));
 }));
+
 function submitReview(e){
  e.preventDefault();
- if(!selectedRating){alert('Please select a star rating.');return}
- const review={name:document.getElementById('reviewName').value.trim(),rating:selectedRating,text:document.getElementById('reviewText').value.trim()};
- const reviews=JSON.parse(localStorage.getItem('demoReviews')||'[]');reviews.unshift(review);
- localStorage.setItem('demoReviews',JSON.stringify(reviews.slice(0,30)));
- renderReviews();e.target.reset();selectedRating=0;
- document.querySelectorAll('#rating button').forEach(x=>x.classList.remove('active'));
- alert('Thank you! Your demo review has been saved in this browser.');
-}
-function renderReviews(){
- const reviews=JSON.parse(localStorage.getItem('demoReviews')||'[]');
- const list=document.getElementById('reviewList');
- list.innerHTML=reviews.length?reviews.map(r=>'<div class="review-item"><strong>'+escapeText(r.name)+'</strong><div class="stars">'+('★'.repeat(r.rating))+'</div><p>'+escapeText(r.text)+'</p></div>').join(''):'<p class="note">No reviews have been submitted yet.</p>';
-}
-function escapeText(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-renderReviews();
-document.querySelectorAll('.navlinks a').forEach(a=>a.addEventListener('click',()=>document.querySelector('.navlinks').classList.remove('show')));
-</script>
 
- 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supabase-config.js"></script>
- <script src="portfolio-live.js"></script>
- <script src="ratings.js"></script>
-</body>
-                                                                                                                                                                                                                                                                                                                                                                                                                                             </html>
-                                                                                                                                                                                                                                                                                                                                                                                                                                             
+ if(!selectedRating){
+  alert('Please select a star rating.');
+  return
+ }
+
+ const review={
+  name:document.getElementById('reviewName').value.trim(),
+  rating:selectedRating,
+  text:document.getElementById('reviewText').value.trim()
+ };
+
+ const reviews=JSON.parse(localStorage.getItem('demoReviews')||'[]');
+ reviews.unshift(review);
+ localStorage.se                                                                                                                                                                                            
