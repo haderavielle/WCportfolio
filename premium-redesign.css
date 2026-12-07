@@ -570,3 +570,34 @@ footer {
   }
 }
 
+
+/* REPLACE HR MONOGRAM WITH PROFILE PHOTO */
+.hero-art .monogram {
+  font-size: 0 !important;
+  width: min(310px, 75vw);
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  background-image: url("profile-photo-feathered.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  -webkit-mask-image: radial-gradient(
+    circle,
+    #000 48%,
+    rgba(0,0,0,.85) 65%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    circle,
+    #000 48%,
+    rgba(0,0,0,.85) 65%,
+    transparent 100%
+  );
+  box-shadow: 0 0 35px rgba(214,180,106,.22);
+}
+
+.hero-art small {
+  display: none !important;
+}
+
+
