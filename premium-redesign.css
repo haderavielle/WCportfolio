@@ -517,3 +517,56 @@ footer {
   }
 }
 
+
+/* BLACK & GOLD HERO BACKGROUND */
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(8, 8, 8, 0.48),
+      rgba(8, 8, 8, 0.30)
+    ),
+    url("https://www.influenceramerica.com/images/about-hero.png")
+    center 42% / cover no-repeat;
+  opacity: 0.48;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 48%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 48%,
+    transparent 100%
+  );
+}
+
+.hero > div {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-art {
+  position: relative;
+  z-index: 2;
+}
+
+@media (max-width: 800px) {
+  .hero::before {
+    background-position: center;
+    opacity: 0.38;
+  }
+}
+
