@@ -517,30 +517,3 @@ footer {
   }
 }
 
-/* HERO IMAGE UPGRADE */
-.hero-art {
-  background:
-    linear-gradient(
-      rgba(10, 8, 5, 0.22),
-      rgba(10, 8, 5, 0.38)
-    ),
-    url("https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=85")
-    center / cover no-repeat !important;
-  min-height: 470px;
-  border: 1px solid rgba(216,184,117,.65);
-  overflow: hidden;
-}
-
-.hero-art > div {
-  display: none;
-}
-
-.hero-art:after {
-  content: none;
-}
-
-@media (max-width: 800px) {
-  .hero-art {
-    min-height: 280px;
-  }
-}
