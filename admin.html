@@ -1,0 +1,290 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin Dashboard | Hade Ravielle</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101010;color:#eee;font-family:Arial,sans-serif}
+header{padding:22px;background:#171717;border-bottom:1px solid #b99445}
+h1,h2{color:#d5b36a}
+main{max-width:1000px;margin:auto;padding:20px}
+section{background:#191919;padding:20px;border:1px solid #38312a;border-radius:12px;margin:18px 0}
+input,textarea,button{width:100%;padding:12px;margin:7px 0;border-radius:6px;border:1px solid #555;background:#242424;color:white}
+textarea{min-height:90px}
+button{background:#c5a15a;color:#111;border:0;font-weight:bold;cursor:pointer}
+button.danger{background:#8f3434;color:white}
+button.secondary{background:#444;color:white}
+.item{border:1px solid #444;padding:14px;border-radius:8px;margin:12px 0}
+.small{font-size:13px;color:#aaa}
+.hidden{display:none}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.actions button{flex:1;min-width:100px}
+#status{white-space:pre-wrap;color:#e0c27b}
+</style>
+</head>
+<body>
+<header>
+<h1>HADE RAVIELLE</h1>
+<p>Private Admin Dashboard</p>
+</header>
+<main>
+<section id="login">
+<h2>Administrator Login</h2>
+<input id="email" type="email" placeholder="Admin email">
+<input id="password" type="password" placeholder="Password">
+<button onclick="login()">Log In</button>
+<p id="loginMessage" class="small"></p>
+</section>
+
+<div id="dashboard" class="hidden">
+<p id="welcome"></p>
+<button class="secondary" onclick="logout()">Log Out</button>
+
+<section>
+<h2>Manage Projects</h2>
+<input id="projectId" type="hidden">
+<input id="title" placeholder="Project title">
+<input id="slug" placeholder="Project slug (example: my-project)">
+<input id="category" placeholder="Category">
+<textarea id="summary" placeholder="Short summary"></textarea>
+<textarea id="description" placeholder="Full project description"></textarea>
+<input id="features" placeholder="Features, separated by commas">
+<input id="image" placeholder="Project image URL">
+<input id="website" placeholder="Project website URL">
+<label><input id="published" type="checkbox" style="width:auto"> Publish project</label>
+<button onclick="saveProject()">Save Project</button>
+<button class="secondary" onclick="clearProject()">Clear Form</button>
+<div id="projects"></div>
+</section>
+
+<section>
+<h2>Customer Reviews</h2>
+<div id="reviews"></div>
+</section>
+
+<section>
+<h2>Website Settings</h2>
+<input id="displayName" placeholder="Display name">
+<textarea id="bio" placeholder="Biography"></textarea>
+<input id="contactEmail" placeholder="Contact email">
+<input id="instagram" placeholder="Instagram URL">
+<input id="facebook" placeholder="Facebook URL">
+<input id="telegram" placeholder="Telegram URL">
+<button onclick="saveSettings()">Save Website Settings</button>
+</section>
+<p id="status"></p>
+</div>
+</main>
+
+<script>
+const SUPABASE_URL = "https://anphmgdkejoyjdbwkjvy.supabase.co";
+const SUPABASE_KEY = "sb_publishable_srCbNBG3D3-oF8JBUOfnBw_5eXB6Es2";
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const $ = id => document.getElementById(id);
+function message(text){$("status").textContent=text;}
+
+async function login(){
+  $("loginMessage").textContent="Signing in...";
+  const {data,error}=await db.auth.signInWithPassword({
+    email:$("email").value.trim(),
+    password:$("password").value
+  });
+  if(error){$("loginMessage").textContent=error.message;return;}
+  await checkAdmin();
+}
+
+async function checkAdmin(){
+  const {data:{user}}=await db.auth.getUser();
+  if(!user){
+    $("login").classList.remove("hidden");
+    $("dashboard").classList.add("hidden");
+    return;
+  }
+  const {data,error}=await db.rpc("is_admin");
+  if(error || data!==true){
+    $("loginMessage").textContent="This account is not authorized as an administrator.";
+    await db.auth.signOut();
+    return;
+  }
+  $("login").classList.add("hidden");
+  $("dashboard").classList.remove("hidden");
+  $("welcome").textContent="Signed in as "+user.email;
+  await Promise.all([loadProjects(),loadReviews(),loadSettings()]);
+}
+
+async function logout(){
+  await db.auth.signOut();
+  location.reload();
+}
+
+async function loadProjects(){
+  const {data,error}=await db.from("projects").select("*").order("created_at",{ascending:false});
+  if(error){message(error.message);return;}
+  $("projects").innerHTML="";
+  (data||[]).forEach(p=>{
+    const div=document.createElement("div");
+    div.className="item";
+    const heading=document.createElement("strong");
+    heading.textContent=p.title;
+    const info=document.createElement("p");
+    info.className="small";
+    info.textContent=(p.category||"Uncategorized")+" · "+(p.published?"Published":"Unpublished");
+    const edit=document.createElement("button");
+    edit.textContent="Edit";
+    edit.onclick=()=>editProject(p);
+    const toggle=document.createElement("button");
+    toggle.className="secondary";
+    toggle.textContent=p.published?"Unpublish":"Publish";
+    toggle.onclick=()=>toggleProject(p);
+    const del=document.createElement("button");
+    del.className="danger";
+    del.textContent="Delete";
+    del.onclick=()=>deleteProject(p.id);
+    const actions=document.createElement("div");
+    actions.className="actions";
+    actions.append(edit,toggle,del);
+    div.append(heading,info,actions);
+    $("projects").append(div);
+  });
+}
+
+function editProject(p){
+  $("projectId").value=p.id;
+  $("title").value=p.title||"";
+  $("slug").value=p.slug||"";
+  $("category").value=p.category||"";
+  $("summary").value=p.summary||"";
+  $("description").value=p.description||"";
+  $("features").value=(p.features||[]).join(", ");
+  $("image").value=p.image_url||"";
+  $("website").value=p.website_url||"";
+  $("published").checked=!!p.published;
+  window.scrollTo(0,0);
+}
+
+function clearProject(){
+  ["projectId","title","slug","category","summary","description","features","image","website"].forEach(id=>$(id).value="");
+  $("published").checked=false;
+}
+
+async function saveProject(){
+  const title=$("title").value.trim();
+  const slug=$("slug").value.trim();
+  if(!title||!slug){message("Please enter a project title and slug.");return;}
+  const record={
+    title,slug,
+    category:$("category").value.trim(),
+    summary:$("summary").value.trim(),
+    description:$("description").value.trim(),
+    features:$("features").value.split(",").map(x=>x.trim()).filter(Boolean),
+    image_url:$("image").value.trim()||null,
+    website_url:$("website").value.trim()||null,
+    published:$("published").checked
+  };
+  const id=$("projectId").value;
+  const result=id
+    ?await db.from("projects").update(record).eq("id",id)
+    :await db.from("projects").insert(record);
+  if(result.error){message(result.error.message);return;}
+  message("Project saved successfully.");
+  clearProject();
+  await loadProjects();
+}
+
+async function toggleProject(p){
+  const {error}=await db.from("projects").update({published:!p.published}).eq("id",p.id);
+  if(error){message(error.message);return;}
+  await loadProjects();
+}
+
+async function deleteProject(id){
+  if(!confirm("Permanently delete this project?"))return;
+  const {error}=await db.from("projects").delete().eq("id",id);
+  if(error){message(error.message);return;}
+  message("Project deleted.");
+  await loadProjects();
+}
+
+async function loadReviews(){
+  const {data,error}=await db.from("reviews").select("*").order("created_at",{ascending:false});
+  if(error){message(error.message);return;}
+  $("reviews").innerHTML="";
+  (data||[]).forEach(r=>{
+    const div=document.createElement("div");
+    div.className="item";
+    const name=document.createElement("strong");
+    name.textContent=r.customer_name+" · "+"★".repeat(r.rating);
+    const feedback=document.createElement("p");
+    feedback.textContent=r.feedback;
+    const state=document.createElement("p");
+    state.className="small";
+    state.textContent=r.approved?"Approved":"Pending approval";
+    const approve=document.createElement("button");
+    approve.textContent=r.approved?"Unapprove":"Approve";
+    approve.onclick=()=>approveReview(r.id,!r.approved);
+    const del=document.createElement("button");
+    del.className="danger";
+    del.textContent="Delete";
+    del.onclick=()=>deleteReview(r.id);
+    const actions=document.createElement("div");
+    actions.className="actions";
+    actions.append(approve,del);
+    div.append(name,feedback,state,actions);
+    $("reviews").append(div);
+  });
+}
+
+async function approveReview(id,approved){
+  const {error}=await db.from("reviews").update({approved}).eq("id",id);
+  if(error){message(error.message);return;}
+  await loadReviews();
+}
+
+async function deleteReview(id){
+  if(!confirm("Delete this review permanently?"))return;
+  const {error}=await db.from("reviews").delete().eq("id",id);
+  if(error){message(error.message);return;}
+  await loadReviews();
+}
+
+async function loadSettings(){
+  const {data,error}=await db.from("site_settings").select("*").eq("id",1).maybeSingle();
+  if(error){message(error.message);return;}
+  if(!data)return;
+  $("displayName").value=data.display_name||"";
+  $("bio").value=data.biography||"";
+  $("contactEmail").value=data.email||"";
+  $("instagram").value=data.instagram_url||"";
+  $("facebook").value=data.facebook_url||"";
+  $("telegram").value=data.telegram_url||"";
+}
+
+async function saveSettings(){
+  const record={
+    display_name:$("displayName").value.trim(),
+    biography:$("bio").value.trim(),
+    email:$("contactEmail").value.trim(),
+    instagram_url:$("instagram").value.trim(),
+    facebook_url:$("facebook").value.trim(),
+    telegram_url:$("telegram").value.trim()
+  };
+  const {error}=await db.from("site_settings").update(record).eq("id",1);
+  if(error){message(error.message);return;}
+  message("Website settings saved.");
+}
+
+db.auth.onAuthStateChange((_event,session)=>{
+  if(!session){
+    $("login").classList.remove("hidden");
+    $("dashboard").classList.add("hidden");
+  }
+});
+checkAdmin();
+</script>
+</body>
+</html>
