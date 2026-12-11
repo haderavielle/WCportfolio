@@ -601,3 +601,36 @@ footer {
 }
 
 
+/* SCROLLABLE CLIENT REVIEWS */
+.review-list {
+  max-height: 360px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-right: 10px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--gold) #211d17;
+  overscroll-behavior: contain;
+}
+
+.review-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.review-list::-webkit-scrollbar-track {
+  background: #211d17;
+  border-radius: 10px;
+}
+
+.review-list::-webkit-scrollbar-thumb {
+  background: var(--gold);
+  border-radius: 10px;
+}
+
+@media (max-width: 550px) {
+  .review-list {
+    max-height: 300px;
+  }
+}
+
+
+
