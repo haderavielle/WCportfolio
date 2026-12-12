@@ -872,3 +872,21 @@
     transition: none;
   }
 }
+
+/* Remove blue tap highlight around Hex */
+.hex-floating-mascot,
+.hex-floating-mascot *,
+#hex-launcher,
+#hex-launcher * {
+  -webkit-tap-highlight-color: transparent !important;
+  outline: none !important;
+  -webkit-focus-ring-color: transparent !important;
+}
+
+.hex-floating-mascot:focus,
+.hex-floating-mascot:active,
+#hex-launcher:focus,
+#hex-launcher:active {
+  outline: none !important;
+  box-shadow: none !important;
+}
