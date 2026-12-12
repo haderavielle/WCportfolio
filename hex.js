@@ -741,8 +741,10 @@
 
   }
 
-  // Start with the dark theme.
+    // Start with the dark theme.
   setTheme("dark");
 
+  // Start with the waving mascot.
+  setMascot("wave");
+
 })();
-      
