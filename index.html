@@ -330,5 +330,29 @@ document.querySelectorAll('.navlinks a').forEach(a=>a.addEventListener('click',(
 <link rel="stylesheet" href="hex.css">
 <script src="hex.js"></script>
 
+ <script>
+setTimeout(function () {
+  const test = document.createElement("div");
+
+  test.textContent =
+    document.getElementById("hex-launcher")
+      ? "HEX SCRIPT IS RUNNING"
+      : "HEX SCRIPT IS NOT RUNNING";
+
+  test.style.cssText = `
+    position:fixed;
+    top:15px;
+    left:15px;
+    z-index:999999;
+    background:#222;
+    color:white;
+    padding:12px 16px;
+    border-radius:20px;
+    font: bold 13px Arial;
+  `;
+
+  document.body.appendChild(test);
+}, 1500);
+ </script>
  
 </body>                                                                                                                         
