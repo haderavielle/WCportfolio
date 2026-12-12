@@ -1,4 +1,4 @@
-
+HTML
 
 <!DOCTYPE html>
 <html lang="en">
@@ -566,4 +566,103 @@ async function loadHexConversations(){
     return;
   }
 
-  rows.fo
+  ro
+ws.forEach(c=>{
+    const div = document.createElement("div");
+    div.className = "hex-conversation";
+
+    const heading = document.createElement("strong");
+    heading.textContent = "Conversation · "+c.id.slice(0,8);
+
+    const details = document.createElement("p");
+    details.className = "small";
+    details.textContent =
+      "Visitor: "+(c.visitor_id||"Unknown")+
+      "\nStarted: "+(c.started_at?new Date(c.started_at).toLocaleString():"Unknown")+
+      "\nLast message: "+(c.last_message_at?new Date(c.last_message_at).toLocaleString():"Unknown")+
+      "\nConsent: "+(c.consent_given?"Given":"Not recorded");
+
+    const button = document.createElement("button");
+    button.textContent = "Read Conversation";
+    button.onclick = ()=>{
+      document.querySelectorAll(".hex-conversation").forEach(el=>{
+        el.classList.remove("active");
+      });
+      div.classList.add("active");
+      loadHexMessages(c);
+    };
+
+    div.append(heading,details,button);
+    list.append(div);
+  });
+}
+
+async function loadHexMessages(conversation){
+  selectedHexConversationId = conversation.id;
+
+  $("hexSelectedConversation").textContent =
+    "Conversation ID: "+conversation.id;
+
+  $("hexMessageCount").textContent = "Loading messages...";
+  $("hexConversationMessages").textContent = "Loading messages...";
+
+  const {data,error} = await db.from("hex_messages")
+    .select("id,conversation_id,role,content,created_at")
+    .eq("conversation_id",conversation.id)
+    .order("created_at",{ascending:true});
+
+  if(error){
+    $("hexMessageCount").textContent = "Could not load messages.";
+    $("hexConversationMessages").textContent = error.message;
+    message("Hex messages: "+error.message);
+    return;
+  }
+
+  const messages = data||[];
+  const container = $("hexConversationMessages");
+  container.innerHTML = "";
+
+  $("hexMessageCount").textContent =
+    messages.length+" message(s) in this conversation.";
+
+  if(!messages.length){
+    container.textContent = "This conversation has no messages.";
+    return;
+  }
+
+  messages.forEach(m=>{
+    const div = document.createElement("div");
+    div.className = "hex-chat-message "+
+      (m.role==="user"?"hex-chat-user":"hex-chat-assistant");
+
+    const role = document.createElement("strong");
+    role.textContent = m.role==="user"?"Visitor":"Hex";
+
+    const content = document.createElement("div");
+    content.textContent = m.content||"";
+
+    const time = document.createElement("span");
+    time.className = "hex-chat-time";
+    time.textContent = m.created_at
+      ? new Date(m.created_at).toLocaleString()
+      : "";
+
+    div.append(role,content,time);
+    container.append(div);
+  });
+}
+
+/* AUTH STATE */
+
+db.auth.onAuthStateChange((event,session)=>{
+  if(event==="SIGNED_OUT"){
+    $("login").classList.remove("hidden");
+    $("dashboard").classList.add("hidden");
+  }
+});
+
+checkAdmin();
+</script>
+</body>
+</html>
+
