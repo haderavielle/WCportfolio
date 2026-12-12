@@ -53,7 +53,7 @@
   floatingMascot.src = mascotImages.wave;
   floatingMascot.alt = "Hex mascot";
   floatingMascot.setAttribute("role", "button");
-  floatingMascot.setAttribute("tabindex", "0");
+  floatingMascot.setAttribute("tabindex", "-1");
   floatingMascot.setAttribute("aria-label", "Tap Hex for a reaction");
 
   // =========================================
