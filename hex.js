@@ -5,26 +5,54 @@
   // Prevent duplicate Hex widgets.
   if (document.getElementById("hex-launcher")) return;
 
+  // =========================================
+  // CREATE HEX LAUNCHER
+  // =========================================
+
   const launcher = document.createElement("button");
   launcher.id = "hex-launcher";
   launcher.type = "button";
   launcher.textContent = "✦ Ask Hex";
   launcher.setAttribute("aria-label", "Open chat with Hex");
 
+  // =========================================
+  // CREATE CHAT PANEL
+  // =========================================
+
   const panel = document.createElement("section");
   panel.id = "hex-panel";
   panel.setAttribute("aria-label", "Hex assistant");
+  panel.dataset.theme = "dark";
 
   panel.innerHTML = `
     <div class="hex-head">
       <strong>Hex</strong>
+
       <div class="hex-actions">
-        <button type="button" id="hex-theme"
-          aria-label="Toggle appearance">◐</button>
-        <button type="button" id="hex-clear"
-          aria-label="Clear chat">Clear</button>
-        <button type="button" id="hex-close"
-          aria-label="Close chat">×</button>
+
+        <button
+          type="button"
+          id="hex-theme"
+          aria-label="Switch to light mode"
+          title="Switch theme"
+        >
+          <span class="hex-theme-icon hex-sun">☀</span>
+          <span class="hex-theme-icon hex-moon">☾</span>
+          <span class="hex-theme-knob"></span>
+        </button>
+
+        <button
+          type="button"
+          id="hex-clear"
+          aria-label="Clear chat"
+        >Clear</button>
+
+        <button
+          type="button"
+          id="hex-close"
+          aria-label="Close chat"
+        >×</button>
+
       </div>
     </div>
 
@@ -35,28 +63,52 @@
     </div>
 
     <div class="hex-consent" id="hex-consent">
+
       <p>
         Before chatting, please agree that your messages may
         be processed and stored for this conversation.
       </p>
+
       <label>
         <input id="hex-agree" type="checkbox">
         I agree to the privacy notice.
       </label>
-      <button id="hex-start" type="button">Start chatting</button>
+
+      <button id="hex-start" type="button">
+        Start chatting
+      </button>
+
     </div>
 
-    <div class="hex-messages" id="hex-messages" hidden></div>
+    <div
+      class="hex-messages"
+      id="hex-messages"
+      hidden
+    ></div>
 
-    <div class="hex-suggestions" id="hex-suggestions" hidden>
+    <div
+      class="hex-suggestions"
+      id="hex-suggestions"
+      hidden
+    >
       <button type="button">Who is Hade?</button>
       <button type="button">Show me his projects</button>
       <button type="button">What services does he offer?</button>
     </div>
 
-    <div class="hex-error" id="hex-error" role="status"></div>
+    <div
+      class="hex-error"
+      id="hex-error"
+      role="status"
+      aria-live="polite"
+    ></div>
 
-    <form class="hex-form" id="hex-form" hidden>
+    <form
+      class="hex-form"
+      id="hex-form"
+      hidden
+    >
+
       <input
         id="hex-input"
         maxlength="2000"
@@ -65,7 +117,9 @@
         aria-label="Your message"
         required
       >
+
       <button type="submit">Send</button>
+
     </form>
 
     <div class="hex-foot">
@@ -78,6 +132,10 @@
 
   const $ = id => document.getElementById(id);
 
+  // =========================================
+  // SESSION VARIABLES
+  // =========================================
+
   let conversationId = null;
   let sessionToken = null;
   let busy = false;
@@ -86,19 +144,78 @@
   const storageKey = "hex_session_v1";
   const messagesKey = "hex_messages_v1";
 
+  // =========================================
+  // THEME
+  // =========================================
+
+  function setTheme(theme) {
+    const light = theme === "light";
+
+    panel.dataset.theme = light ? "light" : "dark";
+
+    $("hex-theme").setAttribute(
+      "aria-label",
+      light ? "Switch to dark mode" : "Switch to light mode"
+    );
+
+    $("hex-theme").setAttribute(
+      "title",
+      light ? "Switch to dark mode" : "Switch to light mode"
+    );
+  }
+
+  $("hex-theme").addEventListener("click", () => {
+    const nextTheme =
+      panel.dataset.theme === "dark" ? "light" : "dark";
+
+    setTheme(nextTheme);
+  });
+
+  // =========================================
+  // OPEN AND CLOSE PANEL
+  // =========================================
+
+  function openPanel() {
+    panel.classList.add("open");
+    launcher.hidden = true;
+  }
+
+  function closePanel() {
+    panel.classList.remove("open");
+    launcher.hidden = false;
+  }
+
+  launcher.addEventListener("click", openPanel);
+
+  $("hex-close").addEventListener("click", closePanel);
+
+  // =========================================
+  // ERROR HANDLING
+  // =========================================
+
   function showError(message) {
     $("hex-error").textContent = message || "";
   }
 
+  // =========================================
+  // MESSAGE DISPLAY
+  // =========================================
+
   function addMessage(message, sender) {
     const element = document.createElement("div");
+
     element.className = "hex-msg " + sender;
     element.textContent = message;
 
     $("hex-messages").appendChild(element);
+
     $("hex-messages").scrollTop =
       $("hex-messages").scrollHeight;
   }
+
+  // =========================================
+  // SAVE CONVERSATION DISPLAY
+  // =========================================
 
   function saveMessages() {
     try {
@@ -115,6 +232,7 @@
         messagesKey,
         JSON.stringify(messages)
       );
+
     } catch {
       // Storage may be unavailable.
     }
@@ -128,18 +246,25 @@
 
       if (Array.isArray(messages)) {
         messages.forEach(message => {
+
           if (
             typeof message.text === "string" &&
             ["user", "assistant"].includes(message.sender)
           ) {
             addMessage(message.text, message.sender);
           }
+
         });
       }
+
     } catch {
       sessionStorage.removeItem(messagesKey);
     }
   }
+
+  // =========================================
+  // REVEAL CHAT
+  // =========================================
 
   function revealChat(restore = false) {
     $("hex-consent").hidden = true;
@@ -151,18 +276,27 @@
       restoreMessages();
     }
 
-    if (!welcomed && $("hex-messages").children.length === 0) {
+    if (
+      !welcomed &&
+      $("hex-messages").children.length === 0
+    ) {
       addMessage(
         "Hello! I can help you learn about Hade, his projects, and services.",
         "assistant"
       );
+
       saveMessages();
     }
 
     welcomed = true;
   }
 
+  // =========================================
+  // SUPABASE EDGE FUNCTION
+  // =========================================
+
   async function invokeFunction(body) {
+
     if (
       typeof supabaseClient === "undefined" ||
       !supabaseClient ||
@@ -174,28 +308,38 @@
     }
 
     const { data, error } =
-      await supabaseClient.functions.invoke("hex-chat-", {
-        body
-      });
+      await supabaseClient.functions.invoke(
+        "hex-chat-",
+        { body }
+      );
 
     if (error) {
       throw new Error(
-        error.message || "Could not connect to the Hex service."
+        error.message ||
+        "Could not connect to the Hex service."
       );
     }
 
     if (!data || data.error) {
       throw new Error(
-        data?.error || "The chat service did not return a response."
+        data?.error ||
+        "The chat service did not return a response."
       );
     }
 
     return data;
   }
 
+  // =========================================
+  // START CHAT
+  // =========================================
+
   async function startChat() {
+
     if (!$("hex-agree").checked) {
-      showError("Please agree to the privacy notice first.");
+      showError(
+        "Please agree to the privacy notice first."
+      );
       return;
     }
 
@@ -203,15 +347,20 @@
 
     busy = true;
     showError("");
+
     $("hex-start").disabled = true;
 
     try {
+
       const data = await invokeFunction({
         action: "start",
         consent: true
       });
 
-      if (!data.conversation_id || !data.session_token) {
+      if (
+        !data.conversation_id ||
+        !data.session_token
+      ) {
         throw new Error(
           "The server did not return a valid chat session."
         );
@@ -231,17 +380,32 @@
       sessionStorage.removeItem(messagesKey);
 
       revealChat();
+
+      $("hex-input").focus();
+
     } catch (error) {
+
       showError(
-        error.message || "Could not start the chat. Please try again."
+        error.message ||
+        "Could not start the chat. Please try again."
       );
+
     } finally {
+
       busy = false;
       $("hex-start").disabled = false;
+
     }
   }
 
+  $("hex-start").addEventListener("click", startChat);
+
+  // =========================================
+  // SEND MESSAGE
+  // =========================================
+
   async function sendMessage(message) {
+
     message = message.trim();
 
     if (
@@ -262,6 +426,7 @@
     $("hex-input").value = "";
 
     const typing = document.createElement("div");
+
     typing.className = "hex-typing";
     typing.textContent = "Hex is thinking…";
 
@@ -274,6 +439,7 @@
     sendButton.disabled = true;
 
     try {
+
       const data = await invokeFunction({
         action: "message",
         conversation_id: conversationId,
@@ -285,28 +451,62 @@
 
       addMessage(
         data.reply ||
-          "I couldn't prepare a reply. Please try again.",
+        "I couldn't prepare a reply. Please try again.",
         "assistant"
       );
 
       saveMessages();
 
     } catch (error) {
+
       typing.remove();
 
       showError(
-        error.message || "Message could not be sent."
+        error.message ||
+        "Message could not be sent."
       );
+
     } finally {
+
       busy = false;
       sendButton.disabled = false;
       $("hex-input").focus();
+
     }
   }
 
+  $("hex-form").addEventListener("submit", event => {
+    event.preventDefault();
+    sendMessage($("hex-input").value);
+  });
+
+  // =========================================
+  // SUGGESTED QUESTIONS
+  // =========================================
+
+  $("hex-suggestions").addEventListener("click", event => {
+
+    const button = event.target.closest("button");
+
+    if (
+      button &&
+      $("hex-suggestions").contains(button)
+    ) {
+      sendMessage(button.textContent);
+    }
+
+  });
+
+  // =========================================
+  // CLEAR CHAT
+  // =========================================
+
   function clearChat() {
+
     if (busy) {
-      showError("Please wait until Hex finishes responding.");
+      showError(
+        "Please wait until Hex finishes responding."
+      );
       return;
     }
 
@@ -318,57 +518,25 @@
     sessionStorage.removeItem(messagesKey);
 
     $("hex-messages").replaceChildren();
+
     $("hex-messages").hidden = true;
     $("hex-suggestions").hidden = true;
     $("hex-form").hidden = true;
+
     $("hex-consent").hidden = false;
     $("hex-agree").checked = false;
 
     showError("");
   }
 
-  launcher.addEventListener("click", () => {
-    panel.classList.toggle("open");
-  });
-
-  $("hex-close").addEventListener("click", () => {
-    panel.classList.remove("open");
-  });
-
-  $("hex-start").addEventListener("click", startChat);
-
-  $("hex-form").addEventListener("submit", event => {
-    event.preventDefault();
-    sendMessage($("hex-input").value);
-  });
-
-  $("hex-suggestions").addEventListener("click", event => {
-    const button = event.target.closest("button");
-
-    if (
-      button &&
-      $("hex-suggestions").contains(button)
-    ) {
-      sendMessage(button.textContent);
-    }
-  });
-
   $("hex-clear").addEventListener("click", clearChat);
 
-  $("hex-theme").addEventListener("click", () => {
-    const light = panel.dataset.light !== "1";
+  // =========================================
+  // RESTORE EXISTING SESSION
+  // =========================================
 
-    panel.dataset.light = light ? "1" : "0";
-    panel.style.background = light ? "#fff" : "#151515";
-    panel.style.color = light ? "#222" : "#f6f3ec";
-
-    panel.querySelectorAll(".hex-msg:not(.user)").forEach(element => {
-      element.style.background = light ? "#f3f0e9" : "#201e1a";
-    });
-  });
-
-  // Restore the current browser session when available.
   try {
+
     const saved = JSON.parse(
       sessionStorage.getItem(storageKey) || "null"
     );
@@ -377,14 +545,23 @@
       saved?.conversationId &&
       saved?.sessionToken
     ) {
+
       conversationId = saved.conversationId;
       sessionToken = saved.sessionToken;
 
       revealChat(true);
+
     }
+
   } catch {
+
     sessionStorage.removeItem(storageKey);
     sessionStorage.removeItem(messagesKey);
+
   }
+
+  // Start with the dark theme.
+  setTheme("dark");
+
 })();
-                
+      
