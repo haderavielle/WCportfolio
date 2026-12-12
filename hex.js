@@ -6,26 +6,58 @@
   if (document.getElementById("hex-launcher")) return;
 
   // =========================================
+  // MASCOT IMAGE CONFIGURATION
+  // =========================================
+
+  const mascotImages = {
+    wave: "mascot/hex-wave.png",
+    kiss: "mascot/hex-kiss.png",
+    sleep: "mascot/hex-sleep.png",
+    celebrate: "mascot/hex-celebrate.png",
+    heart: "mascot/hex-heart.png",
+    confused: "mascot/hex-confused.png",
+    crying: "mascot/hex-crying.png"
+  };
+
+  // =========================================
   // CREATE HEX LAUNCHER
   // =========================================
 
   const launcher = document.createElement("button");
+
   launcher.id = "hex-launcher";
   launcher.type = "button";
   launcher.textContent = "✦ Ask Hex";
   launcher.setAttribute("aria-label", "Open chat with Hex");
+
+  // Floating mascot beside the launcher.
+  const floatingMascot = document.createElement("img");
+
+  floatingMascot.className = "hex-floating-mascot";
+  floatingMascot.src = mascotImages.wave;
+  floatingMascot.alt = "Hex mascot";
+  floatingMascot.setAttribute("aria-hidden", "true");
 
   // =========================================
   // CREATE CHAT PANEL
   // =========================================
 
   const panel = document.createElement("section");
+
   panel.id = "hex-panel";
   panel.setAttribute("aria-label", "Hex assistant");
   panel.dataset.theme = "dark";
 
   panel.innerHTML = `
     <div class="hex-head">
+
+      <img
+        class="hex-panel-mascot"
+        id="hex-panel-mascot"
+        src="${mascotImages.wave}"
+        alt="Hex mascot"
+      >
+
       <strong>Hex</strong>
 
       <div class="hex-actions">
@@ -128,9 +160,27 @@
     </div>
   `;
 
-  document.body.append(launcher, panel);
+  // Add all Hex elements to the page.
+  document.body.append(
+    launcher,
+    panel,
+    floatingMascot
+  );
 
   const $ = id => document.getElementById(id);
+
+  const panelMascot = $("hex-panel-mascot");
+
+  // =========================================
+  // MASCOT CONTROLLER
+  // =========================================
+
+  function setMascot(state) {
+    const image = mascotImages[state] || mascotImages.wave;
+
+    floatingMascot.src = image;
+    panelMascot.src = image;
+  }
 
   // =========================================
   // SESSION VARIABLES
@@ -177,12 +227,20 @@
 
   function openPanel() {
     panel.classList.add("open");
+
     launcher.hidden = true;
+    floatingMascot.hidden = true;
+
+    setMascot("wave");
   }
 
   function closePanel() {
     panel.classList.remove("open");
+
     launcher.hidden = false;
+    floatingMascot.hidden = false;
+
+    setMascot("wave");
   }
 
   launcher.addEventListener("click", openPanel);
@@ -285,7 +343,12 @@
         "assistant"
       );
 
+      setMascot("heart");
+
       saveMessages();
+
+    } else {
+      setMascot("wave");
     }
 
     welcomed = true;
@@ -340,6 +403,8 @@
       showError(
         "Please agree to the privacy notice first."
       );
+
+      setMascot("confused");
       return;
     }
 
@@ -347,6 +412,8 @@
 
     busy = true;
     showError("");
+
+    setMascot("sleep");
 
     $("hex-start").disabled = true;
 
@@ -390,6 +457,8 @@
         "Could not start the chat. Please try again."
       );
 
+      setMascot("crying");
+
     } finally {
 
       busy = false;
@@ -419,6 +488,8 @@
 
     busy = true;
     showError("");
+
+    setMascot("sleep");
 
     addMessage(message, "user");
     saveMessages();
@@ -455,6 +526,8 @@
         "assistant"
       );
 
+      setMascot("celebrate");
+
       saveMessages();
 
     } catch (error) {
@@ -464,6 +537,114 @@
       showError(
         error.message ||
         "Message could not be sent."
+      );
+
+      setMascot("crying");
+
+    } finally {
+
+      busy = false;
+      sendButton.disabled = false;
+      $("hex-input").focus();
+
+    }
+  }
+
+  $("hex-form").addEventListener("submit", event => {
+    event.preventDefault();
+    sendMessage($("hex-input").value);
+  });
+
+  // =========================================
+  // SUGGESTED QUESTIONS
+  // =========================================
+
+  $("hex-suggestions").addEventListener("click", event => {
+
+    const button = event.target.closest("button");
+
+    if (
+      button &&
+      $("hex-suggestions").contains(button)
+    ) {
+      sendMessage(button.textContent);
+    }
+
+  });
+
+  // =========================================
+  // CLEAR CHAT
+  // =========================================
+
+  function clearChat() {
+
+    if (busy) {
+      showError(
+        "Please wait until Hex finishes responding."
+      );
+      return;
+    }
+
+    conversationId = null;
+    sessionToken = null;
+    welcomed = false;
+
+    sessionStorage.removeItem(storageKey);
+    sessionStorage.removeItem(messagesKey);
+
+    $("hex-messages").replaceChildren();
+
+    $("hex-messages").hidden = true;
+    $("hex-suggestions").hidden = true;
+    $("hex-form").hidden = true;
+
+    $("hex-consent").hidden = false;
+    $("hex-agree").checked = false;
+
+    showError("");
+
+    setMascot("wave");
+  }
+
+  $("hex-clear").addEventListener("click", clearChat);
+
+  // =========================================
+  // RESTORE EXISTING SESSION
+  // =========================================
+
+  try {
+
+    const saved = JSON.parse(
+      sessionStorage.getItem(storageKey) || "null"
+    );
+
+    if (
+      saved?.conversationId &&
+      saved?.sessionToken
+    ) {
+
+      conversationId = saved.conversationId;
+      sessionToken = saved.sessionToken;
+
+      revealChat(true);
+
+    }
+
+  } catch {
+
+    sessionStorage.removeItem(storageKey);
+    sessionStorage.removeItem(messagesKey);
+
+  }
+
+  // Start with the dark theme.
+  setTheme("dark");
+
+  // Start with the waving mascot.
+  setMascot("wave");
+
+})();
+ "Message could not be sent."
       );
 
     } finally {
