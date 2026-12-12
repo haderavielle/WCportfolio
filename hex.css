@@ -1,7 +1,7 @@
 
 /* =========================================
    HEX AI — RESPONSIVE INTERFACE
-   Dark / Light Theme
+   BLACK / GOLD THEME
 ========================================= */
 
 :root {
@@ -14,20 +14,32 @@
   --hex-input: #0c0c0c;
 }
 
-/* LAUNCHER */
+/* =========================================
+   LAUNCHER
+========================================= */
 
 #hex-launcher {
   position: fixed;
   right: 24px;
   bottom: 24px;
   z-index: 9999;
+
   border: 1px solid #b99550;
   border-radius: 999px;
-  background: linear-gradient(135deg, #efd38d, #c69d50);
+
+  background: linear-gradient(
+    135deg,
+    #efd38d,
+    #c69d50
+  );
+
   color: #17130b;
   padding: 15px 22px;
+
   font: 700 14px 'DM Sans', sans-serif;
+
   box-shadow: 0 8px 28px #0008;
+
   cursor: pointer;
   transition: .2s ease;
 }
@@ -40,18 +52,63 @@
   display: none !important;
 }
 
-/* MAIN PANEL */
+/* =========================================
+   FLOATING MASCOT
+========================================= */
+
+.hex-floating-mascot {
+  position: fixed;
+
+  width: 125px;
+  height: 125px;
+
+  right: 17px;
+  bottom: 78px;
+
+  z-index: 9998;
+
+  object-fit: contain;
+  object-position: center;
+
+  pointer-events: none;
+
+  filter: drop-shadow(0 5px 12px #0008);
+
+  animation: hexMascotFloat 3s ease-in-out infinite;
+}
+
+.hex-floating-mascot[hidden] {
+  display: none !important;
+}
+
+@keyframes hexMascotFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+/* =========================================
+   MAIN PANEL
+========================================= */
 
 #hex-panel {
   position: fixed;
+
   right: 24px;
   bottom: 24px;
+
   width: min(440px, calc(100vw - 32px));
   height: min(700px, calc(100dvh - 48px));
+
   z-index: 10000;
 
   display: none;
   flex-direction: column;
+
   overflow: hidden;
 
   background: var(--hex-bg);
@@ -78,12 +135,15 @@
   display: none !important;
 }
 
-/* HEADER */
+/* =========================================
+   HEADER
+========================================= */
 
 .hex-head {
   flex-shrink: 0;
-  min-height: 66px;
-  padding: 12px 17px 12px 21px;
+
+  min-height: 76px;
+  padding: 10px 17px;
 
   display: flex;
   align-items: center;
@@ -93,8 +153,25 @@
   border-bottom: 1px solid #383126;
 }
 
+.hex-panel-mascot {
+  display: block;
+
+  width: 58px;
+  height: 58px;
+
+  flex-shrink: 0;
+
+  object-fit: contain;
+  object-position: center;
+
+  filter: drop-shadow(0 3px 8px #0008);
+}
+
 .hex-head strong {
+  flex: 1;
+
   color: var(--hex-gold);
+
   font: 600 25px 'Playfair Display', serif;
 }
 
@@ -107,9 +184,13 @@
 .hex-actions button {
   border: 0;
   background: transparent;
+
   color: inherit;
+
   cursor: pointer;
+
   font: 13px 'DM Sans', sans-serif;
+
   border-radius: 999px;
   padding: 7px 9px;
 }
@@ -123,12 +204,16 @@
   line-height: 1;
 }
 
-/* SUN / MOON TOGGLE */
+/* =========================================
+   SUN / MOON TOGGLE
+========================================= */
 
 #hex-theme {
   position: relative;
+
   width: 76px;
   height: 38px;
+
   padding: 3px !important;
 
   display: flex;
@@ -136,17 +221,25 @@
   justify-content: space-between;
 
   overflow: hidden;
+
   border: 1px solid #555 !important;
   border-radius: 999px !important;
 
-  background: linear-gradient(145deg, #292929, #101010) !important;
-  box-shadow: inset 2px 2px 5px #0008,
-              inset -1px -1px 3px #ffffff12;
+  background: linear-gradient(
+    145deg,
+    #292929,
+    #101010
+  ) !important;
+
+  box-shadow:
+    inset 2px 2px 5px #0008,
+    inset -1px -1px 3px #ffffff12;
 }
 
 .hex-theme-icon {
   position: relative;
   z-index: 2;
+
   width: 30px;
   height: 30px;
 
@@ -159,6 +252,7 @@
 
 .hex-theme-knob {
   position: absolute;
+
   top: 3px;
   left: 3px;
 
@@ -166,29 +260,42 @@
   height: 30px;
 
   border-radius: 50%;
-  background: linear-gradient(145deg, #f5cc79, #d28e28);
+
+  background: linear-gradient(
+    145deg,
+    #f5cc79,
+    #d28e28
+  );
 
   box-shadow: 0 2px 6px #0006;
+
   transition: transform .25s ease;
 }
 
-/* NOTICE */
+/* =========================================
+   NOTICE
+========================================= */
 
 .hex-notice {
   flex-shrink: 0;
+
   padding: 11px 19px;
 
   color: var(--hex-muted);
+
   font-size: 12px;
   line-height: 1.55;
 
   border-bottom: 1px solid #383126;
 }
 
-/* CONSENT SCREEN */
+/* =========================================
+   CONSENT SCREEN
+========================================= */
 
 .hex-consent {
   flex-shrink: 0;
+
   padding: 15px 19px 17px;
 
   display: grid;
@@ -199,7 +306,9 @@
 
 .hex-consent p {
   margin: 0;
+
   color: var(--hex-text);
+
   font-size: 13px;
   line-height: 1.5;
 }
@@ -210,6 +319,7 @@
   gap: 8px;
 
   color: var(--hex-muted);
+
   font-size: 12px;
   line-height: 1.4;
 }
@@ -217,7 +327,9 @@
 .hex-consent input[type="checkbox"] {
   width: 16px;
   height: 16px;
+
   margin: 0;
+
   accent-color: var(--hex-gold);
 }
 
@@ -225,22 +337,29 @@
 .hex-send,
 .hex-form button {
   min-height: 40px;
+
   padding: 9px 19px;
 
   border: 0;
   border-radius: 999px;
 
-  background: linear-gradient(135deg, #efd38d, #c69d50);
+  background: linear-gradient(
+    135deg,
+    #efd38d,
+    #c69d50
+  );
+
   color: #17130b;
 
   font: 700 13px 'DM Sans', sans-serif;
-  cursor: pointer;
 
+  cursor: pointer;
   transition: .2s ease;
 }
 
 .hex-consent button {
   justify-self: start;
+
   min-height: 37px;
   padding: 8px 20px;
 }
@@ -258,7 +377,9 @@
   transform: none;
 }
 
-/* MESSAGES */
+/* =========================================
+   MESSAGES
+========================================= */
 
 .hex-messages {
   flex: 1;
@@ -269,6 +390,7 @@
   gap: 12px;
 
   padding: 16px;
+
   overflow-y: auto;
   overscroll-behavior: contain;
 
@@ -278,6 +400,7 @@
 
 .hex-msg {
   max-width: 88%;
+
   padding: 11px 14px;
 
   border: 1px solid #39332a;
@@ -288,6 +411,7 @@
 
   white-space: pre-wrap;
   overflow-wrap: anywhere;
+
   line-height: 1.55;
 }
 
@@ -301,7 +425,9 @@
   color: #17130b;
 }
 
-/* SUGGESTIONS */
+/* =========================================
+   SUGGESTIONS
+========================================= */
 
 .hex-suggestions {
   flex-shrink: 0;
@@ -323,6 +449,7 @@
   color: var(--hex-text);
 
   font: 11px 'DM Sans', sans-serif;
+
   cursor: pointer;
 }
 
@@ -330,7 +457,9 @@
   border-color: var(--hex-gold);
 }
 
-/* MESSAGE INPUT */
+/* =========================================
+   MESSAGE INPUT
+========================================= */
 
 .hex-form {
   flex-shrink: 0;
@@ -373,36 +502,47 @@
 .hex-form button {
   min-height: 44px;
   min-width: 68px;
+
   padding: 0 17px;
 }
 
-/* FOOTER */
+/* =========================================
+   FOOTER
+========================================= */
 
 .hex-foot {
   flex-shrink: 0;
+
   padding: 0 16px 12px;
 
   color: #888;
+
   font-size: 10px;
   line-height: 1.4;
 }
 
 .hex-error {
   flex-shrink: 0;
+
   padding: 0 15px 9px;
 
   color: #e8a0a0;
+
   font-size: 12px;
 }
 
 .hex-typing {
   padding: 3px;
+
   color: var(--hex-gold);
+
   font-size: 12px;
   font-style: italic;
 }
 
-/* LIGHT THEME */
+/* =========================================
+   LIGHT THEME
+========================================= */
 
 #hex-panel[data-theme="light"] {
   --hex-bg: #fffdfa;
@@ -437,12 +577,21 @@
 }
 
 #hex-panel[data-theme="light"] #hex-theme {
-  background: linear-gradient(145deg, #f8f8f8, #dedede) !important;
+  background: linear-gradient(
+    145deg,
+    #f8f8f8,
+    #dedede
+  ) !important;
 }
 
 #hex-panel[data-theme="light"] #hex-theme .hex-theme-knob {
   transform: translateX(38px);
-  background: linear-gradient(145deg, #aaa, #777);
+
+  background: linear-gradient(
+    145deg,
+    #aaa,
+    #777
+  );
 }
 
 #hex-panel[data-theme="light"] #hex-theme .hex-sun {
@@ -453,14 +602,25 @@
   color: #555;
 }
 
-/* MOBILE */
+/* =========================================
+   MOBILE
+========================================= */
 
 @media (max-width: 600px) {
 
   #hex-launcher {
     right: 14px;
     bottom: 14px;
+
     padding: 13px 18px;
+  }
+
+  .hex-floating-mascot {
+    width: 108px;
+    height: 108px;
+
+    right: 8px;
+    bottom: 61px;
   }
 
   #hex-panel {
@@ -471,16 +631,36 @@
     height: calc(100dvh - 20px);
 
     max-height: 850px;
+
     border-radius: 25px;
   }
 
   .hex-head {
-    min-height: 60px;
-    padding: 10px 13px 10px 17px;
+    min-height: 65px;
+    padding: 9px 12px;
+    gap: 7px;
+  }
+
+  .hex-panel-mascot {
+    width: 47px;
+    height: 47px;
   }
 
   .hex-head strong {
     font-size: 23px;
+  }
+
+  .hex-actions {
+    gap: 4px;
+  }
+
+  .hex-actions button {
+    padding: 6px;
+  }
+
+  #hex-theme {
+    width: 68px;
+    height: 36px;
   }
 
   .hex-notice {
@@ -524,9 +704,12 @@
   }
 }
 
-/* SHORT SCREENS */
+/* =========================================
+   SHORT SCREENS
+========================================= */
 
 @media (max-height: 620px) {
+
   #hex-panel {
     height: calc(100dvh - 20px);
     bottom: 10px;
@@ -546,4 +729,21 @@
   .hex-foot {
     padding-bottom: 7px;
   }
-    }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .hex-floating-mascot {
+    animation: none;
+  }
+
+  #hex-launcher,
+  .hex-consent button,
+  .hex-form button {
+    transition: none;
+  }
+   }
