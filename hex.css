@@ -873,20 +873,32 @@
   }
 }
 
-/* Remove blue tap highlight around Hex */
+
+/* HEX — REMOVE MOBILE TAP AND FOCUS BOX */
 .hex-floating-mascot,
-.hex-floating-mascot *,
+.hex-floating-mascot:focus,
+.hex-floating-mascot:focus-visible,
+.hex-floating-mascot:active,
 #hex-launcher,
-#hex-launcher * {
-  -webkit-tap-highlight-color: transparent !important;
-  outline: none !important;
+#hex-launcher:focus,
+#hex-launcher:focus-visible,
+#hex-launcher:active {
+  outline: 0 !important;
+  box-shadow: none !important;
+  -webkit-tap-highlight-color: rgba(0, 0, 0, 0) !important;
   -webkit-focus-ring-color: transparent !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+  -webkit-touch-callout: none !important;
 }
 
-.hex-floating-mascot:focus,
-.hex-floating-mascot:active,
-#hex-launcher:focus,
-#hex-launcher:active {
-  outline: none !important;
-  box-shadow: none !important;
+.hex-floating-mascot {
+  border: 0 !important;
+  background: transparent !important;
+  -webkit-user-drag: none !important;
+}
+
+#hex-launcher {
+  -webkit-appearance: none;
+  appearance: none;
 }
