@@ -200,4 +200,35 @@ import { GLTFLoader } from
 
   animate();
 
+  
+  // Connect character to existing chat interface
+
+  const launcher = document.getElementById("hex-launcher");
+  const panel = document.getElementById("hex-panel");
+  const form = document.getElementById("hex-form");
+
+  if (launcher && panel) {
+
+    launcher.addEventListener("click", () => {
+      document.body.classList.add("hex-chat-open");
+
+      setTimeout(() => {
+        window.hex3D?.greet();
+      }, 400);
+    });
+
+    document.getElementById("hex-close")
+      ?.addEventListener("click", () => {
+        document.body.classList.remove("hex-chat-open");
+        window.hex3D?.idle();
+      });
+  }
+
+  if (form) {
+    form.addEventListener("submit", () => {
+      window.hex3D?.think();
+    });
+  }
+  
+
 })();
