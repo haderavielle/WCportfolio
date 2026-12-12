@@ -902,3 +902,26 @@
   -webkit-appearance: none;
   appearance: none;
 }
+
+/* HEX CHARACTER — REMOVE TAP AND FOCUS BOX */
+img.hex-floating-mascot {
+  display: block;
+  background: transparent !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+
+  -webkit-tap-highlight-color: transparent !important;
+  -webkit-touch-callout: none !important;
+  -webkit-user-select: none !important;
+  user-select: none !important;
+}
+
+img.hex-floating-mascot:focus,
+img.hex-floating-mascot:focus-visible,
+img.hex-floating-mascot:active {
+  background: transparent !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
