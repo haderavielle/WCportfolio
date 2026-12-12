@@ -1,0 +1,48 @@
+
+/* HEX 3D COMPANION */
+
+#hex-3d-container {
+  position: fixed;
+  z-index: 9996;
+  width: 250px;
+  height: 340px;
+  right: 450px;
+  bottom: 35px;
+  pointer-events: none;
+  transition: right .35s ease, bottom .35s ease;
+}
+
+#hex-3d-container canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Move Hex beside the open chat */
+
+body.hex-chat-open #hex-3d-container {
+  right: 465px;
+  bottom: 40px;
+}
+
+/* Smaller screens */
+
+@media (max-width: 850px) {
+  #hex-3d-container {
+    width: 135px;
+    height: 190px;
+    right: 12px;
+    bottom: 85px;
+  }
+
+  body.hex-chat-open #hex-3d-container {
+    right: 12px;
+    bottom: calc(100dvh - 165px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #hex-3d-container {
+    transition: none;
+  }
+}
