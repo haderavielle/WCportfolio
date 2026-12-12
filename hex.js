@@ -2,11 +2,10 @@
 (() => {
   "use strict";
 
-  // Prevent duplicate Hex widgets.
   if (document.getElementById("hex-launcher")) return;
 
   // =========================================
-  // MASCOT IMAGE CONFIGURATION
+  // HEX MASCOT EXPRESSIONS
   // =========================================
 
   const mascotImages = {
@@ -19,38 +18,64 @@
     crying: "mascot/hex-crying.png"
   };
 
+  const reactions = ["wave", "heart", "kiss", "celebrate"];
+  let reactionIndex = 0;
+  let idleTimer = null;
+  let bubbleTimer = null;
+  let bubbleHideTimer = null;
+  let mascotState = "wave";
+  let chatIsOpen = false;
+
+  const idleMessages = [
+    "Psst! Need help exploring?",
+    "I'm here if you need me!",
+    "Have you seen Hade's projects?",
+    "Looking for something interesting?",
+    "You can ask me anything about this portfolio!"
+  ];
+
   // =========================================
-  // CREATE HEX LAUNCHER
+  // CREATE LAUNCHER
   // =========================================
 
   const launcher = document.createElement("button");
-
   launcher.id = "hex-launcher";
   launcher.type = "button";
   launcher.textContent = "✦ Ask Hex";
   launcher.setAttribute("aria-label", "Open chat with Hex");
 
-  // Floating mascot beside launcher.
-  const floatingMascot = document.createElement("img");
+  // =========================================
+  // CREATE FLOATING MASCOT
+  // =========================================
 
+  const floatingMascot = document.createElement("img");
   floatingMascot.className = "hex-floating-mascot";
   floatingMascot.src = mascotImages.wave;
   floatingMascot.alt = "Hex mascot";
-  floatingMascot.setAttribute("aria-hidden", "true");
+  floatingMascot.setAttribute("role", "button");
+  floatingMascot.setAttribute("tabindex", "0");
+  floatingMascot.setAttribute("aria-label", "Tap Hex for a reaction");
+
+  // =========================================
+  // CREATE WELCOME BUBBLE
+  // =========================================
+
+  const welcomeBubble = document.createElement("div");
+  welcomeBubble.id = "hex-welcome-bubble";
+  welcomeBubble.setAttribute("role", "status");
+  welcomeBubble.textContent = "Hi there! Need a little help?";
 
   // =========================================
   // CREATE CHAT PANEL
   // =========================================
 
   const panel = document.createElement("section");
-
   panel.id = "hex-panel";
   panel.setAttribute("aria-label", "Hex assistant");
   panel.dataset.theme = "dark";
 
   panel.innerHTML = `
     <div class="hex-head">
-
       <img
         class="hex-panel-mascot"
         id="hex-panel-mascot"
@@ -61,7 +86,6 @@
       <strong>Hex</strong>
 
       <div class="hex-actions">
-
         <button
           type="button"
           id="hex-theme"
@@ -73,18 +97,13 @@
           <span class="hex-theme-knob"></span>
         </button>
 
-        <button
-          type="button"
-          id="hex-clear"
-          aria-label="Clear chat"
-        >Clear</button>
+        <button type="button" id="hex-clear" aria-label="Clear chat">
+          Clear
+        </button>
 
-        <button
-          type="button"
-          id="hex-close"
-          aria-label="Close chat"
-        >×</button>
-
+        <button type="button" id="hex-close" aria-label="Close chat">
+          ×
+        </button>
       </div>
     </div>
 
@@ -95,7 +114,6 @@
     </div>
 
     <div class="hex-consent" id="hex-consent">
-
       <p>
         Before chatting, please agree that your messages may
         be processed and stored for this conversation.
@@ -109,38 +127,19 @@
       <button id="hex-start" type="button">
         Start chatting
       </button>
-
     </div>
 
-    <div
-      class="hex-messages"
-      id="hex-messages"
-      hidden
-    ></div>
+    <div class="hex-messages" id="hex-messages" hidden></div>
 
-    <div
-      class="hex-suggestions"
-      id="hex-suggestions"
-      hidden
-    >
+    <div class="hex-suggestions" id="hex-suggestions" hidden>
       <button type="button">Who is Hade?</button>
       <button type="button">Show me his projects</button>
       <button type="button">What services does he offer?</button>
     </div>
 
-    <div
-      class="hex-error"
-      id="hex-error"
-      role="status"
-      aria-live="polite"
-    ></div>
+    <div class="hex-error" id="hex-error" role="status" aria-live="polite"></div>
 
-    <form
-      class="hex-form"
-      id="hex-form"
-      hidden
-    >
-
+    <form class="hex-form" id="hex-form" hidden>
       <input
         id="hex-input"
         maxlength="2000"
@@ -149,9 +148,7 @@
         aria-label="Your message"
         required
       >
-
       <button type="submit">Send</button>
-
     </form>
 
     <div class="hex-foot">
@@ -160,26 +157,124 @@
     </div>
   `;
 
-  // Add Hex elements to the page.
   document.body.append(
     launcher,
     panel,
-    floatingMascot
+    floatingMascot,
+    welcomeBubble
   );
 
   const $ = id => document.getElementById(id);
-
   const panelMascot = $("hex-panel-mascot");
 
   // =========================================
-  // MASCOT CONTROLLER
+  // MASCOT CONTROL
   // =========================================
 
   function setMascot(state) {
+    mascotState = state;
+
     const image = mascotImages[state] || mascotImages.wave;
 
     floatingMascot.src = image;
     panelMascot.src = image;
+
+    floatingMascot.classList.remove("hex-reaction");
+    void floatingMascot.offsetWidth;
+    floatingMascot.classList.add("hex-reaction");
+  }
+
+  function showBubble(message, duration = 4500) {
+    if (chatIsOpen) return;
+
+    welcomeBubble.textContent = message;
+    welcomeBubble.classList.add("show");
+
+    clearTimeout(bubbleHideTimer);
+
+    bubbleHideTimer = setTimeout(() => {
+      welcomeBubble.classList.remove("show");
+    }, duration);
+  }
+
+  function hideBubble() {
+    welcomeBubble.classList.remove("show");
+    clearTimeout(bubbleHideTimer);
+  }
+
+  // =========================================
+  // CLICKABLE MASCOT REACTIONS
+  // =========================================
+
+  function reactToClick() {
+    if (chatIsOpen) return;
+
+    reactionIndex = (reactionIndex + 1) % reactions.length;
+
+    const reaction = reactions[reactionIndex];
+    setMascot(reaction);
+
+    const messages = {
+      wave: "Hello again!",
+      heart: "Sending you a little heart!",
+      kiss: "A little kiss for you!",
+      celebrate: "Yay! Thanks for visiting!"
+    };
+
+    showBubble(messages[reaction]);
+  }
+
+  floatingMascot.addEventListener("click", reactToClick);
+
+  floatingMascot.addEventListener("keydown", event => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      reactToClick();
+    }
+  });
+
+  // =========================================
+  // IDLE EXPRESSIONS
+  // =========================================
+
+  function stopIdle() {
+    clearInterval(idleTimer);
+    idleTimer = null;
+  }
+
+  function startIdle() {
+    stopIdle();
+
+    idleTimer = setInterval(() => {
+      if (chatIsOpen || document.hidden) return;
+
+      const states = ["wave", "heart", "sleep", "celebrate"];
+      const next = states[Math.floor(Math.random() * states.length)];
+
+      setMascot(next);
+
+      if (Math.random() > 0.55) {
+        const message =
+          idleMessages[Math.floor(Math.random() * idleMessages.length)];
+
+        showBubble(message, 4000);
+      }
+    }, 12000);
+  }
+
+  // =========================================
+  // WELCOME BUBBLE
+  // =========================================
+
+  function startWelcome() {
+    clearTimeout(bubbleTimer);
+
+    bubbleTimer = setTimeout(() => {
+      if (!chatIsOpen && !sessionStorage.getItem("hex_welcome_seen")) {
+        showBubble("Hi there! I'm Hex. Need help exploring?", 5500);
+        sessionStorage.setItem("hex_welcome_seen", "yes");
+      }
+    }, 1800);
   }
 
   // =========================================
@@ -215,36 +310,37 @@
   }
 
   $("hex-theme").addEventListener("click", () => {
-    const nextTheme =
-      panel.dataset.theme === "dark" ? "light" : "dark";
-
-    setTheme(nextTheme);
+    setTheme(panel.dataset.theme === "dark" ? "light" : "dark");
   });
 
   // =========================================
-  // OPEN AND CLOSE PANEL
+  // OPEN AND CLOSE CHAT
   // =========================================
 
   function openPanel() {
+    chatIsOpen = true;
     panel.classList.add("open");
 
     launcher.hidden = true;
     floatingMascot.hidden = true;
 
+    hideBubble();
+    stopIdle();
     setMascot("wave");
   }
 
   function closePanel() {
+    chatIsOpen = false;
     panel.classList.remove("open");
 
     launcher.hidden = false;
     floatingMascot.hidden = false;
 
     setMascot("wave");
+    startIdle();
   }
 
   launcher.addEventListener("click", openPanel);
-
   $("hex-close").addEventListener("click", closePanel);
 
   // =========================================
@@ -272,7 +368,7 @@
   }
 
   // =========================================
-  // SAVE CONVERSATION DISPLAY
+  // SAVE AND RESTORE MESSAGES
   // =========================================
 
   function saveMessages() {
@@ -286,11 +382,7 @@
           : "assistant"
       }));
 
-      sessionStorage.setItem(
-        messagesKey,
-        JSON.stringify(messages)
-      );
-
+      sessionStorage.setItem(messagesKey, JSON.stringify(messages));
     } catch {
       // Storage may be unavailable.
     }
@@ -304,17 +396,14 @@
 
       if (Array.isArray(messages)) {
         messages.forEach(message => {
-
           if (
             typeof message.text === "string" &&
             ["user", "assistant"].includes(message.sender)
           ) {
             addMessage(message.text, message.sender);
           }
-
         });
       }
-
     } catch {
       sessionStorage.removeItem(messagesKey);
     }
@@ -330,23 +419,16 @@
     $("hex-suggestions").hidden = false;
     $("hex-form").hidden = false;
 
-    if (restore) {
-      restoreMessages();
-    }
+    if (restore) restoreMessages();
 
-    if (
-      !welcomed &&
-      $("hex-messages").children.length === 0
-    ) {
+    if (!welcomed && $("hex-messages").children.length === 0) {
       addMessage(
         "Hello! I can help you learn about Hade, his projects, and services.",
         "assistant"
       );
 
       setMascot("heart");
-
       saveMessages();
-
     } else {
       setMascot("wave");
     }
@@ -359,7 +441,6 @@
   // =========================================
 
   async function invokeFunction(body) {
-
     if (
       typeof supabaseClient === "undefined" ||
       !supabaseClient ||
@@ -370,23 +451,20 @@
       );
     }
 
-    const { data, error } =
-      await supabaseClient.functions.invoke(
-        "hex-chat-",
-        { body }
-      );
+    const { data, error } = await supabaseClient.functions.invoke(
+      "hex-chat-",
+      { body }
+    );
 
     if (error) {
       throw new Error(
-        error.message ||
-        "Could not connect to the Hex service."
+        error.message || "Could not connect to the Hex service."
       );
     }
 
     if (!data || data.error) {
       throw new Error(
-        data?.error ||
-        "The chat service did not return a response."
+        data?.error || "The chat service did not return a response."
       );
     }
 
@@ -398,12 +476,8 @@
   // =========================================
 
   async function startChat() {
-
     if (!$("hex-agree").checked) {
-      showError(
-        "Please agree to the privacy notice first."
-      );
-
+      showError("Please agree to the privacy notice first.");
       setMascot("confused");
       return;
     }
@@ -412,25 +486,17 @@
 
     busy = true;
     showError("");
-
     setMascot("sleep");
-
     $("hex-start").disabled = true;
 
     try {
-
       const data = await invokeFunction({
         action: "start",
         consent: true
       });
 
-      if (
-        !data.conversation_id ||
-        !data.session_token
-      ) {
-        throw new Error(
-          "The server did not return a valid chat session."
-        );
+      if (!data.conversation_id || !data.session_token) {
+        throw new Error("The server did not return a valid chat session.");
       }
 
       conversationId = data.conversation_id;
@@ -438,57 +504,94 @@
 
       sessionStorage.setItem(
         storageKey,
-        JSON.stringify({
-          conversationId,
-          sessionToken
-        })
+        JSON.stringify({ conversationId, sessionToken })
       );
 
       sessionStorage.removeItem(messagesKey);
 
       revealChat();
-
       $("hex-input").focus();
-
     } catch (error) {
-
-      showError(
-        error.message ||
-        "Could not start the chat. Please try again."
-      );
-
+      showError(error.message || "Could not start the chat. Please try again.");
       setMascot("crying");
-
     } finally {
-
       busy = false;
       $("hex-start").disabled = false;
-
     }
   }
 
   $("hex-start").addEventListener("click", startChat);
 
   // =========================================
+  // EASTER EGGS
+  // =========================================
+
+  function getEasterEgg(message) {
+    const text = message.toLowerCase().trim();
+
+    if (/^(hello hex|hi hex|hey hex)[!. ]*$/.test(text)) {
+      return {
+        reply: "Hiii! You called? I'm always happy to see you!",
+        mascot: "wave"
+      };
+    }
+
+    if (
+      text.includes("who created you") ||
+      text.includes("who made you")
+    ) {
+      return {
+        reply: "I was created for Hade Ravielle's portfolio. He's the creative mind behind this little corner of the internet!",
+        mascot: "heart"
+      };
+    }
+
+    if (
+      text === "secret" ||
+      text.includes("tell me a secret")
+    ) {
+      return {
+        reply: "Here's a tiny secret: you're one of the few visitors who discovered my hidden reactions. Keep exploring!",
+        mascot: "kiss"
+      };
+    }
+
+    if (
+      text.includes("do you like hade") ||
+      text.includes("are you friends with hade")
+    ) {
+      return {
+        reply: "I'm Hade's digital assistant! My job is to help visitors discover his work.",
+        mascot: "celebrate"
+      };
+    }
+
+    if (
+      text === "dance" ||
+      text.includes("show me a dance")
+    ) {
+      return {
+        reply: "I don't have a dance animation yet, but here's my happiest reaction!",
+        mascot: "celebrate"
+      };
+    }
+
+    return null;
+  }
+
+  // =========================================
   // SEND MESSAGE
   // =========================================
 
   async function sendMessage(message) {
-
     message = message.trim();
 
-    if (
-      !message ||
-      busy ||
-      !conversationId ||
-      !sessionToken
-    ) {
+    if (!message || busy || !conversationId || !sessionToken) {
       return;
     }
 
     busy = true;
     showError("");
-
     setMascot("sleep");
 
     addMessage(message, "user");
@@ -496,8 +599,24 @@
 
     $("hex-input").value = "";
 
-    const typing = document.createElement("div");
+    const egg = getEasterEgg(message);
 
+    if (egg) {
+      setTimeout(() => {
+        addMessage(egg.reply, "assistant");
+        setMascot(egg.mascot);
+        saveMessages();
+
+        busy = false;
+        $("hex-form").querySelector('button[type="submit"]').disabled = false;
+        $("hex-input").focus();
+      }, 650);
+
+      $("hex-form").querySelector('button[type="submit"]').disabled = true;
+      return;
+    }
+
+    const typing = document.createElement("div");
     typing.className = "hex-typing";
     typing.textContent = "Hex is thinking…";
 
@@ -510,7 +629,6 @@
     sendButton.disabled = true;
 
     try {
-
       const data = await invokeFunction({
         action: "message",
         conversation_id: conversationId,
@@ -521,32 +639,21 @@
       typing.remove();
 
       addMessage(
-        data.reply ||
-        "I couldn't prepare a reply. Please try again.",
+        data.reply || "I couldn't prepare a reply. Please try again.",
         "assistant"
       );
 
       setMascot("celebrate");
-
       saveMessages();
-
     } catch (error) {
-
       typing.remove();
 
-      showError(
-        error.message ||
-        "Message could not be sent."
-      );
-
+      showError(error.message || "Message could not be sent.");
       setMascot("crying");
-
     } finally {
-
       busy = false;
       sendButton.disabled = false;
       $("hex-input").focus();
-
     }
   }
 
@@ -560,16 +667,11 @@
   // =========================================
 
   $("hex-suggestions").addEventListener("click", event => {
-
     const button = event.target.closest("button");
 
-    if (
-      button &&
-      $("hex-suggestions").contains(button)
-    ) {
+    if (button && $("hex-suggestions").contains(button)) {
       sendMessage(button.textContent);
     }
-
   });
 
   // =========================================
@@ -577,11 +679,8 @@
   // =========================================
 
   function clearChat() {
-
     if (busy) {
-      showError(
-        "Please wait until Hex finishes responding."
-      );
+      showError("Please wait until Hex finishes responding.");
       return;
     }
 
@@ -602,7 +701,6 @@
     $("hex-agree").checked = false;
 
     showError("");
-
     setMascot("wave");
   }
 
@@ -613,28 +711,18 @@
   // =========================================
 
   try {
-
     const saved = JSON.parse(
       sessionStorage.getItem(storageKey) || "null"
     );
 
-    if (
-      saved?.conversationId &&
-      saved?.sessionToken
-    ) {
-
+    if (saved?.conversationId && saved?.sessionToken) {
       conversationId = saved.conversationId;
       sessionToken = saved.sessionToken;
-
       revealChat(true);
-
     }
-
   } catch {
-
     sessionStorage.removeItem(storageKey);
     sessionStorage.removeItem(messagesKey);
-
   }
 
   // =========================================
@@ -643,6 +731,8 @@
 
   setTheme("dark");
   setMascot("wave");
+  startIdle();
+  startWelcome();
 
 })();
-                                  
+        
