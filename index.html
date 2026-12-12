@@ -320,5 +320,14 @@ function renderReviews(){
 function escapeText(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}  
 renderReviews();  
 document.querySelectorAll('.navlinks a').forEach(a=>a.addEventListener('click',()=>document.querySelector('.navlinks').classList.remove('show')));  
-</script>  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>  <script src="supabase-config.js"></script>   <script src="portfolio-live.js"></script>   <script src="ratings.js"></script>  </body>  
-                                                                                                                                                                                                                                                                                                                                                                                                                                             </html>                                                                                                                            
+</script> 
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="portfolio-live.js"></script>
+<script src="ratings.js"></script>
+
+<link rel="stylesheet" href="hex.css">
+<script src="hex.js"></script>
+
+</body>                                                                                                                         
