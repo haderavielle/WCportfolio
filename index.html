@@ -1,333 +1,885 @@
-<!DOCTYPE html>  <html lang="en">  
-<head>  
-<meta charset="UTF-8">  
-<meta name="viewport" content="width=device-width, initial-scale=1.0">  
-<meta name="theme-color" content="#0b0b0b">  
-<meta name="description" content="Hade Ravielle — Website Creator. Explore creative website designs, projects and services.">  
-<title>Hade Ravielle | Website Creator</title>  
-<link rel="preconnect" href="https://fonts.googleapis.com">  
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">  
-<style>  
-:root{--bg:#0b0b0b;--panel:#141414;--gold:#d6b46a;--white:#f6f3ec;--muted:#aaa49a;--line:#302a20}  
-*{box-sizing:border-box;margin:0;padding:0}  
-html{scroll-behavior:smooth}  
-body{background:var(--bg);color:var(--white);font-family:'DM Sans',sans-serif;line-height:1.65}  
-a{color:inherit;text-decoration:none}  
-button{font:inherit;cursor:pointer}  
-.container{width:min(1120px,90%);margin:auto}  
-header{position:sticky;top:0;z-index:20;background:#0b0b0bee;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}  
-nav{height:76px;display:flex;align-items:center;justify-content:space-between}  
-.logo{font-family:'Playfair Display',serif;font-size:21px;color:var(--gold)}  
-.logo span{display:block;font:10px 'DM Sans';letter-spacing:3px;color:var(--muted);text-transform:uppercase}  
-.navlinks{display:flex;gap:25px;font-size:13px;color:#ddd}  
-.navlinks a:hover{color:var(--gold)}  
-.menu{display:none;background:none;border:0;color:var(--gold);font-size:25px}  
-.hero{min-height:650px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:50px;padding:80px 0}  
-.eyebrow{color:var(--gold);letter-spacing:4px;text-transform:uppercase;font-size:11px;font-weight:700}  
-h1,h2,h3{font-family:'Playfair Display',serif;font-weight:500;line-height:1.15}  
-h1{font-size:clamp(46px,7vw,76px);margin:22px 0}  
-h1 em{color:var(--gold);font-style:normal}  
-.hero p,.section-intro{color:var(--muted);max-width:550px}  
-.actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}  
-.btn{padding:13px 22px;border:1px solid var(--gold);display:inline-block;font-size:13px;transition:.25s}  
-.btn.primary{background:var(--gold);color:#111;font-weight:700}  
-.btn:hover{background:#f0d18c;color:#111}  
-.hero-art{min-height:430px;border:1px solid #57472c;background:radial-gradient(circle at 50% 40%,#4b3820,#17130e 48%,#0d0d0d 75%);display:flex;align-items:center;justify-content:center;text-align:center;padding:35px;position:relative}  
-.hero-art:before{content:"";position:absolute;inset:18px;border:1px solid #b18b4c55}  
-.hero-art .monogram{font-family:'Playfair Display';font-size:130px;color:#d6b46a;line-height:1}  
-.hero-art small{display:block;letter-spacing:5px;color:#d8c59f;font-size:10px;margin-top:18px}  
-section{padding:95px 0;scroll-margin-top:75px}  
-.section-head{margin-bottom:38px}  
-.section-head h2{font-size:clamp(34px,5vw,48px);margin:12px 0}  
-.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}  
-.about-card{padding:38px;border:1px solid var(--line);background:linear-gradient(145deg,#191713,#101010)}  
-.about-card .big{font:65px 'Playfair Display';color:var(--gold)}  
-.about-card p,.about-copy p{color:var(--muted);margin-top:15px}  
-.stats{display:flex;gap:35px;margin-top:28px}  
-.stats strong{display:block;color:var(--gold);font:28px 'Playfair Display'}  
-.stats span{font-size:11px;color:var(--muted)}  
-#portfolio{background:#101010}  
-.projects{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}  
-.project{border:1px solid var(--line);background:var(--panel);cursor:pointer;transition:.25s;overflow:hidden}  
-.project:hover{transform:translateY(-6px);border-color:var(--gold)}  
-.project-image{height:205px;display:grid;place-items:center;text-align:center;padding:20px;background:linear-gradient(135deg,#302719,#121212)}  
-.project-image span{font:32px 'Playfair Display';color:var(--gold)}  
-.project-image small{display:block;color:#c4b99f;font-size:10px;letter-spacing:3px}  
-.project-info{padding:21px}  
-.project-info h3{font-size:22px}  
-.project-info p{font-size:13px;color:var(--muted);margin:8px 0 14px}  
-.view{color:var(--gold);font-size:12px}  
-.note{font-size:12px;color:var(--muted);margin-top:20px}  
-.services{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}  
-.service{padding:28px;border:1px solid var(--line);background:#111}  
-.service .number{color:var(--gold);font-size:12px}  
-.service h3{font-size:23px;margin:17px 0 10px}  
-.service p{font-size:13px;color:var(--muted)}  
-#reviews{background:#101010}  
-.review-layout{display:grid;grid-template-columns:1fr 1fr;gap:35px}  
-.review-card,.review-form{padding:30px;border:1px solid var(--line);background:#151515}  
-.review-card h3,.review-form h3{font-size:25px;margin-bottom:15px}  
-.stars{color:var(--gold);letter-spacing:4px}  
-.review-form label{display:block;font-size:12px;color:var(--muted);margin:15px 0 6px}  
-.review-form input,.review-form textarea{width:100%;padding:12px;background:#0c0c0c;border:1px solid #39332a;color:white;font:inherit}  
-.review-form textarea{min-height:100px;resize:vertical}  
-.rating{display:flex;gap:8px}  
-.rating button{border:0;background:none;color:#554c3c;font-size:27px}  
-.rating button.active{color:var(--gold)}  
-.review-form button.submit{margin-top:18px;background:var(--gold);color:#111;border:0;padding:13px 20px;font-weight:700}  
-.review-list{display:grid;gap:14px;margin-top:20px}  
-.review-item{border-top:1px solid var(--line);padding-top:15px}  
-.review-item p{color:var(--muted);font-size:13px}  
-.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:35px}  
-.contact-links{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:25px}  
-.contact-link{border:1px solid var(--line);padding:16px;color:var(--gold);font-size:13px}  
-.contact-link:hover{border-color:var(--gold);background:#17130d}  
-footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:12px}  
-footer .container{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}  
-.modal{display:none;position:fixed;inset:0;z-index:50;background:#000d;overflow:auto;padding:30px}  
-.modal.open{display:grid;place-items:center}  
-.modal-content{width:min(650px,100%);background:#151515;border:1px solid var(--gold);padding:35px;position:relative}  
-.modal-content h2{font-size:34px;margin:12px 0}  
-.modal-content p,.modal-content li{color:var(--muted);margin:10px 0}  
-.modal-content ul{padding-left:20px}  
-.close{position:absolute;right:18px;top:12px;background:none;border:0;color:var(--gold);font-size:28px}  
-@media(max-width:800px){  
- .hero{grid-template-columns:1fr;padding:65px 0}  
- .hero-art{min-height:300px}  
- .about-grid,.review-layout,.contact-grid{grid-template-columns:1fr}  
- .projects,.services{grid-template-columns:1fr 1fr}  
- .navlinks{display:none;position:absolute;top:76px;left:0;right:0;background:#101010;padding:25px;flex-direction:column}  
- .navlinks.show{display:flex}  
- .menu{display:block}  
-}  
-@media(max-width:520px){.projects,.services{grid-template-columns:1fr}.stats{gap:20px}.hero-art .monogram{font-size:100px}section{padding:70px 0}}  /* MOBILE RESPONSIVE IMPROVEMENTS */
-@media screen and (max-width: 900px) {
-.container {
-width: 90%;
-}
 
-nav {
-height: 70px;
-}
-
-.navlinks {
-display: none;
-position: absolute;
-top: 70px;
-left: 0;
-right: 0;
-padding: 24px 5%;
-background: #101010;
-flex-direction: column;
-gap: 20px;
-border-bottom: 1px solid var(--gold);
-}
-
-.navlinks.show {
-display: flex;
-}
-
-.menu {
-display: block;
-}
-
-.hero {
-grid-template-columns: 1fr;
-min-height: auto;
-padding: 65px 0;
-gap: 35px;
-}
-
-.hero-art {
-min-height: 260px;
-}
-
-.hero-art .monogram {
-font-size: 100px;
-}
-
-.about-grid,
-.review-layout,
-.contact-grid {
-grid-template-columns: 1fr;
-gap: 30px;
-}
-
-.projects,
-.services {
-grid-template-columns: repeat(2, 1fr);
-}
-
-section {
-padding: 65px 0;
-}
-}
-
-@media screen and (max-width: 550px) {
-h1 {
-font-size: 45px;
-}
-
-.section-head h2 {
-font-size: 36px;
-}
-
-.projects,
-.services {
-grid-template-columns: 1fr;
-}
-
-.project-image {
-height: 220px;
-}
-
-.about-card {
-padding: 25px;
-}
-
-.stats {
-flex-wrap: wrap;
-}
-
-.contact-links {
-grid-template-columns: 1fr 1fr;
-}
-
-.actions .btn {
-text-align: center;
-flex: 1;
-}
-
-.hero-art {
-min-height: 230px;
-}
-
-.modal {
-padding: 15px;
-}
-
-.modal-content {
-padding: 25px;
-}
-}
-
-</style>  
- <link rel="stylesheet" href="premium-redesign.css">  
-</head>  
-<body>  
-<header>  
- <div class="container">  
-  <nav>  
-   <a class="logo" href="#home">HADE RAVIELLE<span>Website Creator</span></a>  
-   <button class="menu" onclick="document.querySelector('.navlinks').classList.toggle('show')" aria-label="Open menu">☰</button>  
-   <div class="navlinks">  
-    <a href="#home">Home</a><a href="#about">About</a><a href="#portfolio">Portfolio</a><a href="#services">Services</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a>  
-   </div>  
-  </nav>  
- </div>  
-</header>  <main>  
-<section class="container hero" id="home">  
- <div>  
-  <div class="eyebrow">Independent Website Creator</div>  
-  <h1>Turning ideas into <em>digital experiences.</em></h1>  
-  <p>I create thoughtful, modern websites that help people and businesses build their presence online. Let's bring your next idea to life.</p>  
-  <div class="actions">  
-   <a class="btn primary" href="#contact">HIRE ME</a>  
-   <a class="btn" href="#portfolio">EXPLORE MY WORK</a>  
-  </div>  
- </div>  
- <div class="hero-art"><div><div class="monogram">HR.</div><small>DREAM · DESIGN · DEVELOP</small></div></div>  
-</section>  <section id="about">  
- <div class="container about-grid">  
-  <div class="about-card"><div class="eyebrow">A little introduction</div><div class="big">Hello.</div><h2>I'm Hade Ravielle.</h2><p>Website Creator · Designer · Digital Builder</p></div>  
-  <div class="about-copy"><div class="eyebrow">About Me</div><div class="section-head"><h2>Design with purpose. Build with passion.</h2></div><p>I enjoy turning ideas into clean, engaging, and useful websites. My goal is to create digital experiences that look beautiful, work smoothly, and make it easy for visitors to connect with your brand.</p><div class="stats"><div><strong>Creative</strong><span>Thoughtful design</span></div><div><strong>Responsive</strong><span>Mobile-friendly builds</span></div></div></div>  
- </div>  
-</section>  <section id="portfolio">  
- <div class="container">  
-  <div class="section-head"><div class="eyebrow">Selected work</div><h2>My Portfolio</h2><p class="section-intro">A closer look at the websites I've created. Select a project to explore its details and features.</p></div>  
-  <div class="projects">  
-   <article class="project" onclick="openProject(0)"><div class="project-image"><div><span>HR.</span><small>AUTHOR PORTFOLIO</small></div></div><div class="project-info"><h3>Author Portfolio</h3><p>A personal author website showcasing writing, identity, and creative work.</p><span class="view">VIEW PROJECT ↗</span></div></article>  
-   <article class="project" onclick="openProject(1)"><div class="project-image"><div><span>PROJECT 02</span><small>YOUR NEXT SHOWCASE</small></div></div><div class="project-info"><h3>Project Showcase</h3><p>Replace this sample with details of another website you've created.</p><span class="view">VIEW PROJECT ↗</span></div></article>  
-   <article class="project" onclick="openProject(2)"><div class="project-image"><div><span>PROJECT 03</span><small>YOUR NEXT SHOWCASE</small></div></div><div class="project-info"><h3>Creative Website</h3><p>Add another project here and let visitors discover what makes it special.</p><span class="view">VIEW PROJECT ↗</span></div></article>  
-  </div>  
-  <p class="note">These are starter portfolio entries. We'll replace the samples with your real projects.</p>  
- </div>  
-</section>  <section id="services">  
- <div class="container">  
-  <div class="section-head"><div class="eyebrow">What I can do</div><h2>Services</h2><p class="section-intro">Websites designed around your goals, your audience, and your ideas.</p></div>  
-  <div class="services">  
-   <div class="service"><span class="number">01 / DESIGN</span><h3>Website Design</h3><p>Clean, attractive layouts that reflect your identity and make a strong first impression.</p></div>  
-   <div class="service"><span class="number">02 / DEVELOPMENT</span><h3>Website Creation</h3><p>Responsive websites designed to work across phones, tablets, and desktop screens.</p></div>  
-   <div class="service"><span class="number">03 / IMPROVEMENT</span><h3>Website Updates</h3><p>Refresh existing pages, improve content presentation, and refine the visitor experience.</p></div>  
-  </div>  
- </div>  
-</section>  <section id="reviews">  
- <div class="container">  
-  <div class="section-head"><div class="eyebrow">Kind words</div><h2>Client Reviews</h2><p class="section-intro">Have we worked together? Share your experience and leave a rating.</p></div>  
-  <div class="review-layout">  
-   <div class="review-card"><h3>What clients say</h3><div class="stars">★★★★★</div><p class="note">Your approved client reviews will appear here.</p><div class="review-list" id="reviewList"><p class="note">No reviews have been submitted yet.</p></div></div>  
-   <form class="review-form" onsubmit="submitReview(event)"><h3>Leave a Review</h3><label for="reviewName">Your name</label><input id="reviewName" required maxlength="60" placeholder="Enter your name"><label>Your rating</label><div class="rating" id="rating"><button type="button" data-value="1" aria-label="1 star">★</button><button type="button" data-value="2" aria-label="2 stars">★</button><button type="button" data-value="3" aria-label="3 stars">★</button><button type="button" data-value="4" aria-label="4 stars">★</button><button type="button" data-value="5" aria-label="5 stars">★</button></div><label for="reviewText">Your feedback</label><textarea id="reviewText" required maxlength="600" placeholder="Tell us about your experience..."></textarea><button class="submit" type="submit">SUBMIT REVIEW</button><p class="note">Demo only: reviews are saved in this browser, not published to a shared database yet.</p></form>  
-  </div>  
- </div>  
-</section>  <section id="contact">  
- <div class="container contact-grid">  
-  <div><div class="eyebrow">Let's work together</div><h2 style="font-size:48px;margin:15px 0">Have an idea?<br><span style="color:var(--gold)">Let's build it.</span></h2><p class="section-intro">Tell me about your project. Contact me for a website inquiry, a free quotation, or a conversation about your ideas.</p><div class="actions"><a class="btn primary" href="mailto:YOUR_EMAIL_HERE?subject=Website%20Project%20Inquiry">REQUEST A QUOTE</a></div></div>  
-  <div><div class="eyebrow">Get in touch</div><h2 style="font-size:30px;margin:12px 0">Connect with me</h2><div class="contact-links">  
-   <a class="contact-link" href="mailto:YOUR_EMAIL_HERE">✉ Email ↗</a>  
-   <a class="contact-link" href="https://instagram.com/YOUR_USERNAME" target="_blank" rel="noopener">◎ Instagram ↗</a>  
-   <a class="contact-link" href="https://facebook.com/YOUR_USERNAME" target="_blank" rel="noopener">f Facebook ↗</a>  
-   <a class="contact-link" href="https://t.me/YOUR_USERNAME" target="_blank" rel="noopener">➤ Telegram ↗</a>  
-  </div><p class="note">We'll replace the placeholder links with your real contact details later.</p></div>  
- </div>  
-</section>  
-</main>  <footer><div class="container"><span>© <span id="year"></span> Hade Ravielle. All rights reserved.</span><span>DREAM · DESIGN · DEVELOP</span></div></footer>  <div class="modal" id="projectModal" onclick="if(event.target===this)closeProject()">  
- <div class="modal-content"><button class="close" onclick="closeProject()" aria-label="Close">×</button><div class="eyebrow">Project details</div><h2 id="modalTitle">Project</h2><p id="modalDescription"></p><h3>Features</h3><ul id="modalFeatures"></ul><a id="modalLink" class="btn primary" href="#" target="_blank" rel="noopener">VISIT WEBSITE ↗</a></div>  
-</div>  <script>  
-document.getElementById('year').textContent=new Date().getFullYear();  
-const projects=[  
- {title:"Author Portfolio",description:"A personal author portfolio designed to introduce the author, showcase creative work, and provide clear ways for readers to connect.",features:["Personal introduction and author branding","Responsive layout for mobile and desktop","Social media links and contact section"],url:"https://haderavielle.github.io/portfolio"},  
- {title:"Project Showcase",description:"This is a sample project entry. Replace it with a real project description when you're ready.",features:["Add the main website features here","Describe the design and visitor experience","Add a live website link"],url:""},  
- {title:"Creative Website",description:"This is another sample entry for a future website project.",features:["Add project features here","Explain what makes the project unique","Add a live website link"],url:""}  
-];  
-function openProject(i){  
- const p=projects[i];document.getElementById('modalTitle').textContent=p.title;  
- document.getElementById('modalDescription').textContent=p.description;  
- document.getElementById('modalFeatures').innerHTML=p.features.map(x=>'<li>'+x+'</li>').join('');  
- const link=document.getElementById('modalLink');link.style.display=p.url?'inline-block':'none';link.href=p.url||'#';  
- document.getElementById('projectModal').classList.add('open');  
-}  
-function closeProject(){document.getElementById('projectModal').classList.remove('open')}  
-let selectedRating=0;  
-document.querySelectorAll('#rating button').forEach(b=>b.addEventListener('click',()=>{  
- selectedRating=Number(b.dataset.value);  
- document.querySelectorAll('#rating button').forEach(x=>x.classList.toggle('active',Number(x.dataset.value)<=selectedRating));  
-}));  
-function submitReview(e){  
- e.preventDefault();  
- if(!selectedRating){alert('Please select a star rating.');return}  
- const review={name:document.getElementById('reviewName').value.trim(),rating:selectedRating,text:document.getElementById('reviewText').value.trim()};  
- const reviews=JSON.parse(localStorage.getItem('demoReviews')||'[]');reviews.unshift(review);  
- localStorage.setItem('demoReviews',JSON.stringify(reviews.slice(0,30)));  
- renderReviews();e.target.reset();selectedRating=0;  
- document.querySelectorAll('#rating button').forEach(x=>x.classList.remove('active'));  
- alert('Thank you! Your demo review has been saved in this browser.');  
-}  
-function renderReviews(){  
- const reviews=JSON.parse(localStorage.getItem('demoReviews')||'[]');  
- const list=document.getElementById('reviewList');  
- list.innerHTML=reviews.length?reviews.map(r=>'<div class="review-item"><strong>'+escapeText(r.name)+'</strong><div class="stars">'+('★'.repeat(r.rating))+'</div><p>'+escapeText(r.text)+'</p></div>').join(''):'<p class="note">No reviews have been submitted yet.</p>';  
-}  
-function escapeText(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}  
-renderReviews();  
-document.querySelectorAll('.navlinks a').forEach(a=>a.addEventListener('click',()=>document.querySelector('.navlinks').classList.remove('show')));  
-</script> 
-
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin Dashboard | Hade Ravielle</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supabase-config.js"></script>
-<script src="portfolio-live.js"></script>
-<script src="ratings.js"></script>
 
-<link rel="stylesheet" href="hex.css">
-<script src="hex.js"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101010;color:#eee;font-family:Arial,sans-serif}
+header{padding:22px;background:#171717;border-bottom:1px solid #b99445}
+h1,h2,h3{color:#d5b36a}
+main{max-width:1000px;margin:auto;padding:20px}
+section{background:#191919;padding:20px;border:1px solid #38312a;border-radius:12px;margin:18px 0}
+input,textarea,button,select{width:100%;padding:12px;margin:7px 0;border-radius:6px;border:1px solid #555;background:#242424;color:white}
+textarea{min-height:90px;resize:vertical}
+button{background:#c5a15a;color:#111;border:0;font-weight:bold;cursor:pointer}
+button:hover{opacity:.88}
+button.danger{background:#8f3434;color:white}
+button.secondary{background:#444;color:white}
+.item{border:1px solid #444;padding:14px;border-radius:8px;margin:12px 0}
+.small{font-size:13px;color:#aaa}
+.hidden{display:none}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.actions button{flex:1;min-width:100px}
+#status{white-space:pre-wrap;color:#e0c27b}
+.status-draft{color:#e0b96c}
+.status-approved{color:#83d69a}
+.knowledge-content{white-space:pre-wrap;overflow-wrap:anywhere;color:#ccc;line-height:1.5;margin:10px 0}
+.knowledge-toolbar{display:grid;grid-template-columns:2fr 1fr;gap:8px}
 
-</body>                                                                                                                         
+/* HEX CONVERSATION INBOX */
+
+.hex-conversation{
+  background:#202020;
+  border:1px solid #51452f;
+  padding:15px;
+  border-radius:12px;
+  margin:12px 0;
+}
+
+.hex-conversation.selected{
+  border-color:#d5b36a;
+}
+
+.hex-conversation button{
+  margin-top:10px;
+}
+
+.hex-chat-message{
+  padding:14px;
+  border-radius:12px;
+  margin:12px 0;
+  overflow-wrap:anywhere;
+  white-space:pre-wrap;
+  line-height:1.6;
+}
+
+.hex-chat-user{
+  background:#37302a;
+  border:1px solid #80633b;
+}
+
+.hex-chat-assistant{
+  background:#252525;
+  border:1px solid #494949;
+}
+
+.hex-chat-message strong{
+  display:block;
+  color:#d5b36a;
+  margin-bottom:7px;
+}
+
+.hex-chat-time{
+  display:block;
+  color:#999;
+  font-size:11px;
+  margin-top:9px;
+}
+
+.hex-empty{
+  color:#aaa;
+  text-align:center;
+  padding:22px;
+  border:1px dashed #51452f;
+  border-radius:10px;
+}
+
+.hex-inbox-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
+.hex-inbox-header button{
+  width:auto;
+  min-width:120px;
+}
+
+.hex-message-count{
+  color:#d5b36a;
+  font-size:13px;
+  margin:12px 0;
+}
+
+.hex-consent-status{
+  font-size:12px;
+  color:#aaa;
+}
+
+@media(max-width:600px){
+  main{padding:12px}
+  section{padding:15px}
+  .knowledge-toolbar{grid-template-columns:1fr}
+  .hex-conversation{padding:12px}
+  .hex-chat-message{padding:11px}
+  .hex-inbox-header{align-items:stretch}
+  .hex-inbox-header button{width:100%}
+  .actions{flex-direction:column}
+  .actions button{width:100%}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>HADE RAVIELLE</h1>
+  <p>Private Admin Dashboard</p>
+</header>
+
+<main>
+
+<!-- ADMIN LOGIN -->
+
+<section id="login">
+  <h2>Administrator Login</h2>
+  <input id="email" type="email" placeholder="Admin email">
+  <input id="password" type="password" placeholder="Password">
+  <button onclick="login()">Log In</button>
+  <p id="loginMessage" class="small"></p>
+</section>
+
+
+<!-- ADMIN DASHBOARD -->
+
+<div id="dashboard" class="hidden">
+
+<p id="welcome"></p>
+<button class="secondary" onclick="logout()">Log Out</button>
+
+
+<!-- PROJECT MANAGER -->
+
+<section>
+  <h2>Manage Projects</h2>
+
+  <input id="projectId" type="hidden">
+  <input id="title" placeholder="Project title">
+  <input id="slug" placeholder="Project slug (example: my-project)">
+  <input id="category" placeholder="Category">
+
+  <textarea id="summary" placeholder="Short summary"></textarea>
+  <textarea id="description" placeholder="Full project description"></textarea>
+
+  <input id="features" placeholder="Features, separated by commas">
+  <input id="image" placeholder="Project image URL">
+  <input id="website" placeholder="Project website URL">
+
+  <label>
+    <input id="published" type="checkbox" style="width:auto">
+    Publish project
+  </label>
+
+  <button onclick="saveProject()">Save Project</button>
+  <button class="secondary" onclick="clearProject()">Clear Form</button>
+
+  <div id="projects"></div>
+</section>
+
+
+<!-- CUSTOMER REVIEWS -->
+
+<section>
+  <h2>Customer Reviews</h2>
+  <div id="reviews"></div>
+</section>
+
+
+<!-- TEACH HEX -->
+
+<section>
+  <h2>✦ Teach Hex</h2>
+
+  <p class="small">
+    Add information that Hex can use when answering visitors.
+    Only approved entries are intended to be available to Hex.
+  </p>
+
+  <input id="knowledgeId" type="hidden">
+
+  <label class="small" for="knowledgeTitle">Knowledge Title</label>
+  <input id="knowledgeTitle" placeholder="Example: About Hade Ravielle">
+
+  <label class="small" for="knowledgeCategory">Category</label>
+  <input id="knowledgeCategory" list="knowledgeCategories"
+    placeholder="Example: About, Projects, Services, FAQs">
+
+  <datalist id="knowledgeCategories">
+    <option value="About">
+    <option value="Projects">
+    <option value="Services">
+    <option value="FAQs">
+    <option value="Contact">
+    <option value="Policies">
+    <option value="Other">
+  </datalist>
+
+  <label class="small" for="knowledgeContent">Knowledge Content</label>
+  <textarea id="knowledgeContent"
+    placeholder="Write the information you want Hex to learn..."></textarea>
+
+  <label class="small" for="knowledgeStatus">Knowledge Status</label>
+  <select id="knowledgeStatus">
+    <option value="draft">Draft — Hex will not use this</option>
+    <option value="approved">Approved — Available for Hex</option>
+  </select>
+
+  <button onclick="saveKnowledge()">Save Knowledge</button>
+  <button class="secondary" onclick="clearKnowledge()">Clear Form</button>
+
+  <hr style="border-color:#38312a;margin:22px 0">
+
+  <h3>Your Knowledge Library</h3>
+
+  <div class="knowledge-toolbar">
+    <input id="knowledgeSearch"
+      placeholder="Search knowledge..."
+      oninput="renderKnowledge()">
+
+    <select id="knowledgeFilter" onchange="renderKnowledge()">
+      <option value="all">All statuses</option>
+      <option value="approved">Approved only</option>
+      <option value="draft">Draft only</option>
+    </select>
+  </div>
+
+  <p id="knowledgeCount" class="small"></p>
+  <div id="knowledgeList"></div>
+</section>
+
+
+<!-- HEX CONVERSATIONS -->
+
+<section id="hexInbox">
+
+  <div class="hex-inbox-header">
+    <div>
+      <h2>✦ Hex Conversations</h2>
+      <p class="small">
+        View and read conversations visitors have had with Hex.
+      </p>
+    </div>
+
+    <button class="secondary" onclick="loadHexConversations()">
+      ↻ Refresh
+    </button>
+  </div>
+
+  <p id="hexConversationCount" class="small">
+    Loading conversations...
+  </p>
+
+  <div id="hexConversationList"></div>
+
+  <hr style="border-color:#38312a;margin:22px 0">
+
+  <h3>Conversation Messages</h3>
+
+  <p id="hexSelectedConversation" class="small">
+    Select a conversation to read its messages.
+  </p>
+
+  <p id="hexMessageCount" class="hex-message-count"></p>
+
+  <div id="hexConversationMessages"></div>
+
+</section>
+
+
+<!-- WEBSITE SETTINGS -->
+
+<section>
+  <h2>Website Settings</h2>
+
+  <input id="displayName" placeholder="Display name">
+  <textarea id="bio" placeholder="Biography"></textarea>
+  <input id="contactEmail" placeholder="Contact email">
+  <input id="instagram" placeholder="Instagram URL">
+  <input id="facebook" placeholder="Facebook URL">
+  <input id="telegram" placeholder="Telegram URL">
+
+  <button onclick="saveSettings()">Save Website Settings</button>
+</section>
+
+<p id="status"></p>
+
+</div>
+</main>
+
+
+<script>
+
+/* SUPABASE CONFIGURATION */
+
+const SUPABASE_URL =
+  "https://anphmgdkejoyjdbwkjvy.supabase.co";
+
+const SUPABASE_KEY =
+  "sb_publishable_srCbNBG3D3-oF8JBUOfnBw_5eXB6Es2";
+
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+const $ = id => document.getElementById(id);
+
+let knowledgeEntries = [];
+let selectedHexConversationId = null;
+
+
+/* GENERAL STATUS */
+
+function message(text){
+  $("status").textContent = text;
+}
+
+
+/* AUTHENTICATION */
+
+async function login(){
+
+  $("loginMessage").textContent = "Signing in...";
+
+  const {error} = await db.auth.signInWithPassword({
+    email:$("email").value.trim(),
+    password:$("password").value
+  });
+
+  if(error){
+    $("loginMessage").textContent = error.message;
+    return;
+  }
+
+  await checkAdmin();
+}
+
+
+async function checkAdmin(){
+
+  const {data:{user},error:userError} =
+    await db.auth.getUser();
+
+  if(userError || !user){
+    $("login").classList.remove("hidden");
+    $("dashboard").classList.add("hidden");
+    return;
+  }
+
+  const {data,error} = await db.rpc("is_admin");
+
+  if(error || data !== true){
+
+    $("loginMessage").textContent =
+      "This account is not authorized as an administrator.";
+
+    await db.auth.signOut();
+    return;
+  }
+
+  $("login").classList.add("hidden");
+  $("dashboard").classList.remove("hidden");
+
+  $("welcome").textContent =
+    "Signed in as " + user.email;
+
+  await Promise.all([
+    loadProjects(),
+    loadReviews(),
+    loadSettings(),
+    loadKnowledge(),
+    loadHexConversations()
+  ]);
+}
+
+
+async function logout(){
+  await db.auth.signOut();
+  location.reload();
+}
+
+
+/* PROJECTS */
+
+async function loadProjects(){
+
+  const {data,error} = await db.from("projects")
+    .select("*")
+    .order("created_at",{ascending:false});
+
+  if(error){
+    message(error.message);
+    return;
+  }
+
+  $("projects").innerHTML = "";
+
+  (data||[]).forEach(p=>{
+
+    const div = document.createElement("div");
+    div.className = "item";
+
+    const heading = document.createElement("strong");
+    heading.textContent = p.title;
+
+    const info = document.createElement("p");
+    info.className = "small";
+
+    info.textContent =
+      (p.category||"Uncategorized") +
+      " · " +
+      (p.published ? "Published" : "Unpublished");
+
+    const edit = document.createElement("button");
+    edit.textContent = "Edit";
+    edit.onclick = ()=>editProject(p);
+
+    const toggle = document.createElement("button");
+    toggle.className = "secondary";
+    toggle.textContent = p.published ? "Unpublish" : "Publish";
+    toggle.onclick = ()=>toggleProject(p);
+
+    const del = document.createElement("button");
+    del.className = "danger";
+    del.textContent = "Delete";
+    del.onclick = ()=>deleteProject(p.id);
+
+    const actions = document.createElement("div");
+    actions.className = "actions";
+    actions.append(edit,toggle,del);
+
+    div.append(heading,info,actions);
+    $("projects").append(div);
+
+  });
+}
+
+
+function editProject(p){
+
+  $("projectId").value = p.id;
+  $("title").value = p.title||"";
+  $("slug").value = p.slug||"";
+  $("category").value = p.category||"";
+  $("summary").value = p.summary||"";
+  $("description").value = p.description||"";
+
+  $("features").value = (p.features||[]).join(", ");
+
+  $("image").value = p.image_url||"";
+  $("website").value = p.website_url||"";
+  $("published").checked = !!p.published;
+
+  window.scrollTo(0,0);
+}
+
+
+function clearProject(){
+
+  [
+    "projectId","title","slug","category",
+    "summary","description","features","image","website"
+  ].forEach(id=>$(id).value="");
+
+  $("published").checked = false;
+}
+
+
+async function saveProject(){
+
+  const title = $("title").value.trim();
+  const slug = $("slug").value.trim();
+
+  if(!title||!slug){
+    message("Please enter a project title and slug.");
+    return;
+  }
+
+  const record = {
+    title,
+    slug,
+    category:$("category").value.trim(),
+    summary:$("summary").value.trim(),
+    description:$("description").value.trim(),
+
+    features:$("features").value
+      .split(",")
+      .map(x=>x.trim())
+      .filter(Boolean),
+
+    image_url:$("image").value.trim()||null,
+    website_url:$("website").value.trim()||null,
+    published:$("published").checked
+  };
+
+  const id = $("projectId").value;
+
+  const result = id
+    ? await db.from("projects").update(record).eq("id",id)
+    : await db.from("projects").insert(record);
+
+  if(result.error){
+    message(result.error.message);
+    return;
+  }
+
+  message("Project saved successfully.");
+  clearProject();
+  await loadProjects();
+}
+
+
+async function toggleProject(p){
+
+  const {error} = await db.from("projects")
+    .update({published:!p.published})
+    .eq("id",p.id);
+
+  if(error){
+    message(error.message);
+    return;
+  }
+
+  await loadProjects();
+}
+
+
+async function deleteProject(id){
+
+  if(!confirm("Permanently delete this project?"))return;
+
+  const {error} = await db.from("projects")
+    .delete()
+    .eq("id",id);
+
+  if(error){
+    message(error.message);
+    return;
+  }
+
+  message("Project deleted.");
+  await loadProjects();
+}
+
+
+/* REVIEWS */
+
+async function loadReviews(){
+
+  const {data,error} = await db.from("reviews")
+    .select("*")
+    .order("created_at",{ascending:false});
+
+  if(error){
+    message(error.message);
+    return;
+  }
+
+  $("reviews").innerHTML = "";
+
+  (data||[]).forEach(r=>{
+
+    const div = document.createElement("div");
+    div.className = "item";
+
+    const name = document.createElement("strong");
+    name.textContent =
+      r.customer_name + " · " + "★".repeat(r.rating);
+
+    const feedback = document.createElement("p");
+    feedback.textContent = r.feedback;
+
+    const state = document.createElement("p");
+    state.className = "small";
+    state.textContent =
+      r.approved ? "Approved" : "Pending approval";
+
+    const approve = document.createElement("button");
+    approve.textContent = r.approved ? "Unapprove" : "Approve";
+    approve.onclick = ()=>approveReview(r.id,!r.approved);
+
+    const del = document.createElement("button");
+    del.className = "danger";
+    del.textContent = "Delete";
+    del.onclick = ()=>deleteReview(r.id);
+
+    const actions = document.createElement("div");
+    actions.className = "actions";
+    actions.append(approve,del);
+
+    div.append(name,feedback,state,actions);
+    $("reviews").append(div);
+
+  });
+}
+
+
+async function approveReview(id,approved){
+
+  const {error} = await db.from("reviews")
+    .update({approved})
+    .eq("id",id);
+
+  if(error){
+    message(error.message);
+    return;
+  }
+
+  await loadReviews();
+}
+
+
+async function deleteReview(id){
+
+  if(!confirm("Delete this review permanently?"))return;
+
+  const {error} = await db.from("reviews")
+    .delete()
+    .eq("id",id);
+
+  if(error){
+    message(error.message);
+    return;
+  }
+
+  await loadReviews();
+}
+
+
+/* WEBSITE SETTINGS */
+
+async function loadSettings(){
+
+  const {data,error} = await db.from("site_settings")
+    .select("*")
+    .eq("id",1)
+    .maybeSingle();
+
+  if(error){
+    message(error.message);
+    return;
+  }
+
+  if(!data)return;
+
+  $("displayName").value = data.display_name||"";
+  $("bio").value = data.biography||"";
+  $("contactEmail").value = data.email||"";
+
+  $("instagram").value = data.instagram_url||"";
+  $("facebook").value = data.facebook_url||"";
+  $("telegram").value = data.telegram_url||"";
+}
+
+
+async function saveSettings(){
+
+  const record = {
+    display_name:$("displayName").value.trim(),
+    biography:$("bio").value.trim(),
+    email:$("contactEmail").value.trim(),
+    instagram_url:$("instagram").value.trim(),
+    facebook_url:$("facebook").value.trim(),
+    telegram_url:$("telegram").value.trim()
+  };
+
+  const {error} = await db.from("site_settings")
+    .update(record)
+    .eq("id",1);
+
+  if(error){
+    message(error.message);
+    return;
+  }
+
+  message("Website settings saved.");
+}
+
+
+/* HEX KNOWLEDGE MANAGER */
+
+async function loadKnowledge(){
+
+  const {data,error} = await db.from("hex_knowledge")
+    .select("*")
+    .order("updated_at",{ascending:false});
+
+  if(error){
+    message("Could not load Hex knowledge: "+error.message);
+    return;
+  }
+
+  knowledgeEntries = data||[];
+  renderKnowledge();
+}
+
+
+function renderKnowledge(){
+
+  const list = $("knowledgeList");
+  const search = $("knowledgeSearch").value.trim().toLowerCase();
+  const filter = $("knowledgeFilter").value;
+
+  list.innerHTML = "";
+
+  const filtered = knowledgeEntries.filter(k=>{
+
+    const matchesSearch =
+      (k.title||"").toLowerCase().includes(search) ||
+      (k.category||"").toLowerCase().includes(search) ||
+      (k.content||"").toLowerCase().includes(search);
+
+    return matchesSearch &&
+      (filter==="all" || k.status===filter);
+  });
+
+  const approvedCount =
+    knowledgeEntries.filter(k=>k.status==="approved").length;
+
+  $("knowledgeCount").textContent =
+    knowledgeEntries.length+" entries · "+
+    approvedCount+" approved · "+
+    (knowledgeEntries.length-approvedCount)+" drafts";
+
+  if(filtered.length===0){
+    list.textContent = "No matching knowledge entries found.";
+    return;
+  }
+
+  filtered.forEach(k=>{
+
+    const div = document.createElement("div");
+    div.className = "item";
+
+    const heading = document.createElement("strong");
+    heading.textContent = k.title;
+
+    const category = document.createElement("p");
+    category.className = "small";
+    category.textContent = "Category: "+k.category;
+
+    const status = document.createElement("p");
+    status.className = "small "+
+      (k.status==="approved"?"status-approved":"status-draft");
+
+    status.textContent = k.status==="approved"
+      ? "● Approved — available for Hex"
+      : "● Draft — not available for Hex";
+
+    const content = document.createElement("p");
+    content.className = "knowledge-content";
+    content.textContent = k.content;
+
+    const edit = document.createElement("button");
+    edit.textContent = "Edit";
+    edit.onclick = ()=>editKnowledge(k);
+
+    const toggle = document.createElement("button");
+    toggle.className = "secondary";
+    toggle.textContent =
+      k.status==="approved" ? "Move to Draft" : "Approve for Hex";
+    toggle.onclick = ()=>toggleKnowledge(k);
+
+    const del = document.createElement("button");
+    del.className = "danger";
+    del.textContent = "Delete";
+    del.onclick = ()=>deleteKnowledge(k.id);
+
+    const actions = document.createElement("div");
+    actions.className = "actions";
+    actions.append(edit,toggle,del);
+
+    div.append(heading,category,status,content,actions);
+    list.append(div);
+
+  });
+}
+
+
+function clearKnowledge(){
+
+  $("knowledgeId").value = "";
+  $("knowledgeTitle").value = "";
+  $("knowledgeCategory").value = "";
+  $("knowledgeContent").value = "";
+  $("knowledgeStatus").value = "draft";
+}
+
+
+function editKnowledge(k){
+
+  $("knowledgeId").value = k.id;
+  $("knowledgeTitle").value = k.title||"";
+  $("knowledgeCategory").value = k.category||"";
+  $("knowledgeContent").value = k.content||"";
+  $("knowledgeStatus").value = k.status||"draft";
+
+  $("knowledgeTitle").scrollIntoView({
+    behavior:"smooth",
+    block:"center"
+  });
+}
+
+
+async function saveKnowledge(){
+
+  const title = $("knowledgeTitle").value.trim();
+  const category = $("knowledgeCategory").value.trim();
+  const content = $("knowledgeContent").value.trim();
+  const status = $("knowledgeStatus").value;
+  const id = $("knowledgeId").value;
+
+  if(!title||!category||!content){
+    message("Please fill in the knowledge title, category, and content.");
+    return;
+  }
+
+  if(!["draft","approved"].includes(status)){
+    message("Invalid knowledge status.");
+    return;
+  }
+
+  const record = {
+    title,
+    category,
+    content,
+    status,
+    updated_at:new Date().toISOString()
+  };
+
+  const result = id
+    ? await db.from("hex_knowledge").update(record).eq("id",id)
+    : await db.from("hex_knowledge").insert(record);
+
+  if(result.error){
+    message("Could not save knowledge: "+result.error.message);
+    return;
+  }
+
+  message(
+    id
+      ? "Hex knowledge updated successfully."
+      : "New knowledge added successfully."
+  );
+
+  clearKnowledge();
+  await loadKnowledge();
+}
+
+
+async function toggleKnowledge(k){
+
+  const newStatus =
+    k.status==="approved" ? "draft" : "approved";
+
+  const {error} = await db.from("hex_knowledge")
+    .update({
+      status:newStatus,
+      updated_at:new Date().toISOString(
