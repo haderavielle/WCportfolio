@@ -1,4 +1,3 @@
-HTML
 
 <!DOCTYPE html>
 <html lang="en">
@@ -7,6 +6,7 @@ HTML
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Admin Dashboard | Hade Ravielle</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#101010;color:#eee;font-family:Arial,sans-serif}
@@ -43,6 +43,7 @@ button.secondary{background:#444;color:white}
 .hex-chat-message strong{display:block;color:#d5b36a;margin-bottom:7px}
 .hex-chat-time{display:block;color:#999;font-size:11px;margin-top:8px}
 .hex-empty{color:#aaa;text-align:center;padding:20px;border:1px dashed #51452f;border-radius:10px}
+
 @media(max-width:600px){
  main{padding:12px}
  section{padding:15px}
@@ -54,6 +55,7 @@ button.secondary{background:#444;color:white}
 }
 </style>
 </head>
+
 <body>
 
 <header>
@@ -62,6 +64,7 @@ button.secondary{background:#444;color:white}
 </header>
 
 <main>
+
 <section id="login">
 <h2>Administrator Login</h2>
 <input id="email" type="email" placeholder="Admin email">
@@ -71,11 +74,14 @@ button.secondary{background:#444;color:white}
 </section>
 
 <div id="dashboard" class="hidden">
+
 <p id="welcome"></p>
 <button class="secondary" onclick="logout()">Log Out</button>
 
+<!-- PROJECTS -->
 <section>
 <h2>Manage Projects</h2>
+
 <input id="projectId" type="hidden">
 <input id="title" placeholder="Project title">
 <input id="slug" placeholder="Project slug (example: my-project)">
@@ -85,25 +91,41 @@ button.secondary{background:#444;color:white}
 <input id="features" placeholder="Features, separated by commas">
 <input id="image" placeholder="Project image URL">
 <input id="website" placeholder="Project website URL">
-<label><input id="published" type="checkbox" style="width:auto"> Publish project</label>
+
+<label>
+<input id="published" type="checkbox" style="width:auto">
+Publish project
+</label>
+
 <button onclick="saveProject()">Save Project</button>
 <button class="secondary" onclick="clearProject()">Clear Form</button>
+
 <div id="projects"></div>
 </section>
 
+<!-- REVIEWS -->
 <section>
 <h2>Customer Reviews</h2>
 <div id="reviews"></div>
 </section>
 
+<!-- HEX KNOWLEDGE -->
 <section>
 <h2>✦ Teach Hex</h2>
-<p class="small">Add information that Hex can use when answering visitors. Only approved entries are intended to be available to Hex.</p>
+
+<p class="small">
+Add information that Hex can use when answering visitors.
+Only approved entries are intended to be available to Hex.
+</p>
+
 <input id="knowledgeId" type="hidden">
+
 <label class="small" for="knowledgeTitle">Knowledge Title</label>
 <input id="knowledgeTitle" placeholder="Example: About Hade Ravielle">
+
 <label class="small" for="knowledgeCategory">Category</label>
 <input id="knowledgeCategory" list="knowledgeCategories" placeholder="Example: About, Projects, Services, FAQs">
+
 <datalist id="knowledgeCategories">
 <option value="About">
 <option value="Projects">
@@ -113,70 +135,97 @@ button.secondary{background:#444;color:white}
 <option value="Policies">
 <option value="Other">
 </datalist>
+
 <label class="small" for="knowledgeContent">Knowledge Content</label>
 <textarea id="knowledgeContent" placeholder="Write the information you want Hex to learn..."></textarea>
+
 <label class="small" for="knowledgeStatus">Knowledge Status</label>
 <select id="knowledgeStatus">
 <option value="draft">Draft — Hex will not use this</option>
 <option value="approved">Approved — Available for Hex</option>
 </select>
+
 <button onclick="saveKnowledge()">Save Knowledge</button>
 <button class="secondary" onclick="clearKnowledge()">Clear Form</button>
+
 <hr style="border-color:#38312a;margin:22px 0">
+
 <h3 style="color:#d5b36a">Your Knowledge Library</h3>
+
 <div class="knowledge-toolbar">
 <input id="knowledgeSearch" placeholder="Search knowledge..." oninput="renderKnowledge()">
+
 <select id="knowledgeFilter" onchange="renderKnowledge()">
 <option value="all">All statuses</option>
 <option value="approved">Approved only</option>
 <option value="draft">Draft only</option>
 </select>
 </div>
+
 <p id="knowledgeCount" class="small"></p>
 <div id="knowledgeList"></div>
 </section>
 
 <!-- HEX CONVERSATION INBOX -->
 <section id="hexInbox">
+
 <div class="hex-inbox-head">
 <div>
 <h2>✦ Hex Conversations</h2>
 <p class="small">Read conversations visitors have had with Hex.</p>
 </div>
+
 <button class="secondary" onclick="loadHexConversations()">↻ Refresh</button>
 </div>
 
 <p id="hexConversationCount" class="small">Loading conversations...</p>
+
 <div id="hexConversationList"></div>
 
 <hr style="border-color:#38312a;margin:22px 0">
+
 <h3 style="color:#d5b36a">Conversation Messages</h3>
-<p id="hexSelectedConversation" class="small">Select a conversation to read its messages.</p>
+
+<p id="hexSelectedConversation" class="small">
+Select a conversation to read its messages.
+</p>
+
 <p id="hexMessageCount" class="small"></p>
+
 <div id="hexConversationMessages"></div>
+
 </section>
 
+<!-- WEBSITE SETTINGS -->
 <section>
 <h2>Website Settings</h2>
+
 <input id="displayName" placeholder="Display name">
 <textarea id="bio" placeholder="Biography"></textarea>
 <input id="contactEmail" placeholder="Contact email">
 <input id="instagram" placeholder="Instagram URL">
 <input id="facebook" placeholder="Facebook URL">
 <input id="telegram" placeholder="Telegram URL">
+
 <button onclick="saveSettings()">Save Website Settings</button>
 </section>
 
 <p id="status"></p>
+
 </div>
 </main>
 
 <script>
 const SUPABASE_URL = "https://anphmgdkejoyjdbwkjvy.supabase.co";
 const SUPABASE_KEY = "sb_publishable_srCbNBG3D3-oF8JBUOfnBw_5eXB6Es2";
-const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
 
 const $ = id => document.getElementById(id);
+
 let knowledgeEntries = [];
 let selectedHexConversationId = null;
 
@@ -188,19 +237,23 @@ function message(text){
 
 async function login(){
   $("loginMessage").textContent = "Signing in...";
+
   const {error} = await db.auth.signInWithPassword({
     email:$("email").value.trim(),
     password:$("password").value
   });
+
   if(error){
     $("loginMessage").textContent = error.message;
     return;
   }
+
   await checkAdmin();
 }
 
 async function checkAdmin(){
   const {data:{user},error:userError} = await db.auth.getUser();
+
   if(userError || !user){
     $("login").classList.remove("hidden");
     $("dashboard").classList.add("hidden");
@@ -208,14 +261,18 @@ async function checkAdmin(){
   }
 
   const {data,error} = await db.rpc("is_admin");
+
   if(error || data !== true){
-    $("loginMessage").textContent = "This account is not authorized as an administrator.";
+    $("loginMessage").textContent =
+      "This account is not authorized as an administrator.";
+
     await db.auth.signOut();
     return;
   }
 
   $("login").classList.add("hidden");
   $("dashboard").classList.remove("hidden");
+
   $("welcome").textContent = "Signed in as " + user.email;
 
   await Promise.all([
@@ -236,33 +293,47 @@ async function logout(){
 
 async function loadProjects(){
   const {data,error} = await db.from("projects")
-    .select("*").order("created_at",{ascending:false});
-  if(error){message(error.message);return;}
+    .select("*")
+    .order("created_at",{ascending:false});
+
+  if(error){
+    message(error.message);
+    return;
+  }
 
   $("projects").innerHTML = "";
+
   (data||[]).forEach(p=>{
     const div = document.createElement("div");
     div.className = "item";
+
     const heading = document.createElement("strong");
     heading.textContent = p.title;
+
     const info = document.createElement("p");
     info.className = "small";
-    info.textContent = (p.category||"Uncategorized")+" · "+(p.published?"Published":"Unpublished");
+    info.textContent =
+      (p.category||"Uncategorized")+" · "+
+      (p.published?"Published":"Unpublished");
 
     const edit = document.createElement("button");
     edit.textContent = "Edit";
     edit.onclick = ()=>editProject(p);
+
     const toggle = document.createElement("button");
     toggle.className = "secondary";
     toggle.textContent = p.published?"Unpublish":"Publish";
     toggle.onclick = ()=>toggleProject(p);
+
     const del = document.createElement("button");
     del.className = "danger";
     del.textContent = "Delete";
     del.onclick = ()=>deleteProject(p.id);
+
     const actions = document.createElement("div");
     actions.className = "actions";
     actions.append(edit,toggle,del);
+
     div.append(heading,info,actions);
     $("projects").append(div);
   });
@@ -279,51 +350,82 @@ function editProject(p){
   $("image").value = p.image_url||"";
   $("website").value = p.website_url||"";
   $("published").checked = !!p.published;
+
   window.scrollTo(0,0);
 }
 
 function clearProject(){
-  ["projectId","title","slug","category","summary","description","features","image","website"].forEach(id=>$(id).value="");
+  [
+    "projectId","title","slug","category","summary",
+    "description","features","image","website"
+  ].forEach(id=>$(id).value="");
+
   $("published").checked = false;
 }
 
 async function saveProject(){
   const title = $("title").value.trim();
   const slug = $("slug").value.trim();
-  if(!title||!slug){message("Please enter a project title and slug.");return;}
+
+  if(!title||!slug){
+    message("Please enter a project title and slug.");
+    return;
+  }
 
   const record = {
-    title,slug,
+    title,
+    slug,
     category:$("category").value.trim(),
     summary:$("summary").value.trim(),
     description:$("description").value.trim(),
-    features:$("features").value.split(",").map(x=>x.trim()).filter(Boolean),
+    features:$("features").value.split(",")
+      .map(x=>x.trim()).filter(Boolean),
     image_url:$("image").value.trim()||null,
     website_url:$("website").value.trim()||null,
     published:$("published").checked
   };
 
   const id = $("projectId").value;
+
   const result = id
     ? await db.from("projects").update(record).eq("id",id)
     : await db.from("projects").insert(record);
 
-  if(result.error){message(result.error.message);return;}
+  if(result.error){
+    message(result.error.message);
+    return;
+  }
+
   message("Project saved successfully.");
   clearProject();
   await loadProjects();
 }
 
 async function toggleProject(p){
-  const {error} = await db.from("projects").update({published:!p.published}).eq("id",p.id);
-  if(error){message(error.message);return;}
+  const {error} = await db.from("projects")
+    .update({published:!p.published})
+    .eq("id",p.id);
+
+  if(error){
+    message(error.message);
+    return;
+  }
+
   await loadProjects();
 }
 
 async function deleteProject(id){
   if(!confirm("Permanently delete this project?"))return;
-  const {error} = await db.from("projects").delete().eq("id",id);
-  if(error){message(error.message);return;}
+
+  const {error} = await db.from("projects")
+    .delete()
+    .eq("id",id);
+
+  if(error){
+    message(error.message);
+    return;
+  }
+
   message("Project deleted.");
   await loadProjects();
 }
@@ -332,46 +434,76 @@ async function deleteProject(id){
 
 async function loadReviews(){
   const {data,error} = await db.from("reviews")
-    .select("*").order("created_at",{ascending:false});
-  if(error){message(error.message);return;}
+    .select("*")
+    .order("created_at",{ascending:false});
+
+  if(error){
+    message(error.message);
+    return;
+  }
 
   $("reviews").innerHTML = "";
+
   (data||[]).forEach(r=>{
     const div = document.createElement("div");
     div.className = "item";
+
     const name = document.createElement("strong");
-    name.textContent = r.customer_name+" · "+"★".repeat(r.rating);
+    name.textContent =
+      r.customer_name+" · "+"★".repeat(r.rating);
+
     const feedback = document.createElement("p");
     feedback.textContent = r.feedback;
+
     const state = document.createElement("p");
     state.className = "small";
-    state.textContent = r.approved?"Approved":"Pending approval";
+    state.textContent = r.approved
+      ?"Approved"
+      :"Pending approval";
 
     const approve = document.createElement("button");
     approve.textContent = r.approved?"Unapprove":"Approve";
     approve.onclick = ()=>approveReview(r.id,!r.approved);
+
     const del = document.createElement("button");
     del.className = "danger";
     del.textContent = "Delete";
     del.onclick = ()=>deleteReview(r.id);
+
     const actions = document.createElement("div");
     actions.className = "actions";
     actions.append(approve,del);
+
     div.append(name,feedback,state,actions);
     $("reviews").append(div);
   });
 }
 
 async function approveReview(id,approved){
-  const {error} = await db.from("reviews").update({approved}).eq("id",id);
-  if(error){message(error.message);return;}
+  const {error} = await db.from("reviews")
+    .update({approved})
+    .eq("id",id);
+
+  if(error){
+    message(error.message);
+    return;
+  }
+
   await loadReviews();
 }
 
 async function deleteReview(id){
   if(!confirm("Delete this review permanently?"))return;
-  const {error} = await db.from("reviews").delete().eq("id",id);
-  if(error){message(error.message);return;}
+
+  const {error} = await db.from("reviews")
+    .delete()
+    .eq("id",id);
+
+  if(error){
+    message(error.message);
+    return;
+  }
+
   await loadReviews();
 }
 
@@ -379,8 +511,15 @@ async function deleteReview(id){
 
 async function loadSettings(){
   const {data,error} = await db.from("site_settings")
-    .select("*").eq("id",1).maybeSingle();
-  if(error){message(error.message);return;}
+    .select("*")
+    .eq("id",1)
+    .maybeSingle();
+
+  if(error){
+    message(error.message);
+    return;
+  }
+
   if(!data)return;
 
   $("displayName").value = data.display_name||"";
@@ -400,8 +539,16 @@ async function saveSettings(){
     facebook_url:$("facebook").value.trim(),
     telegram_url:$("telegram").value.trim()
   };
-  const {error} = await db.from("site_settings").update(record).eq("id",1);
-  if(error){message(error.message);return;}
+
+  const {error} = await db.from("site_settings")
+    .update(record)
+    .eq("id",1);
+
+  if(error){
+    message(error.message);
+    return;
+  }
+
   message("Website settings saved.");
 }
 
@@ -409,8 +556,14 @@ async function saveSettings(){
 
 async function loadKnowledge(){
   const {data,error} = await db.from("hex_knowledge")
-    .select("*").order("updated_at",{ascending:false});
-  if(error){message("Could not load Hex knowledge: "+error.message);return;}
+    .select("*")
+    .order("updated_at",{ascending:false});
+
+  if(error){
+    message("Could not load Hex knowledge: "+error.message);
+    return;
+  }
+
   knowledgeEntries = data||[];
   renderKnowledge();
 }
@@ -419,6 +572,7 @@ function renderKnowledge(){
   const list = $("knowledgeList");
   const search = $("knowledgeSearch").value.trim().toLowerCase();
   const filter = $("knowledgeFilter").value;
+
   list.innerHTML = "";
 
   const filtered = knowledgeEntries.filter(k=>{
@@ -426,12 +580,17 @@ function renderKnowledge(){
       (k.title||"").toLowerCase().includes(search) ||
       (k.category||"").toLowerCase().includes(search) ||
       (k.content||"").toLowerCase().includes(search);
-    return matchesSearch && (filter==="all" || k.status===filter);
+
+    return matchesSearch &&
+      (filter==="all" || k.status===filter);
   });
 
-  const approvedCount = knowledgeEntries.filter(k=>k.status==="approved").length;
+  const approvedCount =
+    knowledgeEntries.filter(k=>k.status==="approved").length;
+
   $("knowledgeCount").textContent =
-    knowledgeEntries.length+" entries · "+approvedCount+" approved · "+
+    knowledgeEntries.length+" entries · "+
+    approvedCount+" approved · "+
     (knowledgeEntries.length-approvedCount)+" drafts";
 
   if(filtered.length===0){
@@ -442,14 +601,22 @@ function renderKnowledge(){
   filtered.forEach(k=>{
     const div = document.createElement("div");
     div.className = "item";
+
     const heading = document.createElement("strong");
     heading.textContent = k.title;
+
     const category = document.createElement("p");
     category.className = "small";
     category.textContent = "Category: "+k.category;
+
     const status = document.createElement("p");
-    status.className = "small "+(k.status==="approved"?"status-approved":"status-draft");
-    status.textContent = k.status==="approved"?"● Approved — available for Hex":"● Draft — not available for Hex";
+    status.className = "small "+
+      (k.status==="approved"?"status-approved":"status-draft");
+
+    status.textContent = k.status==="approved"
+      ?"● Approved — available for Hex"
+      :"● Draft — not available for Hex";
+
     const content = document.createElement("p");
     content.className = "knowledge-content";
     content.textContent = k.content;
@@ -457,17 +624,23 @@ function renderKnowledge(){
     const edit = document.createElement("button");
     edit.textContent = "Edit";
     edit.onclick = ()=>editKnowledge(k);
+
     const toggle = document.createElement("button");
     toggle.className = "secondary";
-    toggle.textContent = k.status==="approved"?"Move to Draft":"Approve for Hex";
+    toggle.textContent = k.status==="approved"
+      ?"Move to Draft"
+      :"Approve for Hex";
     toggle.onclick = ()=>toggleKnowledge(k);
+
     const del = document.createElement("button");
     del.className = "danger";
     del.textContent = "Delete";
     del.onclick = ()=>deleteKnowledge(k.id);
+
     const actions = document.createElement("div");
     actions.className = "actions";
     actions.append(edit,toggle,del);
+
     div.append(heading,category,status,content,actions);
     list.append(div);
   });
@@ -487,7 +660,11 @@ function editKnowledge(k){
   $("knowledgeCategory").value = k.category||"";
   $("knowledgeContent").value = k.content||"";
   $("knowledgeStatus").value = k.status||"draft";
-  $("knowledgeTitle").scrollIntoView({behavior:"smooth",block:"center"});
+
+  $("knowledgeTitle").scrollIntoView({
+    behavior:"smooth",
+    block:"center"
+  });
 }
 
 async function saveKnowledge(){
@@ -501,36 +678,71 @@ async function saveKnowledge(){
     message("Please fill in the knowledge title, category, and content.");
     return;
   }
+
   if(!["draft","approved"].includes(status)){
     message("Invalid knowledge status.");
     return;
   }
 
-  const record = {title,category,content,status,updated_at:new Date().toISOString()};
+  const record = {
+    title,
+    category,
+    content,
+    status,
+    updated_at:new Date().toISOString()
+  };
+
   const result = id
     ? await db.from("hex_knowledge").update(record).eq("id",id)
     : await db.from("hex_knowledge").insert(record);
 
-  if(result.error){message("Could not save knowledge: "+result.error.message);return;}
-  message(id?"Hex knowledge updated successfully.":"New knowledge added successfully.");
+  if(result.error){
+    message("Could not save knowledge: "+result.error.message);
+    return;
+  }
+
+  message(id
+    ?"Hex knowledge updated successfully."
+    :"New knowledge added successfully.");
+
   clearKnowledge();
   await loadKnowledge();
 }
 
 async function toggleKnowledge(k){
   const newStatus = k.status==="approved"?"draft":"approved";
+
   const {error} = await db.from("hex_knowledge")
-    .update({status:newStatus,updated_at:new Date().toISOString()})
+    .update({
+      status:newStatus,
+      updated_at:new Date().toISOString()
+    })
     .eq("id",k.id);
-  if(error){message("Could not change status: "+error.message);return;}
-  message(newStatus==="approved"?"Knowledge approved for Hex.":"Knowledge moved to drafts.");
+
+  if(error){
+    message("Could not change status: "+error.message);
+    return;
+  }
+
+  message(newStatus==="approved"
+    ?"Knowledge approved for Hex."
+    :"Knowledge moved to drafts.");
+
   await loadKnowledge();
 }
 
 async function deleteKnowledge(id){
   if(!confirm("Permanently delete this knowledge entry?"))return;
-  const {error} = await db.from("hex_knowledge").delete().eq("id",id);
-  if(error){message("Could not delete knowledge: "+error.message);return;}
+
+  const {error} = await db.from("hex_knowledge")
+    .delete()
+    .eq("id",id);
+
+  if(error){
+    message("Could not delete knowledge: "+error.message);
+    return;
+  }
+
   message("Knowledge entry deleted.");
   await loadKnowledge();
 }
@@ -540,15 +752,18 @@ async function deleteKnowledge(id){
 async function loadHexConversations(){
   const list = $("hexConversationList");
   const count = $("hexConversationCount");
-  list.textContent = "Loading conversations...";
+
+  list.innerHTML = "Loading conversations...";
   count.textContent = "Loading conversations...";
 
+  
   const {data,error} = await db.from("hex_conversations")
     .select("id,visitor_id,consent_given,started_at,last_message_at")
     .order("last_message_at",{ascending:false});
 
   if(error){
-    list.textContent = "Could not load conversations: "+error.message;
+    list.textContent =
+      "Could not load conversations: "+error.message;
     count.textContent = "Inbox could not be loaded.";
     message("Hex inbox: "+error.message);
     return;
@@ -556,9 +771,10 @@ async function loadHexConversations(){
 
   const rows = data||[];
   list.innerHTML = "";
+
   count.textContent = rows.length+" conversation(s) found.";
 
-  if(!rows.length){
+  if(rows.length===0){
     const empty = document.createElement("div");
     empty.className = "hex-empty";
     empty.textContent = "No Hex conversations have been recorded yet.";
@@ -566,36 +782,46 @@ async function loadHexConversations(){
     return;
   }
 
-  ro
-ws.forEach(c=>{
+  rows.forEach(c=>{
     const div = document.createElement("div");
     div.className = "hex-conversation";
 
     const heading = document.createElement("strong");
-    heading.textContent = "Conversation · "+c.id.slice(0,8);
+    heading.textContent =
+      "Conversation · "+String(c.id).slice(0,8);
 
     const details = document.createElement("p");
     details.className = "small";
     details.textContent =
       "Visitor: "+(c.visitor_id||"Unknown")+
-      "\nStarted: "+(c.started_at?new Date(c.started_at).toLocaleString():"Unknown")+
-      "\nLast message: "+(c.last_message_at?new Date(c.last_message_at).toLocaleString():"Unknown")+
+      "\nStarted: "+
+      (c.started_at
+        ?new Date(c.started_at).toLocaleString()
+        :"Unknown")+
+      "\nLast message: "+
+      (c.last_message_at
+        ?new Date(c.last_message_at).toLocaleString()
+        :"Unknown")+
       "\nConsent: "+(c.consent_given?"Given":"Not recorded");
 
     const button = document.createElement("button");
+    button.type = "button";
     button.textContent = "Read Conversation";
-    button.onclick = ()=>{
-      document.querySelectorAll(".hex-conversation").forEach(el=>{
-        el.classList.remove("active");
-      });
+
+    button.addEventListener("click",async ()=>{
+      document.querySelectorAll(".hex-conversation")
+        .forEach(item=>item.classList.remove("active"));
+
       div.classList.add("active");
-      loadHexMessages(c);
-    };
+      await loadHexMessages(c);
+    });
 
     div.append(heading,details,button);
     list.append(div);
   });
 }
+
+/* LOAD CONVERSATION MESSAGES */
 
 async function loadHexMessages(conversation){
   selectedHexConversationId = conversation.id;
@@ -612,31 +838,41 @@ async function loadHexMessages(conversation){
     .order("created_at",{ascending:true});
 
   if(error){
-    $("hexMessageCount").textContent = "Could not load messages.";
-    $("hexConversationMessages").textContent = error.message;
+    $("hexMessageCount").textContent =
+      "Could not load messages.";
+
+    $("hexConversationMessages").textContent =
+      error.message;
+
     message("Hex messages: "+error.message);
     return;
   }
 
   const messages = data||[];
   const container = $("hexConversationMessages");
+
   container.innerHTML = "";
 
   $("hexMessageCount").textContent =
     messages.length+" message(s) in this conversation.";
 
-  if(!messages.length){
-    container.textContent = "This conversation has no messages.";
+  if(messages.length===0){
+    container.textContent =
+      "This conversation has no messages.";
     return;
   }
 
   messages.forEach(m=>{
     const div = document.createElement("div");
+
     div.className = "hex-chat-message "+
-      (m.role==="user"?"hex-chat-user":"hex-chat-assistant");
+      (m.role==="user"
+        ?"hex-chat-user"
+        :"hex-chat-assistant");
 
     const role = document.createElement("strong");
-    role.textContent = m.role==="user"?"Visitor":"Hex";
+    role.textContent =
+      m.role==="user"?"Visitor":"Hex";
 
     const content = document.createElement("div");
     content.textContent = m.content||"";
@@ -644,8 +880,8 @@ async function loadHexMessages(conversation){
     const time = document.createElement("span");
     time.className = "hex-chat-time";
     time.textContent = m.created_at
-      ? new Date(m.created_at).toLocaleString()
-      : "";
+      ?new Date(m.created_at).toLocaleString()
+      :"";
 
     div.append(role,content,time);
     container.append(div);
@@ -661,8 +897,10 @@ db.auth.onAuthStateChange((event,session)=>{
   }
 });
 
+/* INITIALIZE ADMIN DASHBOARD */
+
 checkAdmin();
+
 </script>
 </body>
 </html>
-
