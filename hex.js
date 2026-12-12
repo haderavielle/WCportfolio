@@ -2,6 +2,9 @@
 (() => {
   "use strict";
 
+  // Prevent duplicate Hex widgets.
+  if (document.getElementById("hex-launcher")) return;
+
   const launcher = document.createElement("button");
   launcher.id = "hex-launcher";
   launcher.type = "button";
@@ -16,17 +19,26 @@
     <div class="hex-head">
       <strong>Hex</strong>
       <div class="hex-actions">
-        <button type="button" id="hex-theme" aria-label="Toggle appearance">◐</button>
-        <button type="button" id="hex-close" aria-label="Close chat">×</button>
+        <button type="button" id="hex-theme"
+          aria-label="Toggle appearance">◐</button>
+        <button type="button" id="hex-clear"
+          aria-label="Clear chat">Clear</button>
+        <button type="button" id="hex-close"
+          aria-label="Close chat">×</button>
       </div>
     </div>
 
     <div class="hex-notice">
-      I'm Hade's portfolio assistant. Messages may be stored so Hade can review and improve the experience. Please don't share sensitive information.
+      I'm Hade's portfolio assistant. Messages may be stored
+      so Hade can review and improve the experience.
+      Please don't share sensitive information.
     </div>
 
     <div class="hex-consent" id="hex-consent">
-      <p>Before chatting, please agree that your messages may be processed and stored for this conversation.</p>
+      <p>
+        Before chatting, please agree that your messages may
+        be processed and stored for this conversation.
+      </p>
       <label>
         <input id="hex-agree" type="checkbox">
         I agree to the privacy notice.
@@ -51,12 +63,14 @@
         autocomplete="off"
         placeholder="Ask me something..."
         aria-label="Your message"
+        required
       >
       <button type="submit">Send</button>
     </form>
 
     <div class="hex-foot">
-      You can close this panel anytime. Clear chat clears this browser session only.
+      You can close this panel anytime.
+      Clear chat clears this browser session only.
     </div>
   `;
 
@@ -67,8 +81,10 @@
   let conversationId = null;
   let sessionToken = null;
   let busy = false;
+  let welcomed = false;
 
   const storageKey = "hex_session_v1";
+  const messagesKey = "hex_messages_v1";
 
   function showError(message) {
     $("hex-error").textContent = message || "";
@@ -84,32 +100,89 @@
       $("hex-messages").scrollHeight;
   }
 
-  function revealChat() {
+  function saveMessages() {
+    try {
+      const messages = Array.from(
+        $("hex-messages").querySelectorAll(".hex-msg")
+      ).map(element => ({
+        text: element.textContent,
+        sender: element.classList.contains("user")
+          ? "user"
+          : "assistant"
+      }));
+
+      sessionStorage.setItem(
+        messagesKey,
+        JSON.stringify(messages)
+      );
+    } catch {
+      // Storage may be unavailable.
+    }
+  }
+
+  function restoreMessages() {
+    try {
+      const messages = JSON.parse(
+        sessionStorage.getItem(messagesKey) || "[]"
+      );
+
+      if (Array.isArray(messages)) {
+        messages.forEach(message => {
+          if (
+            typeof message.text === "string" &&
+            ["user", "assistant"].includes(message.sender)
+          ) {
+            addMessage(message.text, message.sender);
+          }
+        });
+      }
+    } catch {
+      sessionStorage.removeItem(messagesKey);
+    }
+  }
+
+  function revealChat(restore = false) {
     $("hex-consent").hidden = true;
     $("hex-messages").hidden = false;
     $("hex-suggestions").hidden = false;
     $("hex-form").hidden = false;
 
-    addMessage(
-      "Hello! I can help you learn about Hade, his projects, and services.",
-      "assistant"
-    );
+    if (restore) {
+      restoreMessages();
+    }
+
+    if (!welcomed && $("hex-messages").children.length === 0) {
+      addMessage(
+        "Hello! I can help you learn about Hade, his projects, and services.",
+        "assistant"
+      );
+      saveMessages();
+    }
+
+    welcomed = true;
   }
 
   async function invokeFunction(body) {
     if (
       typeof supabaseClient === "undefined" ||
+      !supabaseClient ||
       !supabaseClient.functions
     ) {
-      throw new Error("Supabase is not available on this page.");
+      throw new Error(
+        "Supabase is not available on this page. Please check your Supabase setup."
+      );
     }
 
     const { data, error } =
-      await supabaseClient.functions.invoke("hex-chat", {
+      await supabaseClient.functions.invoke("hex-chat-", {
         body
       });
 
-    if (error) throw error;
+    if (error) {
+      throw new Error(
+        error.message || "Could not connect to the Hex service."
+      );
+    }
 
     if (!data || data.error) {
       throw new Error(
@@ -126,6 +199,9 @@
       return;
     }
 
+    if (busy) return;
+
+    busy = true;
     showError("");
     $("hex-start").disabled = true;
 
@@ -134,6 +210,12 @@
         action: "start",
         consent: true
       });
+
+      if (!data.conversation_id || !data.session_token) {
+        throw new Error(
+          "The server did not return a valid chat session."
+        );
+      }
 
       conversationId = data.conversation_id;
       sessionToken = data.session_token;
@@ -146,12 +228,15 @@
         })
       );
 
+      sessionStorage.removeItem(messagesKey);
+
       revealChat();
     } catch (error) {
       showError(
         error.message || "Could not start the chat. Please try again."
       );
     } finally {
+      busy = false;
       $("hex-start").disabled = false;
     }
   }
@@ -159,7 +244,12 @@
   async function sendMessage(message) {
     message = message.trim();
 
-    if (!message || busy || !conversationId || !sessionToken) {
+    if (
+      !message ||
+      busy ||
+      !conversationId ||
+      !sessionToken
+    ) {
       return;
     }
 
@@ -167,6 +257,8 @@
     showError("");
 
     addMessage(message, "user");
+    saveMessages();
+
     $("hex-input").value = "";
 
     const typing = document.createElement("div");
@@ -174,6 +266,12 @@
     typing.textContent = "Hex is thinking…";
 
     $("hex-messages").appendChild(typing);
+
+    const sendButton = $("hex-form").querySelector(
+      'button[type="submit"]'
+    );
+
+    sendButton.disabled = true;
 
     try {
       const data = await invokeFunction({
@@ -186,9 +284,12 @@
       typing.remove();
 
       addMessage(
-        data.reply || "I couldn't prepare a reply. Please try again.",
+        data.reply ||
+          "I couldn't prepare a reply. Please try again.",
         "assistant"
       );
+
+      saveMessages();
 
     } catch (error) {
       typing.remove();
@@ -198,7 +299,32 @@
       );
     } finally {
       busy = false;
+      sendButton.disabled = false;
+      $("hex-input").focus();
     }
+  }
+
+  function clearChat() {
+    if (busy) {
+      showError("Please wait until Hex finishes responding.");
+      return;
+    }
+
+    conversationId = null;
+    sessionToken = null;
+    welcomed = false;
+
+    sessionStorage.removeItem(storageKey);
+    sessionStorage.removeItem(messagesKey);
+
+    $("hex-messages").replaceChildren();
+    $("hex-messages").hidden = true;
+    $("hex-suggestions").hidden = true;
+    $("hex-form").hidden = true;
+    $("hex-consent").hidden = false;
+    $("hex-agree").checked = false;
+
+    showError("");
   }
 
   launcher.addEventListener("click", () => {
@@ -217,10 +343,17 @@
   });
 
   $("hex-suggestions").addEventListener("click", event => {
-    if (event.target.tagName === "BUTTON") {
-      sendMessage(event.target.textContent);
+    const button = event.target.closest("button");
+
+    if (
+      button &&
+      $("hex-suggestions").contains(button)
+    ) {
+      sendMessage(button.textContent);
     }
   });
+
+  $("hex-clear").addEventListener("click", clearChat);
 
   $("hex-theme").addEventListener("click", () => {
     const light = panel.dataset.light !== "1";
@@ -240,13 +373,18 @@
       sessionStorage.getItem(storageKey) || "null"
     );
 
-    if (saved?.conversationId && saved?.sessionToken) {
+    if (
+      saved?.conversationId &&
+      saved?.sessionToken
+    ) {
       conversationId = saved.conversationId;
       sessionToken = saved.sessionToken;
-      revealChat();
+
+      revealChat(true);
     }
   } catch {
     sessionStorage.removeItem(storageKey);
+    sessionStorage.removeItem(messagesKey);
   }
 })();
-      
+                
