@@ -747,3 +747,128 @@
     transition: none;
   }
    }
+
+
+/* =========================================
+   HEX INTERACTIVE MASCOT
+========================================= */
+
+.hex-floating-mascot {
+  pointer-events: auto;
+  cursor: pointer;
+  transition: transform .25s ease, filter .25s ease;
+}
+
+.hex-floating-mascot:hover {
+  transform: scale(1.08);
+  filter: drop-shadow(0 7px 15px #d6b46a88);
+}
+
+.hex-floating-mascot:focus-visible {
+  outline: 2px solid var(--hex-gold);
+  outline-offset: 4px;
+  border-radius: 50%;
+}
+
+.hex-floating-mascot.hex-reaction {
+  animation: hexReaction .55s ease;
+}
+
+@keyframes hexReaction {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.13) rotate(-5deg); }
+  70% { transform: scale(.96) rotate(4deg); }
+  100% { transform: scale(1); }
+}
+
+/* =========================================
+   WELCOME SPEECH BUBBLE
+========================================= */
+
+#hex-welcome-bubble {
+  position: fixed;
+  right: 145px;
+  bottom: 112px;
+  z-index: 9998;
+
+  max-width: 220px;
+  padding: 12px 16px;
+
+  background: #211f1b;
+  color: #f6f3ec;
+
+  border: 1px solid #d6b46a;
+  border-radius: 18px 18px 4px 18px;
+
+  font: 12px/1.5 'DM Sans', sans-serif;
+  text-align: center;
+
+  box-shadow: 0 8px 25px #0005;
+
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px) scale(.95);
+
+  transition:
+    opacity .3s ease,
+    transform .3s ease,
+    visibility .3s ease;
+
+  pointer-events: none;
+}
+
+#hex-welcome-bubble.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
+}
+
+#hex-welcome-bubble::after {
+  content: "";
+  position: absolute;
+
+  right: 15px;
+  bottom: -8px;
+
+  width: 14px;
+  height: 14px;
+
+  background: #211f1b;
+
+  border-right: 1px solid #d6b46a;
+  border-bottom: 1px solid #d6b46a;
+
+  transform: rotate(45deg);
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+  #hex-welcome-bubble {
+    right: 112px;
+    bottom: 95px;
+
+    max-width: 190px;
+    padding: 10px 13px;
+
+    font-size: 11px;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .hex-floating-mascot,
+  .hex-floating-mascot.hex-reaction {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  #hex-welcome-bubble {
+    transition: none;
+  }
+}
