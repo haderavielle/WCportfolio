@@ -1460,3 +1460,20 @@ html {
     scroll-behavior: auto;
   }
 }
+
+/* ACTIVE NAVIGATION INDICATOR */
+.navlinks a.active {
+  color: #f0d9a5 !important;
+  opacity: 1;
+}
+
+.navlinks a.active::after {
+  width: 100%;
+}
+
+@media (max-width: 900px) {
+  .navlinks a.active {
+    padding-left: 12px;
+    border-left: 2px solid #f0d9a5;
+  }
+}
