@@ -1164,3 +1164,40 @@ iframe {
   pointer-events: none;
   transition: width .08s linear;
 }
+
+
+/* =========================================
+   PREMIUM SECTION TRANSITIONS
+========================================= */
+
+section {
+  scroll-margin-top: 90px;
+}
+
+section:not(.hero) {
+  position: relative;
+}
+
+section:not(.hero) .section-heading {
+  animation: sectionHeadingReveal both;
+  animation-timeline: view();
+  animation-range: entry 0% entry 35%;
+}
+
+@keyframes sectionHeadingReveal {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  section:not(.hero) .section-heading {
+    animation: none !important;
+  }
+}
