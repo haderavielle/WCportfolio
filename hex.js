@@ -414,6 +414,7 @@
   // =========================================
 
   function revealChat(restore = false) {
+    $("hex-panel").classList.add("chat-active");
     $("hex-consent").hidden = true;
     $("hex-messages").hidden = false;
     $("hex-suggestions").hidden = false;
