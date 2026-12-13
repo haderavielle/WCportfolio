@@ -633,4 +633,302 @@ footer {
 }
 
 
+/* =========================================
+   HADE RAVIELLE — PREMIUM ANIMATION SYSTEM
+========================================= */
 
+/* GLOBAL SMOOTHNESS */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+a, button, .project, .service, .contact-link {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* HERO ENTRANCE */
+
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(35px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero .eyebrow {
+  animation: heroFadeUp .8s ease both;
+}
+
+.hero h1 {
+  animation: heroFadeUp .9s .12s ease both;
+}
+
+.hero p {
+  animation: heroFadeUp .9s .24s ease both;
+}
+
+.hero .actions {
+  animation: heroFadeUp .9s .36s ease both;
+}
+
+/* PROFILE PHOTO FLOAT */
+
+@keyframes profileFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+.hero-art .monogram {
+  animation:
+    heroFadeUp 1s .2s ease both,
+    profileFloat 5s 1.2s ease-in-out infinite;
+  filter: drop-shadow(0 12px 25px #d8b87530);
+}
+
+/* HERO GOLDEN LIGHT */
+
+@keyframes goldenPulse {
+  0%, 100% {
+    box-shadow:
+      0 25px 80px #0009,
+      inset 0 0 80px #0008;
+  }
+  50% {
+    box-shadow:
+      0 25px 85px #0009,
+      0 0 35px #d8b87520,
+      inset 0 0 90px #d8b87512;
+  }
+}
+
+.hero-art {
+  animation: goldenPulse 5s ease-in-out infinite;
+}
+
+/* ANIMATED SECTION HEADINGS */
+
+.section-head {
+  animation: heroFadeUp .8s ease both;
+}
+
+/* PROJECT CARD ANIMATIONS */
+
+.project {
+  transform: translateY(0);
+  transition:
+    transform .4s cubic-bezier(.2,.8,.2,1),
+    border-color .4s ease,
+    box-shadow .4s ease;
+}
+
+.project:hover {
+  transform: translateY(-12px);
+  border-color: var(--gold-light);
+  box-shadow:
+    0 22px 55px #0009,
+    0 0 22px #d8b87512;
+}
+
+.project-image {
+  overflow: hidden;
+}
+
+.project-image img {
+  transition: transform .7s cubic-bezier(.2,.8,.2,1);
+}
+
+.project:hover .project-image img {
+  transform: scale(1.09);
+}
+
+.project-info h3 {
+  transition: color .3s ease;
+}
+
+.project:hover .project-info h3 {
+  color: var(--gold-light);
+}
+
+.view {
+  transition: letter-spacing .3s ease;
+}
+
+.project:hover .view {
+  letter-spacing: 2px;
+}
+
+/* SERVICES */
+
+.service {
+  transition:
+    transform .4s ease,
+    border-color .4s ease,
+    background .4s ease,
+    box-shadow .4s ease;
+}
+
+.service:hover {
+  transform: translateY(-9px);
+  border-color: var(--gold);
+  box-shadow: 0 15px 35px #0007;
+}
+
+.service:after {
+  transition: transform .6s ease;
+}
+
+.service:hover:after {
+  transform: scale(1.5);
+}
+
+/* BUTTON SHINE */
+
+.btn {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform .3s ease,
+    box-shadow .3s ease,
+    background .3s ease;
+}
+
+.btn::after {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -100%;
+  width: 45%;
+  height: 200%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #ffffff55,
+    transparent
+  );
+  transform: rotate(20deg);
+  transition: left .65s ease;
+}
+
+.btn:hover::after {
+  left: 150%;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px #d8b87525;
+}
+
+/* NAVIGATION UNDERLINE */
+
+.navlinks a {
+  position: relative;
+}
+
+.navlinks a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -7px;
+  width: 0;
+  height: 1px;
+  background: var(--gold-light);
+  transition: width .3s ease;
+}
+
+.navlinks a:hover::after {
+  width: 100%;
+}
+
+/* CONTACT LINKS */
+
+.contact-link {
+  transition:
+    transform .3s ease,
+    border-color .3s ease,
+    background .3s ease;
+}
+
+.contact-link:hover {
+  transform: translateY(-5px);
+  border-color: var(--gold-light);
+}
+
+/* REVIEW CARDS */
+
+.review-item {
+  transition:
+    padding-left .3s ease,
+    border-color .3s ease;
+}
+
+.review-item:hover {
+  padding-left: 8px;
+  border-color: var(--gold);
+}
+
+/* MODAL ENTRANCE */
+
+@keyframes modalEnter {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.modal.open .modal-content {
+  animation: modalEnter .35s ease both;
+}
+
+/* FOOTER */
+
+footer {
+  transition: border-color .3s ease;
+}
+
+footer:hover {
+  border-color: #d8b87555;
+}
+
+/* MOBILE OPTIMIZATION */
+
+@media (max-width: 800px) {
+  .project:hover,
+  .service:hover,
+  .contact-link:hover {
+    transform: none;
+  }
+
+  .hero-art .monogram {
+    animation: heroFadeUp 1s .2s ease both;
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
