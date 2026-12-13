@@ -391,18 +391,29 @@ document.addEventListener('click', (event) => {
 // BACK TO TOP BUTTON
 const backToTop = document.getElementById('back-to-top');
 
+function updateBackToTop() {
+  const scrollPosition =
+    window.pageYOffset ||
+    document.documentElement.scrollTop ||
+    document.body.scrollTop ||
+    0;
+
+  if (backToTop) {
+    backToTop.classList.toggle('visible', scrollPosition > 250);
+  }
+}
+
 if (backToTop) {
-  window.addEventListener('scroll', () => {
-    backToTop.classList.toggle('visible', window.scrollY > 350);
-  }, { passive: true });
+  window.addEventListener('scroll', updateBackToTop, { passive: true });
+  document.addEventListener('scroll', updateBackToTop, { passive: true });
+  window.addEventListener('load', updateBackToTop);
+  updateBackToTop();
 
   backToTop.addEventListener('click', () => {
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth'
-    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   });
-}
+ }
+
  
 </script> 
 
