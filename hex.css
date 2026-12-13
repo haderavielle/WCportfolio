@@ -513,7 +513,7 @@
 .hex-foot {
   flex-shrink: 0;
 
-  padding: 0 16px 12px;
+  padding: 0 16px 5px;
 
   color: #888;
 
@@ -1062,7 +1062,7 @@ img.hex-floating-mascot:active {
 
 /* Compact message input */
 #hex-panel .hex-form {
-  padding: 5px 10px !important;
+  padding: 5px 10px 1px !important;
 }
 
 #hex-panel .hex-form input {
