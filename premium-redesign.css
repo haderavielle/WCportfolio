@@ -1408,3 +1408,42 @@ section::after {
     transform: translateY(-7px) rotate(-45deg);
   }
 }
+
+/* FIX: MOBILE HAMBURGER ICON */
+@media screen and (max-width: 900px) {
+  button.menu {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 5px !important;
+    width: 42px !important;
+    height: 42px !important;
+    padding: 0 !important;
+    background: rgba(216,184,117,.08) !important;
+    border: 1px solid rgba(216,184,117,.5) !important;
+  }
+
+  button.menu span {
+    display: block !important;
+    width: 20px !important;
+    height: 2px !important;
+    min-height: 2px !important;
+    background: #f0d9a5 !important;
+    opacity: 1 !important;
+    border-radius: 2px !important;
+    transition: transform .3s ease, opacity .3s ease !important;
+  }
+
+  button.menu.active span:first-child {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  button.menu.active span:nth-child(2) {
+    opacity: 0 !important;
+  }
+
+  button.menu.active span:last-child {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+}
