@@ -224,7 +224,11 @@ padding: 25px;
  <div class="container">  
   <nav>  
    <a class="logo" href="#home">HADE RAVIELLE<span>Website Creator</span></a>  
-   <button class="menu" onclick="document.querySelector('.navlinks').classList.toggle('show')" aria-label="Open menu">☰</button>  
+   <button class="menu" onclick="this.classList.toggle('active'); document.querySelector('.navlinks').classList.toggle('show')" aria-label="Toggle navigation">
+  <span></span>
+  <span></span>
+  <span></span>
+   </button>  
    <div class="navlinks">  
     <a href="#home">Home</a><a href="#about">About</a><a href="#portfolio">Portfolio</a><a href="#services">Services</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a>  
    </div>  
