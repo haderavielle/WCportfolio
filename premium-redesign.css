@@ -1027,3 +1027,242 @@ footer:hover {
     transform: none !important;
   }
 }
+
+
+/* =========================================
+   STAGE 3 — PREMIUM MICRO-INTERACTIONS
+========================================= */
+
+/* GOLD SECTION DIVIDER */
+
+section {
+  position: relative;
+}
+
+section::after {
+  content: "";
+  display: block;
+  width: 55px;
+  height: 1px;
+  margin: 45px auto 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--gold),
+    transparent
+  );
+  opacity: .45;
+  transition: width .5s ease, opacity .5s ease;
+}
+
+section:hover::after {
+  width: 110px;
+  opacity: .9;
+}
+
+/* HEADING GOLD HIGHLIGHT */
+
+.section-head h2 {
+  transition: text-shadow .4s ease;
+}
+
+.section-head:hover h2 {
+  text-shadow: 0 0 25px #d8b87535;
+}
+
+/* SOCIAL ICON INTERACTIONS */
+
+.socials a,
+.social-links a {
+  transition:
+    transform .3s ease,
+    color .3s ease,
+    background .3s ease,
+    border-color .3s ease;
+}
+
+.socials a:hover,
+.social-links a:hover {
+  transform: translateY(-5px) rotate(5deg);
+  color: var(--gold-light);
+  border-color: var(--gold);
+}
+
+/* PROJECT IMAGE OVERLAY */
+
+.project-image {
+  position: relative;
+}
+
+.project-image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    135deg,
+    #d8b87520,
+    transparent 55%
+  );
+  opacity: 0;
+  transition: opacity .4s ease;
+}
+
+.project:hover .project-image::after {
+  opacity: 1;
+}
+
+/* INPUT FOCUS EFFECT */
+
+input,
+textarea,
+select {
+  transition:
+    border-color .3s ease,
+    box-shadow .3s ease;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px #d8b87520;
+}
+
+/* ACCESSIBLE KEYBOARD FOCUS */
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--gold-light);
+  outline-offset: 4px;
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  section::after,
+  .section-head h2,
+  .socials a,
+  .social-links a,
+  .project-image::after,
+  input,
+  textarea,
+  select {
+    transition: none !important;
+  }
+}
+
+
+/* =========================================
+   STAGE 4 — AMBIENT GOLD ATMOSPHERE
+========================================= */
+
+/* SOFT GOLD AMBIENT GLOW */
+
+@keyframes ambientGlow {
+  0%, 100% {
+    opacity: .18;
+    transform: scale(1);
+  }
+  50% {
+    opacity: .35;
+    transform: scale(1.08);
+  }
+}
+
+.hero {
+  isolation: isolate;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 420px;
+  height: 420px;
+  top: 5%;
+  left: -180px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    #d8b87522,
+    transparent 70%
+  );
+  pointer-events: none;
+  animation: ambientGlow 8s ease-in-out infinite;
+}
+
+/* SUBTLE GOLD BACKGROUND LIGHT */
+
+@keyframes backgroundShift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.hero {
+  background-size: 120% 120%;
+  animation: backgroundShift 18s ease-in-out infinite;
+}
+
+/* GOLDEN ORBIT AROUND PROFILE */
+
+@keyframes orbitSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.hero-art::before {
+  animation: orbitSpin 35s linear infinite;
+}
+
+/* SOFT GOLD BORDER SHIMMER */
+
+@keyframes borderGlow {
+  0%, 100% {
+    box-shadow: 0 0 0 transparent;
+  }
+  50% {
+    box-shadow: 0 0 22px #d8b87518;
+  }
+}
+
+.about-card,
+.review-form {
+  animation: borderGlow 7s ease-in-out infinite;
+}
+
+/* RESPONSIVE ADJUSTMENTS */
+
+@media (max-width: 800px) {
+  .hero {
+    background-size: cover;
+    animation: none;
+  }
+
+  .hero::before {
+    width: 260px;
+    height: 260px;
+    left: -130px;
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  .hero::before,
+  .hero,
+  .hero-art::before,
+  .about-card,
+  .review-form {
+    animation: none !important;
+  }
+}
