@@ -1606,3 +1606,80 @@ footer {
     animation: none !important;
   }
 }
+
+/* =========================================
+   HERO BACKGROUND — FINAL FIX
+========================================= */
+
+.hero {
+  position: relative !important;
+  isolation: isolate !important;
+  overflow: hidden;
+  background-color: #080808;
+}
+
+/* Keep the background ABOVE the hero's dark base,
+   but BELOW all hero content. */
+.hero::before {
+  content: "";
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 0 !important;
+
+  width: auto !important;
+  height: auto !important;
+  top: 0 !important;
+  left: 0 !important;
+
+  background:
+    radial-gradient(
+      circle at 15% 35%,
+      rgba(216,184,117,.13),
+      transparent 38%
+    ),
+    linear-gradient(
+      90deg,
+      rgba(8,8,8,.35),
+      rgba(8,8,8,.52)
+    ),
+    url("https://www.influenceramerica.com/images/about-hero.png")
+    center 42% / cover no-repeat !important;
+
+  opacity: .65 !important;
+  filter: none !important;
+  animation: none !important;
+  pointer-events: none;
+}
+
+/* Keep text and profile artwork above the background */
+.hero > div {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-art {
+  position: relative;
+  z-index: 2;
+}
+
+/* Mobile */
+@media (max-width: 800px) {
+  .hero::before {
+    inset: 0 !important;
+    width: auto !important;
+    height: auto !important;
+    top: 0 !important;
+    left: 0 !important;
+    opacity: .48 !important;
+    filter: none !important;
+    background-position: center !important;
+  }
+}
+
+/* Small phones */
+@media (max-width: 380px) {
+  .hero::before {
+    width: auto !important;
+    height: auto !important;
+  }
+}
