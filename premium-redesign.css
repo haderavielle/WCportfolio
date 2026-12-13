@@ -1101,3 +1101,34 @@ button:focus-visible {
     transform: none !important;
   }
    }
+
+/* FIX: Prevent horizontal overflow on mobile */
+html,
+body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+.hero,
+.hero.container {
+  max-width: 100%;
+}
+
+.hero.container {
+  width: 100%;
+  margin-left: 0;
+  margin-right: 0;
+}
+
+img,
+video,
+iframe {
+  max-width: 100%;
+}
