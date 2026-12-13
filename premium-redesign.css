@@ -1166,28 +1166,25 @@ iframe {
 }
 
 
+
 /* =========================================
-   PREMIUM SECTION TRANSITIONS
+   PREMIUM SECTION TRANSITIONS - FIXED
 ========================================= */
 
 section {
   scroll-margin-top: 90px;
 }
 
-section:not(.hero) {
-  position: relative;
-}
-
-section:not(.hero) .section-heading {
-  animation: sectionHeadingReveal both;
+section:not(.hero) .section-head {
+  animation: sectionHeadingReveal 0.9s ease both;
   animation-timeline: view();
-  animation-range: entry 0% entry 35%;
+  animation-range: entry 0% entry 40%;
 }
 
 @keyframes sectionHeadingReveal {
   from {
     opacity: 0;
-    transform: translateY(24px);
+    transform: translateY(35px);
   }
 
   to {
@@ -1197,7 +1194,9 @@ section:not(.hero) .section-heading {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  section:not(.hero) .section-heading {
+  section:not(.hero) .section-head {
     animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
   }
 }
