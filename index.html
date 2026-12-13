@@ -387,6 +387,22 @@ document.addEventListener('click', (event) => {
     menu.classList.remove('active');
   }
 });
+
+// BACK TO TOP BUTTON
+const backToTop = document.getElementById('back-to-top');
+
+if (backToTop) {
+  window.addEventListener('scroll', () => {
+    backToTop.classList.toggle('visible', window.scrollY > 350);
+  }, { passive: true });
+
+  backToTop.addEventListener('click', () => {
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth'
+    });
+  });
+}
  
 </script> 
 
