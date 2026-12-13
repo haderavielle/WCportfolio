@@ -335,6 +335,23 @@ document.querySelectorAll('.navlinks a').forEach(a => {
   });
 });
 
+ /* ACTIVE NAVIGATION INDICATOR */
+.navlinks a.active {
+  color: #f0d9a5 !important;
+  opacity: 1;
+}
+
+.navlinks a.active::after {
+  width: 100%;
+}
+
+@media (max-width: 900px) {
+  .navlinks a.active {
+    padding-left: 12px;
+    border-left: 2px solid #f0d9a5;
+  }
+ }
+
 // Close mobile menu when clicking outside
 document.addEventListener('click', (event) => {
   const menu = document.querySelector('.menu');
