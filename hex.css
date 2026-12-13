@@ -952,3 +952,73 @@ img.hex-floating-mascot:active {
     padding: 16px 13px !important;
   }
 }
+
+
+/* HEX — REDUCE TOP AND BOTTOM SPACING */
+#hex-panel .hex-head {
+  min-height: 58px !important;
+  padding: 5px 14px !important;
+}
+
+#hex-panel .hex-panel-mascot {
+  width: 44px !important;
+  height: 44px !important;
+}
+
+#hex-panel .hex-head strong {
+  font-size: 22px !important;
+}
+
+#hex-panel .hex-notice {
+  padding: 5px 14px !important;
+  font-size: 11px !important;
+  line-height: 1.35 !important;
+}
+
+#hex-panel .hex-form {
+  padding: 6px 12px !important;
+}
+
+#hex-panel .hex-foot {
+  padding: 0 12px 4px !important;
+  line-height: 1.2 !important;
+}
+
+#hex-panel .hex-suggestions {
+  padding-bottom: 5px !important;
+}
+
+/* EXPAND MESSAGE HISTORY */
+#hex-panel .hex-messages {
+  flex: 1 1 0% !important;
+  min-height: 0 !important;
+  padding: 14px !important;
+}
+
+@media (max-width: 600px) {
+  #hex-panel .hex-head {
+    min-height: 52px !important;
+    padding: 4px 10px !important;
+  }
+
+  #hex-panel .hex-panel-mascot {
+    width: 38px !important;
+    height: 38px !important;
+  }
+
+  #hex-panel .hex-notice {
+    padding: 4px 12px !important;
+  }
+
+  #hex-panel .hex-form {
+    padding: 5px 9px !important;
+  }
+
+  #hex-panel .hex-foot {
+    padding: 0 10px 3px !important;
+  }
+
+  #hex-panel .hex-messages {
+    padding: 12px !important;
+  }
+}
