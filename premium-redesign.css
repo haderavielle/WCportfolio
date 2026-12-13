@@ -1200,3 +1200,38 @@ section:not(.hero) .section-head {
     transform: none !important;
   }
 }
+
+
+/* =========================================
+   PREMIUM GOLD PROJECT CARD GLOW
+========================================= */
+
+.project {
+  transition:
+    transform .4s cubic-bezier(.2,.8,.2,1),
+    border-color .4s ease,
+    box-shadow .4s ease,
+    background .4s ease;
+}
+
+.project:hover {
+  transform: translateY(-10px);
+  border-color: #f0d9a5;
+
+  box-shadow:
+    0 18px 45px rgba(0,0,0,.55),
+    0 0 18px rgba(216,184,117,.16),
+    0 0 38px rgba(216,184,117,.08);
+}
+
+.project:focus-within {
+  border-color: #f0d9a5;
+  box-shadow: 0 0 20px rgba(216,184,117,.16);
+}
+
+@media (hover: none) {
+  .project:hover {
+    transform: none;
+    box-shadow: 0 15px 40px #0004;
+  }
+}
