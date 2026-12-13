@@ -1738,7 +1738,8 @@ footer {
 
 
 /* =========================================
-   HERO BACKGROUND — NATURAL FADED EDGES
+   RECTANGULAR HERO BACKGROUND
+   SOFT LEFT AND RIGHT EDGE FADE
 ========================================= */
 
 .hero::before {
@@ -1746,42 +1747,20 @@ footer {
   mask-image: none !important;
 
   background:
-    /* Fade left and right edges into black */
     linear-gradient(
       to right,
       #080808 0%,
-      rgba(8,8,8,.82) 8%,
-      rgba(8,8,8,.35) 20%,
-      transparent 36%,
-      transparent 64%,
-      rgba(8,8,8,.35) 80%,
-      rgba(8,8,8,.82) 92%,
+      rgba(8,8,8,.85) 10%,
+      rgba(8,8,8,.35) 23%,
+      transparent 38%,
+      transparent 62%,
+      rgba(8,8,8,.35) 77%,
+      rgba(8,8,8,.85) 90%,
       #080808 100%
     ),
-
-    /* Fade the bottom into the page */
-    linear-gradient(
-      to bottom,
-      transparent 48%,
-      rgba(8,8,8,.55) 78%,
-      #080808 100%
-    ),
-
-    /* Original background lighting */
-    radial-gradient(
-      circle at 15% 35%,
-      rgba(216,184,117,.13),
-      transparent 38%
-    ),
-
-    linear-gradient(
-      90deg,
-      rgba(8,8,8,.35),
-      rgba(8,8,8,.52)
-    ),
-
     url("https://www.influenceramerica.com/images/about-hero.png")
     center 42% / cover no-repeat !important;
 
   opacity: 1 !important;
+  border-radius: 0 !important;
 }
