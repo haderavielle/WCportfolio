@@ -1140,3 +1140,27 @@ iframe {
     animation-name: revealUp !important;
   }
 }
+
+/* =========================================
+   GOLD SCROLL PROGRESS BAR
+========================================= */
+
+#scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0%;
+  height: 3px;
+  z-index: 99999;
+
+  background: linear-gradient(
+    90deg,
+    #a77d35,
+    #f0d9a5,
+    #d6b46a
+  );
+
+  box-shadow: 0 0 10px rgba(216,184,117,.5);
+  pointer-events: none;
+  transition: width .08s linear;
+}
