@@ -289,7 +289,14 @@ padding: 25px;
   </div><p class="note">We'll replace the placeholder links with your real contact details later.</p></div>  
  </div>  
 </section>  
-</main>  <footer><div class="container"><span>© <span id="year"></span> Hade Ravielle. All rights reserved.</span><span>DREAM · DESIGN · DEVELOP</span></div></footer>  <div class="modal" id="projectModal" onclick="if(event.target===this)closeProject()">  
+</main>
+
+<button id="back-to-top" aria-label="Back to top" title="Back to top">
+  ↑
+</button>
+
+<footer>
+ <div class="container"><span>© <span id="year"></span> Hade Ravielle. All rights reserved.</span><span>DREAM · DESIGN · DEVELOP</span></div></footer>  <div class="modal" id="projectModal" onclick="if(event.target===this)closeProject()">  
  <div class="modal-content"><button class="close" onclick="closeProject()" aria-label="Close">×</button><div class="eyebrow">Project details</div><h2 id="modalTitle">Project</h2><p id="modalDescription"></p><h3>Features</h3><ul id="modalFeatures"></ul><a id="modalLink" class="btn primary" href="#" target="_blank" rel="noopener">VISIT WEBSITE ↗</a></div>  
 </div>  <script>  
 document.getElementById('year').textContent=new Date().getFullYear();  
