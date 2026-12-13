@@ -1501,3 +1501,108 @@ footer {
   }
 }
 
+
+/* =========================================
+   STAGE 8 — ANIMATION CONFLICT CLEANUP
+========================================= */
+
+/* RESTORE HERO BACKGROUND IMAGE */
+.hero::before {
+  inset: 0;
+  width: auto;
+  height: auto;
+  top: 0;
+  left: 0;
+  filter: none;
+  background:
+    radial-gradient(
+      circle at 15% 35%,
+      #d8b87520,
+      transparent 35%
+    ),
+    linear-gradient(
+      90deg,
+      rgba(8,8,8,.48),
+      rgba(8,8,8,.30)
+    ),
+    url("https://www.influenceramerica.com/images/about-hero.png")
+    center 42% / cover no-repeat;
+  opacity: .48;
+  animation: none;
+}
+
+/* RESTORE PROJECT IMAGE FRAME */
+.project-image::after {
+  content: "";
+  inset: 12px;
+  border: 1px solid rgba(216,184,117,.25);
+  background: linear-gradient(
+    135deg,
+    #d8b87520,
+    transparent 65%
+  );
+  opacity: 0;
+  transition: opacity .4s ease;
+}
+
+.project:hover .project-image::after {
+  opacity: 1;
+}
+
+/* CORRECT BUTTON SHIMMER SELECTOR */
+.btn.primary {
+  background-image: linear-gradient(
+    110deg,
+    #d6b46a 0%,
+    #f0d9a5 45%,
+    #d6b46a 65%,
+    #d6b46a 100%
+  );
+  background-size: 200% auto;
+  animation: goldShimmer 6s ease-in-out infinite;
+}
+
+/* REMOVE UNNECESSARY PAGE-LOAD FOOTER ANIMATION */
+footer {
+  animation: none;
+}
+
+/* PRESERVE PROFILE PHOTO */
+.hero-art .monogram {
+  background-image: url("profile-photo-feathered.png");
+  background-size: cover;
+  background-position: center;
+}
+
+/* KEEP REVIEW SCROLLING */
+.review-list {
+  max-height: 360px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+}
+
+@media (max-width: 550px) {
+  .review-list {
+    max-height: 300px;
+  }
+}
+
+/* MOBILE PERFORMANCE */
+@media (max-width: 800px) {
+  .hero::before {
+    background-position: center;
+    opacity: .38;
+  }
+
+  .btn.primary {
+    animation: none;
+  }
+}
+
+/* ACCESSIBILITY */
+@media (prefers-reduced-motion: reduce) {
+  .btn.primary {
+    animation: none !important;
+  }
+}
