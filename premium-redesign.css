@@ -1481,7 +1481,8 @@ html {
 /* BACK TO TOP BUTTON */
 #back-to-top {
   position: fixed;
-  right: 24px;
+  left: 20px !important;
+  right: auto !important;
   bottom: 24px;
   z-index: 9999;
   width: 46px;
@@ -1521,7 +1522,8 @@ html {
 
 @media (max-width: 600px) {
   #back-to-top {
-    right: 16px;
+    left: 16px !important;
+    right: auto !important;
     bottom: 18px;
     width: 42px;
     height: 42px;
