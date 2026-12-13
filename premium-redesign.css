@@ -19,6 +19,7 @@ body {
     radial-gradient(ellipse at 15% 8%, rgba(126,91,38,.13), transparent 32%),
     radial-gradient(ellipse at 90% 45%, rgba(126,91,38,.07), transparent 30%),
     #090909;
+  overflow-x: hidden;
 }
 
 header {
@@ -41,14 +42,17 @@ header {
 }
 
 .navlinks a {
-  transition: color .25s;
+  transition: color .3s ease, opacity .3s ease;
 }
 
 .navlinks a:hover {
   color: var(--gold-light);
+  opacity: .8;
 }
 
-/* HERO */
+/* =========================================
+   HERO
+========================================= */
 
 .hero {
   min-height: 700px;
@@ -148,10 +152,13 @@ h1 em {
   font-size: 11px;
 }
 
-/* SECTION HEADINGS */
+/* =========================================
+   SECTION HEADINGS
+========================================= */
 
 section {
   padding: 110px 0;
+  position: relative;
 }
 
 .section-head {
@@ -161,6 +168,7 @@ section {
 .section-head h2 {
   font-size: clamp(38px, 5vw, 55px);
   letter-spacing: -1px;
+  transition: text-shadow .4s ease;
 }
 
 .section-head .section-intro {
@@ -168,7 +176,13 @@ section {
   line-height: 1.9;
 }
 
-/* ABOUT */
+.section-head:hover h2 {
+  text-shadow: 0 0 25px #d8b87535;
+}
+
+/* =========================================
+   ABOUT
+========================================= */
 
 #about {
   position: relative;
@@ -215,7 +229,9 @@ section {
   font-size: 25px;
 }
 
-/* PORTFOLIO */
+/* =========================================
+   PORTFOLIO
+========================================= */
 
 #portfolio,
 #reviews {
@@ -234,13 +250,17 @@ section {
   border: 1px solid rgba(216,184,117,.17);
   background: linear-gradient(145deg,#191919,#101010);
   box-shadow: 0 15px 40px #0004;
-  transition: transform .35s, border-color .35s, box-shadow .35s;
+  transform: translateY(0);
+  transition:
+    transform .4s cubic-bezier(.2,.8,.2,1),
+    border-color .4s ease,
+    box-shadow .4s ease;
 }
 
 .project:hover {
-  transform: translateY(-9px);
-  border-color: var(--gold);
-  box-shadow: 0 22px 55px #0008;
+  transform: translateY(-10px);
+  border-color: var(--gold-light);
+  box-shadow: 0 22px 55px #0009;
 }
 
 .project-image {
@@ -252,16 +272,8 @@ section {
     linear-gradient(135deg,#252016,#0c0c0c);
 }
 
-.project-image:after {
-  content: "";
-  position: absolute;
-  inset: 12px;
-  border: 1px solid rgba(216,184,117,.2);
-  pointer-events: none;
-}
-
 .project-image img {
-  transition: transform .5s;
+  transition: transform .7s cubic-bezier(.2,.8,.2,1);
 }
 
 .project:hover .project-image img {
@@ -272,12 +284,36 @@ section {
   font-size: 37px;
 }
 
+.project-image::after {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(216,184,117,.25);
+  background: linear-gradient(
+    135deg,
+    #d8b87520,
+    transparent 65%
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .4s ease;
+}
+
+.project:hover .project-image::after {
+  opacity: 1;
+}
+
 .project-info {
   padding: 25px;
 }
 
 .project-info h3 {
   font-size: 24px;
+  transition: color .3s ease;
+}
+
+.project:hover .project-info h3 {
+  color: var(--gold-light);
 }
 
 .project-info p {
@@ -289,9 +325,16 @@ section {
   margin-top: 5px;
   letter-spacing: 1px;
   font-weight: 700;
+  transition: letter-spacing .3s ease;
 }
 
-/* SERVICES */
+.project:hover .view {
+  letter-spacing: 2px;
+}
+
+/* =========================================
+   SERVICES
+========================================= */
 
 .services {
   gap: 22px;
@@ -304,7 +347,11 @@ section {
   overflow: hidden;
   background: linear-gradient(145deg,#191919,#101010);
   border: 1px solid var(--line);
-  transition: .3s;
+  transition:
+    transform .4s ease,
+    border-color .4s ease,
+    background .4s ease,
+    box-shadow .4s ease;
 }
 
 .service:after {
@@ -317,11 +364,17 @@ section {
   border: 1px solid rgba(216,184,117,.2);
   border-radius: 50%;
   box-shadow: 0 0 0 15px rgba(216,184,117,.035);
+  transition: transform .6s ease;
 }
 
 .service:hover {
-  transform: translateY(-6px);
+  transform: translateY(-8px);
   border-color: var(--gold);
+  box-shadow: 0 15px 35px #0007;
+}
+
+.service:hover:after {
+  transform: scale(1.5);
 }
 
 .service .number {
@@ -332,7 +385,9 @@ section {
   font-size: 26px;
 }
 
-/* REVIEWS */
+/* =========================================
+   REVIEWS
+========================================= */
 
 .review-layout {
   gap: 25px;
@@ -359,6 +414,7 @@ section {
 .review-item {
   padding: 20px 0 5px;
   border-top: 1px solid var(--line);
+  transition: padding-left .3s ease, border-color .3s ease;
 }
 
 .review-item strong {
@@ -368,6 +424,11 @@ section {
 .review-item p {
   line-height: 1.8;
   margin-top: 8px;
+}
+
+.review-item:hover {
+  padding-left: 8px;
+  border-color: var(--gold);
 }
 
 .review-form input,
@@ -393,215 +454,13 @@ section {
   background: var(--gold-light);
 }
 
-/* AUTOMATIC RATING SUMMARY */
-
 #ratingSummary {
   border-color: var(--line) !important;
   background: linear-gradient(145deg,#1b1915,#101010) !important;
   box-shadow: inset 0 0 35px #0005;
 }
 
-/* CONTACT */
-
-.contact-grid {
-  gap: 65px;
-  align-items: center;
-}
-
-.contact-grid h2 {
-  letter-spacing: -1px;
-}
-
-.contact-links {
-  gap: 13px;
-}
-
-.contact-link {
-  padding: 19px;
-  background: #121212;
-  border-color: var(--line);
-  transition: .25s;
-}
-
-.contact-link:hover {
-  transform: translateY(-3px);
-  background: #1c1811;
-}
-
-/* FOOTER AND PROJECT MODAL */
-
-footer {
-  background: #080808;
-  border-color: var(--line);
-}
-
-.modal-content {
-  border-color: var(--gold);
-  box-shadow: 0 25px 90px #000b;
-}
-
-.modal-content h2 {
-  color: var(--gold-light);
-}
-
-.close:hover {
-  color: white;
-}
-
-/* MOBILE POLISH */
-
-@media(max-width:800px) {
-  .hero {
-    padding-top: 65px;
-    padding-bottom: 65px;
-  }
-
-  .hero-art {
-    min-height: 300px;
-  }
-
-  .about-grid {
-    gap: 35px;
-  }
-
-  .about-card {
-    min-height: 280px;
-  }
-
-  .contact-grid {
-    gap: 35px;
-  }
-}
-
-@media(max-width:550px) {
-  h1 {
-    font-size: 47px;
-    letter-spacing: -1.5px;
-  }
-
-  .hero p {
-    font-size: 14px;
-  }
-
-  .hero-art {
-    min-height: 250px;
-  }
-
-  .about-card {
-    padding: 28px;
-  }
-
-  .about-card .big {
-    font-size: 68px;
-  }
-
-  .project-image {
-    height: 230px;
-  }
-
-  .service {
-    min-height: 190px;
-  }
-
-  .review-card,
-  .review-form {
-    padding: 24px;
-  }
-
-  .contact-links {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  section {
-    padding: 75px 0;
-  }
-}
-
-
-/* BLACK & GOLD HERO BACKGROUND */
-.hero {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-}
-
-.hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  background:
-    linear-gradient(
-      90deg,
-      rgba(8, 8, 8, 0.48),
-      rgba(8, 8, 8, 0.30)
-    ),
-    url("https://www.influenceramerica.com/images/about-hero.png")
-    center 42% / cover no-repeat;
-  opacity: 0.48;
-  -webkit-mask-image: linear-gradient(
-    to bottom,
-    #000 0%,
-    #000 48%,
-    transparent 100%
-  );
-  mask-image: linear-gradient(
-    to bottom,
-    #000 0%,
-    #000 48%,
-    transparent 100%
-  );
-}
-
-.hero > div {
-  position: relative;
-  z-index: 2;
-}
-
-.hero-art {
-  position: relative;
-  z-index: 2;
-}
-
-@media (max-width: 800px) {
-  .hero::before {
-    background-position: center;
-    opacity: 0.38;
-  }
-}
-
-
-/* REPLACE HR MONOGRAM WITH PROFILE PHOTO */
-.hero-art .monogram {
-  font-size: 0 !important;
-  width: min(310px, 75vw);
-  aspect-ratio: 1 / 1;
-  border-radius: 50%;
-  background-image: url("profile-photo-feathered.png");
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  -webkit-mask-image: radial-gradient(
-    circle,
-    #000 48%,
-    rgba(0,0,0,.85) 65%,
-    transparent 100%
-  );
-  mask-image: radial-gradient(
-    circle,
-    #000 48%,
-    rgba(0,0,0,.85) 65%,
-    transparent 100%
-  );
-  box-shadow: 0 0 35px rgba(214,180,106,.22);
-}
-
-.hero-art small {
-  display: none !important;
-}
-
-
-/* SCROLLABLE CLIENT REVIEWS */
+/* Scrollable reviews */
 .review-list {
   max-height: 360px;
   overflow-y: auto;
@@ -626,175 +485,88 @@ footer {
   border-radius: 10px;
 }
 
-@media (max-width: 550px) {
-  .review-list {
-    max-height: 300px;
-  }
-}
-
-
 /* =========================================
-   HADE RAVIELLE — PREMIUM ANIMATION SYSTEM
+   CONTACT
 ========================================= */
 
-/* GLOBAL SMOOTHNESS */
-
-html {
-  scroll-behavior: smooth;
+.contact-grid {
+  gap: 65px;
+  align-items: center;
 }
 
-body {
-  overflow-x: hidden;
+.contact-grid h2 {
+  letter-spacing: -1px;
 }
 
-a, button, .project, .service, .contact-link {
-  -webkit-tap-highlight-color: transparent;
+.contact-links {
+  gap: 13px;
 }
 
-/* HERO ENTRANCE */
-
-@keyframes heroFadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(35px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.hero .eyebrow {
-  animation: heroFadeUp .8s ease both;
-}
-
-.hero h1 {
-  animation: heroFadeUp .9s .12s ease both;
-}
-
-.hero p {
-  animation: heroFadeUp .9s .24s ease both;
-}
-
-.hero .actions {
-  animation: heroFadeUp .9s .36s ease both;
-}
-
-/* PROFILE PHOTO FLOAT */
-
-@keyframes profileFloat {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-12px);
-  }
-}
-
-.hero-art .monogram {
-  animation:
-    heroFadeUp 1s .2s ease both,
-    profileFloat 5s 1.2s ease-in-out infinite;
-  filter: drop-shadow(0 12px 25px #d8b87530);
-}
-
-/* HERO GOLDEN LIGHT */
-
-@keyframes goldenPulse {
-  0%, 100% {
-    box-shadow:
-      0 25px 80px #0009,
-      inset 0 0 80px #0008;
-  }
-  50% {
-    box-shadow:
-      0 25px 85px #0009,
-      0 0 35px #d8b87520,
-      inset 0 0 90px #d8b87512;
-  }
-}
-
-.hero-art {
-  animation: goldenPulse 5s ease-in-out infinite;
-}
-
-/* ANIMATED SECTION HEADINGS */
-
-.section-head {
-  animation: heroFadeUp .8s ease both;
-}
-
-/* PROJECT CARD ANIMATIONS */
-
-.project {
-  transform: translateY(0);
+.contact-link {
+  padding: 19px;
+  background: #121212;
+  border-color: var(--line);
   transition:
-    transform .4s cubic-bezier(.2,.8,.2,1),
-    border-color .4s ease,
-    box-shadow .4s ease;
+    transform .3s ease,
+    border-color .3s ease,
+    background .3s ease,
+    box-shadow .3s ease;
 }
 
-.project:hover {
-  transform: translateY(-12px);
+.contact-link:hover {
+  transform: translateY(-5px);
+  background: #1c1811;
   border-color: var(--gold-light);
-  box-shadow:
-    0 22px 55px #0009,
-    0 0 22px #d8b87512;
+  box-shadow: 0 8px 25px #d8b87515;
 }
 
-.project-image {
-  overflow: hidden;
+.socials a,
+.social-links a {
+  transition:
+    transform .3s ease,
+    color .3s ease,
+    background .3s ease,
+    border-color .3s ease;
 }
 
-.project-image img {
-  transition: transform .7s cubic-bezier(.2,.8,.2,1);
+.socials a:hover,
+.social-links a:hover {
+  transform: translateY(-5px) rotate(5deg);
+  color: var(--gold-light);
+  border-color: var(--gold);
 }
 
-.project:hover .project-image img {
-  transform: scale(1.09);
+/* =========================================
+   FOOTER AND PROJECT MODAL
+========================================= */
+
+footer {
+  background: #080808;
+  border-color: var(--line);
+  transition: border-color .3s ease;
+  animation: none;
 }
 
-.project-info h3 {
-  transition: color .3s ease;
+footer:hover {
+  border-color: #d8b87555;
 }
 
-.project:hover .project-info h3 {
+.modal-content {
+  border-color: var(--gold);
+  box-shadow: 0 25px 90px #000b;
+}
+
+.modal-content h2 {
   color: var(--gold-light);
 }
 
-.view {
-  transition: letter-spacing .3s ease;
+.close:hover {
+  color: white;
 }
 
-.project:hover .view {
-  letter-spacing: 2px;
-}
-
-/* SERVICES */
-
-.service {
-  transition:
-    transform .4s ease,
-    border-color .4s ease,
-    background .4s ease,
-    box-shadow .4s ease;
-}
-
-.service:hover {
-  transform: translateY(-9px);
-  border-color: var(--gold);
-  box-shadow: 0 15px 35px #0007;
-}
-
-.service:after {
-  transition: transform .6s ease;
-}
-
-.service:hover:after {
-  transform: scale(1.5);
-}
-
-/* BUTTON SHINE */
+/* =========================================
+   BUTTONS AND NAVIGATION
+========================================= */
 
 .btn {
   position: relative;
@@ -803,6 +575,7 @@ a, button, .project, .service, .contact-link {
     transform .3s ease,
     box-shadow .3s ease,
     background .3s ease;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .btn::after {
@@ -831,7 +604,26 @@ a, button, .project, .service, .contact-link {
   box-shadow: 0 8px 25px #d8b87525;
 }
 
-/* NAVIGATION UNDERLINE */
+@keyframes goldShimmer {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+.btn.primary {
+  background-image: linear-gradient(
+    110deg,
+    #d6b46a 0%,
+    #f0d9a5 45%,
+    #d6b46a 65%,
+    #d6b46a 100%
+  );
+  background-size: 200% auto;
+  animation: goldShimmer 6s ease-in-out infinite;
+}
 
 .navlinks a {
   position: relative;
@@ -852,91 +644,85 @@ a, button, .project, .service, .contact-link {
   width: 100%;
 }
 
-/* CONTACT LINKS */
+/* =========================================
+   PROFILE PHOTO
+========================================= */
 
-.contact-link {
-  transition:
-    transform .3s ease,
-    border-color .3s ease,
-    background .3s ease;
+.hero-art .monogram {
+  font-size: 0 !important;
+  width: min(310px, 75vw);
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  background-image: url("profile-photo-feathered.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  -webkit-mask-image: radial-gradient(
+    circle,
+    #000 48%,
+    rgba(0,0,0,.85) 65%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    circle,
+    #000 48%,
+    rgba(0,0,0,.85) 65%,
+    transparent 100%
+  );
+  box-shadow: 0 0 35px rgba(214,180,106,.22);
+  filter: drop-shadow(0 12px 25px #d8b87530);
 }
 
-.contact-link:hover {
-  transform: translateY(-5px);
-  border-color: var(--gold-light);
+.hero-art small {
+  display: none !important;
 }
 
-/* REVIEW CARDS */
+/* =========================================
+   ANIMATIONS
+========================================= */
 
-.review-item {
-  transition:
-    padding-left .3s ease,
-    border-color .3s ease;
-}
-
-.review-item:hover {
-  padding-left: 8px;
-  border-color: var(--gold);
-}
-
-/* MODAL ENTRANCE */
-
-@keyframes modalEnter {
+@keyframes heroFadeUp {
   from {
     opacity: 0;
-    transform: translateY(20px) scale(.97);
+    transform: translateY(35px);
   }
   to {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translateY(0);
   }
 }
 
-.modal.open .modal-content {
-  animation: modalEnter .35s ease both;
-}
-
-/* FOOTER */
-
-footer {
-  transition: border-color .3s ease;
-}
-
-footer:hover {
-  border-color: #d8b87555;
-}
-
-/* MOBILE OPTIMIZATION */
-
-@media (max-width: 800px) {
-  .project:hover,
-  .service:hover,
-  .contact-link:hover {
-    transform: none;
+@keyframes profileFloat {
+  0%, 100% {
+    transform: translateY(0);
   }
-
-  .hero-art .monogram {
-    animation: heroFadeUp 1s .2s ease both;
+  50% {
+    transform: translateY(-12px);
   }
 }
 
-/* ACCESSIBILITY */
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: .01ms !important;
-    animation-iteration-count: 1 !important;
-    scroll-behavior: auto !important;
-    transition-duration: .01ms !important;
+@keyframes goldenPulse {
+  0%, 100% {
+    box-shadow:
+      0 25px 80px #0009,
+      inset 0 0 80px #0008;
+  }
+  50% {
+    box-shadow:
+      0 25px 85px #0009,
+      0 0 35px #d8b87520,
+      inset 0 0 90px #d8b87512;
   }
 }
 
-
-/* =========================================
-   STAGE 2 — SCROLL REVEAL ANIMATIONS
-========================================= */
+@keyframes borderGlow {
+  0%, 100% {
+    box-shadow: 0 0 0 transparent;
+  }
+  50% {
+    box-shadow: 0 0 22px #d8b87518;
+  }
+}
 
 @keyframes revealUp {
   from {
@@ -971,9 +757,58 @@ footer:hover {
   }
 }
 
-/* Modern browsers: reveal elements as they enter view */
-@supports (animation-timeline: view()) {
+@keyframes modalEnter {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
 
+.hero .eyebrow {
+  animation: heroFadeUp .8s ease both;
+}
+
+.hero h1 {
+  animation: heroFadeUp .9s .12s ease both;
+}
+
+.hero p {
+  animation: heroFadeUp .9s .24s ease both;
+}
+
+.hero .actions {
+  animation: heroFadeUp .9s .36s ease both;
+}
+
+.hero-art .monogram {
+  animation:
+    heroFadeUp 1s .2s ease both,
+    profileFloat 5s 1.2s ease-in-out infinite;
+}
+
+.hero-art {
+  animation: goldenPulse 5s ease-in-out infinite;
+}
+
+.about-card,
+.review-form {
+  animation: borderGlow 7s ease-in-out infinite;
+}
+
+.section-head {
+  animation: heroFadeUp .8s ease both;
+}
+
+.modal.open .modal-content {
+  animation: modalEnter .35s ease both;
+}
+
+/* Scroll reveal */
+@supports (animation-timeline: view()) {
   .section-head,
   .about-card,
   .about-copy,
@@ -998,10 +833,7 @@ footer:hover {
   .about-copy {
     animation-name: revealRight;
   }
-}
 
-/* Stagger project cards */
-@supports (animation-timeline: view()) {
   .project:nth-child(2) {
     animation-range: entry 0% entry 40%;
   }
@@ -1011,33 +843,9 @@ footer:hover {
   }
 }
 
-/* Respect reduced-motion preferences */
-@media (prefers-reduced-motion: reduce) {
-  .section-head,
-  .about-card,
-  .about-copy,
-  .project,
-  .service,
-  .review-card,
-  .review-form,
-  .contact-grid > *,
-  .contact-link {
-    animation: none !important;
-    opacity: 1 !important;
-    transform: none !important;
-  }
-}
-
-
 /* =========================================
-   STAGE 3 — PREMIUM MICRO-INTERACTIONS
+   SECTION DETAILS
 ========================================= */
-
-/* GOLD SECTION DIVIDER */
-
-section {
-  position: relative;
-}
 
 section::after {
   content: "";
@@ -1060,60 +868,6 @@ section:hover::after {
   opacity: .9;
 }
 
-/* HEADING GOLD HIGHLIGHT */
-
-.section-head h2 {
-  transition: text-shadow .4s ease;
-}
-
-.section-head:hover h2 {
-  text-shadow: 0 0 25px #d8b87535;
-}
-
-/* SOCIAL ICON INTERACTIONS */
-
-.socials a,
-.social-links a {
-  transition:
-    transform .3s ease,
-    color .3s ease,
-    background .3s ease,
-    border-color .3s ease;
-}
-
-.socials a:hover,
-.social-links a:hover {
-  transform: translateY(-5px) rotate(5deg);
-  color: var(--gold-light);
-  border-color: var(--gold);
-}
-
-/* PROJECT IMAGE OVERLAY */
-
-.project-image {
-  position: relative;
-}
-
-.project-image::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(
-    135deg,
-    #d8b87520,
-    transparent 55%
-  );
-  opacity: 0;
-  transition: opacity .4s ease;
-}
-
-.project:hover .project-image::after {
-  opacity: 1;
-}
-
-/* INPUT FOCUS EFFECT */
-
 input,
 textarea,
 select {
@@ -1130,7 +884,10 @@ select:focus {
   box-shadow: 0 0 0 3px #d8b87520;
 }
 
-/* ACCESSIBLE KEYBOARD FOCUS */
+.review-form input:focus,
+.review-form textarea:focus {
+  box-shadow: none;
+}
 
 a:focus-visible,
 button:focus-visible {
@@ -1138,477 +895,9 @@ button:focus-visible {
   outline-offset: 4px;
 }
 
-/* REDUCED MOTION */
-
-@media (prefers-reduced-motion: reduce) {
-  section::after,
-  .section-head h2,
-  .socials a,
-  .social-links a,
-  .project-image::after,
-  input,
-  textarea,
-  select {
-    transition: none !important;
-  }
-}
-
-
 /* =========================================
-   STAGE 4 — AMBIENT GOLD ATMOSPHERE
-========================================= */
-
-/* SOFT GOLD AMBIENT GLOW */
-
-@keyframes ambientGlow {
-  0%, 100% {
-    opacity: .18;
-    transform: scale(1);
-  }
-  50% {
-    opacity: .35;
-    transform: scale(1.08);
-  }
-}
-
-.hero {
-  isolation: isolate;
-}
-
-.hero::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  width: 420px;
-  height: 420px;
-  top: 5%;
-  left: -180px;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    #d8b87522,
-    transparent 70%
-  );
-  pointer-events: none;
-  animation: ambientGlow 8s ease-in-out infinite;
-}
-
-/* SUBTLE GOLD BACKGROUND LIGHT */
-
-@keyframes backgroundShift {
-  0%, 100% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-}
-
-.hero {
-  background-size: 120% 120%;
-  animation: backgroundShift 18s ease-in-out infinite;
-}
-
-/* GOLDEN ORBIT AROUND PROFILE */
-
-@keyframes orbitSpin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-.hero-art::before {
-  animation: orbitSpin 35s linear infinite;
-}
-
-/* SOFT GOLD BORDER SHIMMER */
-
-@keyframes borderGlow {
-  0%, 100% {
-    box-shadow: 0 0 0 transparent;
-  }
-  50% {
-    box-shadow: 0 0 22px #d8b87518;
-  }
-}
-
-.about-card,
-.review-form {
-  animation: borderGlow 7s ease-in-out infinite;
-}
-
-/* RESPONSIVE ADJUSTMENTS */
-
-@media (max-width: 800px) {
-  .hero {
-    background-size: cover;
-    animation: none;
-  }
-
-  .hero::before {
-    width: 260px;
-    height: 260px;
-    left: -130px;
-  }
-}
-
-/* ACCESSIBILITY */
-
-@media (prefers-reduced-motion: reduce) {
-  .hero::before,
-  .hero,
-  .hero-art::before,
-  .about-card,
-  .review-form {
-    animation: none !important;
-  }
-}
-
-
-/* =========================================
-   STAGE 5 — PAGE ENTRANCE & NAVIGATION
-========================================= */
-
-/* SMOOTH SECTION NAVIGATION */
-
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 90px;
-}
-
-section[id] {
-  scroll-margin-top: 90px;
-}
-
-/* NAVIGATION LINK FEEDBACK */
-
-.navlinks a {
-  transition:
-    color .3s ease,
-    opacity .3s ease;
-}
-
-.navlinks a:hover {
-  opacity: .8;
-}
-
-/* SECTION ENTRANCE */
-
-@keyframes sectionEntrance {
-  from {
-    opacity: 0;
-    transform: translateY(18px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.hero {
-  animation: sectionEntrance .9s ease both;
-}
-
-/* BACK TO TOP POLISH */
-
-.back-to-top,
-#backToTop {
-  transition:
-    transform .3s ease,
-    opacity .3s ease,
-    box-shadow .3s ease;
-}
-
-.back-to-top:hover,
-#backToTop:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 8px 25px #d8b87530;
-}
-
-/* ACCESSIBILITY */
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  .hero {
-    animation: none !important;
-  }
-}
-
-
-/* =========================================
-   STAGE 6 — MOBILE OPTIMIZATION
-========================================= */
-
-@media (max-width: 768px) {
-
-  /* Reduce expensive visual effects */
-  .hero-art,
-  .about-card,
-  .review-form {
-    animation: none !important;
-  }
-
-  /* Keep profile photo stable */
-  .hero-art .monogram {
-    animation: none !important;
-    transform: none !important;
-  }
-
-  /* Prevent hover movement on touch screens */
-  .project:hover,
-  .service:hover,
-  .contact-link:hover {
-    transform: none !important;
-  }
-
-  /* Keep image zoom subtle */
-  .project:hover .project-image img {
-    transform: none !important;
-  }
-
-  /* Avoid oversized glow effects */
-  .hero::before {
-    opacity: .15;
-    filter: blur(10px);
-  }
-
-  /* Keep buttons responsive */
-  .btn {
-    transition:
-      background .2s ease,
-      border-color .2s ease;
-  }
-
-  /* Smooth section navigation */
-  html {
-    scroll-padding-top: 75px;
-  }
-
-  section[id] {
-    scroll-margin-top: 75px;
-  }
-}
-
-/* VERY SMALL SCREENS */
-
-@media (max-width: 380px) {
-  .hero::before {
-    width: 200px;
-    height: 200px;
-  }
-
-  .project,
-  .service {
-    transition: border-color .2s ease;
-  }
-}
-
-/* REDUCED MOTION SUPPORT */
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation: none !important;
-    transition: none !important;
-    scroll-behavior: auto !important;
-  }
-}
-
-
-/* =========================================
-   STAGE 7 — FINAL ANIMATION POLISH
-========================================= */
-
-/* GOLD BUTTON SHIMMER */
-
-@keyframes goldShimmer {
-  0% {
-    background-position: -200% center;
-  }
-  100% {
-    background-position: 200% center;
-  }
-}
-
-.btn-primary {
-  background-size: 200% auto;
-  animation: goldShimmer 5s linear infinite;
-}
-
-/* PROJECT CARD DEPTH */
-
-.project {
-  transition:
-    transform .35s ease,
-    box-shadow .35s ease,
-    border-color .35s ease;
-}
-
-.project:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 18px 40px #0008;
-}
-
-/* FOOTER ENTRANCE */
-
-@keyframes footerReveal {
-  from {
-    opacity: 0;
-    transform: translateY(25px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-footer {
-  animation: footerReveal .9s ease both;
-}
-
-/* CONTACT INTERACTION */
-
-.contact-link:hover {
-  border-color: var(--gold-light);
-  box-shadow: 0 8px 25px #d8b87515;
-}
-
-/* DESKTOP-ONLY HOVER EFFECTS */
-
-@media (hover: hover) and (pointer: fine) {
-  .project:hover {
-    transform: translateY(-10px) scale(1.01);
-  }
-
-  .service:hover {
-    transform: translateY(-8px);
-  }
-}
-
-/* KEEP MOTION ACCESSIBLE */
-
-@media (prefers-reduced-motion: reduce) {
-  .btn-primary,
-  footer {
-    animation: none !important;
-  }
-}
-
-
-/* =========================================
-   STAGE 8 — ANIMATION CONFLICT CLEANUP
-========================================= */
-
-/* RESTORE HERO BACKGROUND IMAGE */
-.hero::before {
-  inset: 0;
-  width: auto;
-  height: auto;
-  top: 0;
-  left: 0;
-  filter: none;
-  background:
-    radial-gradient(
-      circle at 15% 35%,
-      #d8b87520,
-      transparent 35%
-    ),
-    linear-gradient(
-      90deg,
-      rgba(8,8,8,.48),
-      rgba(8,8,8,.30)
-    ),
-    url("https://www.influenceramerica.com/images/about-hero.png")
-    center 42% / cover no-repeat;
-  opacity: .48;
-  animation: none;
-}
-
-/* RESTORE PROJECT IMAGE FRAME */
-.project-image::after {
-  content: "";
-  inset: 12px;
-  border: 1px solid rgba(216,184,117,.25);
-  background: linear-gradient(
-    135deg,
-    #d8b87520,
-    transparent 65%
-  );
-  opacity: 0;
-  transition: opacity .4s ease;
-}
-
-.project:hover .project-image::after {
-  opacity: 1;
-}
-
-/* CORRECT BUTTON SHIMMER SELECTOR */
-.btn.primary {
-  background-image: linear-gradient(
-    110deg,
-    #d6b46a 0%,
-    #f0d9a5 45%,
-    #d6b46a 65%,
-    #d6b46a 100%
-  );
-  background-size: 200% auto;
-  animation: goldShimmer 6s ease-in-out infinite;
-}
-
-/* REMOVE UNNECESSARY PAGE-LOAD FOOTER ANIMATION */
-footer {
-  animation: none;
-}
-
-/* PRESERVE PROFILE PHOTO */
-.hero-art .monogram {
-  background-image: url("profile-photo-feathered.png");
-  background-size: cover;
-  background-position: center;
-}
-
-/* KEEP REVIEW SCROLLING */
-.review-list {
-  max-height: 360px;
-  overflow-y: auto;
-  overflow-x: hidden;
-  overscroll-behavior: contain;
-}
-
-@media (max-width: 550px) {
-  .review-list {
-    max-height: 300px;
-  }
-}
-
-/* MOBILE PERFORMANCE */
-@media (max-width: 800px) {
-  .hero::before {
-    background-position: center;
-    opacity: .38;
-  }
-
-  .btn.primary {
-    animation: none;
-  }
-}
-
-/* ACCESSIBILITY */
-@media (prefers-reduced-motion: reduce) {
-  .btn.primary {
-    animation: none !important;
-  }
-}
-
-/* =========================================
-   HERO BACKGROUND — FINAL FIX
+   SINGLE HERO BACKGROUND
+   RECTANGULAR IMAGE + STRAIGHT FADED SIDES
 ========================================= */
 
 .hero {
@@ -1618,149 +907,197 @@ footer {
   background-color: #080808;
 }
 
-/* Keep the background ABOVE the hero's dark base,
-   but BELOW all hero content. */
+/* Full-width hero container, with content aligned to the page grid. */
+.hero.container {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding-left: max(5%, calc((100vw - 1120px) / 2)) !important;
+  padding-right: max(5%, calc((100vw - 1120px) / 2)) !important;
+  box-sizing: border-box;
+}
+
+/* One rectangular background layer.
+   Only the left and right edges fade into black. */
 .hero::before {
   content: "";
   position: absolute !important;
   inset: 0 !important;
   z-index: 0 !important;
-
   width: auto !important;
   height: auto !important;
-  top: 0 !important;
-  left: 0 !important;
+  border-radius: 0 !important;
+  transform: none !important;
+  filter: none !important;
+  animation: none !important;
+  pointer-events: none;
 
-  background:
-    radial-gradient(
-      circle at 15% 35%,
-      rgba(216,184,117,.13),
-      transparent 38%
+  background-image:
+    linear-gradient(
+      to right,
+      #080808 0%,
+      rgba(8,8,8,.82) 9%,
+      rgba(8,8,8,.38) 22%,
+      transparent 39%,
+      transparent 61%,
+      rgba(8,8,8,.38) 78%,
+      rgba(8,8,8,.82) 91%,
+      #080808 100%
     ),
     linear-gradient(
       90deg,
       rgba(8,8,8,.35),
-      rgba(8,8,8,.52)
+      rgba(8,8,8,.48)
     ),
-    url("https://www.influenceramerica.com/images/about-hero.png")
-    center 42% / cover no-repeat !important;
+    url("https://www.influenceramerica.com/images/about-hero.png");
 
-  opacity: .65 !important;
-  filter: none !important;
-  animation: none !important;
-  pointer-events: none;
+  background-size: 100% 100%, 100% 100%, cover;
+  background-position: center, center, center 42%;
+  background-repeat: no-repeat;
+  opacity: 1;
 }
 
-/* Keep text and profile artwork above the background */
-.hero > div {
-  position: relative;
-  z-index: 2;
-}
-
+/* Keep hero text and profile artwork above the background. */
+.hero > div,
 .hero-art {
   position: relative;
   z-index: 2;
 }
 
-/* Mobile */
-@media (max-width: 800px) {
-  .hero::before {
-    inset: 0 !important;
-    width: auto !important;
-    height: auto !important;
-    top: 0 !important;
-    left: 0 !important;
-    opacity: .48 !important;
-    filter: none !important;
-    background-position: center !important;
-  }
-}
-
-/* Small phones */
-@media (max-width: 380px) {
-  .hero::before {
-    width: auto !important;
-    height: auto !important;
-  }
-}
-
 /* =========================================
-   TRUE EDGE-TO-EDGE HERO
+   RESPONSIVE DESIGN
 ========================================= */
 
-.hero.container {
-  width: 100% !important;
-  max-width: none !important;
-  margin: 0 !important;
-
-  padding-left: max(5%, calc((100vw - 1120px) / 2)) !important;
-  padding-right: max(5%, calc((100vw - 1120px) / 2)) !important;
-
-  box-sizing: border-box;
-  position: relative;
-  overflow: hidden;
-}
-
-/* Background fills the entire hero section */
-.hero.container::before {
-  content: "";
-  position: absolute !important;
-
-  top: 0 !important;
-  right: 0 !important;
-  bottom: 0 !important;
-  left: 0 !important;
-
-  width: auto !important;
-  height: auto !important;
-  max-width: none !important;
-
-  transform: none !important;
-
-  background-size: cover !important;
-  background-position: center 42% !important;
-}
-
-/* Keep content above background */
-.hero.container > div {
-  position: relative;
-  z-index: 2;
-}
-
-/* Mobile */
 @media (max-width: 800px) {
+  .hero {
+    padding-top: 65px;
+    padding-bottom: 65px;
+  }
+
   .hero.container {
-    width: 100% !important;
     padding-left: 22px !important;
     padding-right: 22px !important;
   }
+
+  .hero-art {
+    min-height: 300px;
+    animation: none !important;
+  }
+
+  .hero-art .monogram {
+    animation: heroFadeUp 1s .2s ease both;
+  }
+
+  .about-grid {
+    gap: 35px;
+  }
+
+  .about-card {
+    min-height: 280px;
+    animation: none !important;
+  }
+
+  .contact-grid {
+    gap: 35px;
+  }
+
+  .project:hover,
+  .service:hover,
+  .contact-link:hover {
+    transform: none;
+  }
+
+  .project:hover .project-image img {
+    transform: none;
+  }
+
+  .btn.primary {
+    animation: none;
+  }
+
+  .review-form {
+    animation: none !important;
+  }
 }
 
+@media (max-width: 550px) {
+  h1 {
+    font-size: 47px;
+    letter-spacing: -1.5px;
+  }
+
+  .hero p {
+    font-size: 14px;
+  }
+
+  .hero-art {
+    min-height: 250px;
+  }
+
+  .about-card {
+    padding: 28px;
+  }
+
+  .about-card .big {
+    font-size: 68px;
+  }
+
+  .project-image {
+    height: 230px;
+  }
+
+  .service {
+    min-height: 190px;
+  }
+
+  .review-card,
+  .review-form {
+    padding: 24px;
+  }
+
+  .review-list {
+    max-height: 300px;
+  }
+
+  .contact-links {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  section {
+    padding: 75px 0;
+  }
+}
+
+@media (max-width: 380px) {
+  .project,
+  .service {
+    transition: border-color .2s ease;
+  }
+}
 
 /* =========================================
-   RECTANGULAR HERO BACKGROUND
-   SOFT LEFT AND RIGHT EDGE FADE
+   ACCESSIBILITY
 ========================================= */
 
-.hero::before {
-  -webkit-mask-image: none !important;
-  mask-image: none !important;
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
 
-  background:
-    linear-gradient(
-      to right,
-      #080808 0%,
-      rgba(8,8,8,.85) 10%,
-      rgba(8,8,8,.35) 23%,
-      transparent 38%,
-      transparent 62%,
-      rgba(8,8,8,.35) 77%,
-      rgba(8,8,8,.85) 90%,
-      #080808 100%
-    ),
-    url("https://www.influenceramerica.com/images/about-hero.png")
-    center 42% / cover no-repeat !important;
-
-  opacity: 1 !important;
-  border-radius: 0 !important;
-}
+  .section-head,
+  .about-card,
+  .about-copy,
+  .project,
+  .service,
+  .review-card,
+  .review-form,
+  .contact-grid > *,
+  .contact-link {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+   }
