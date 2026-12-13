@@ -334,6 +334,24 @@ document.querySelectorAll('.navlinks a').forEach(a => {
     document.querySelector('.menu').classList.remove('active');
   });
 });
+
+// Close mobile menu when clicking outside
+document.addEventListener('click', (event) => {
+  const menu = document.querySelector('.menu');
+  const navlinks = document.querySelector('.navlinks');
+
+  if (!menu || !navlinks) return;
+
+  if (
+    navlinks.classList.contains('show') &&
+    !menu.contains(event.target) &&
+    !navlinks.contains(event.target)
+  ) {
+    navlinks.classList.remove('show');
+    menu.classList.remove('active');
+  }
+});
+ 
 </script> 
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
