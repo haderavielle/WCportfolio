@@ -1477,3 +1477,59 @@ html {
     border-left: 2px solid #f0d9a5;
   }
 }
+
+/* BACK TO TOP BUTTON */
+#back-to-top {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 9999;
+  width: 46px;
+  height: 46px;
+  border: 1px solid rgba(240,217,165,.6);
+  border-radius: 50%;
+  background: rgba(15,15,15,.92);
+  color: #f0d9a5;
+  font-size: 24px;
+  cursor: pointer;
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(18px);
+
+  transition:
+    opacity .35s ease,
+    transform .35s ease,
+    visibility .35s ease,
+    background .3s ease,
+    box-shadow .3s ease;
+}
+
+#back-to-top.visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+#back-to-top:hover {
+  background: #d6b46a;
+  color: #111;
+  box-shadow: 0 0 22px rgba(216,184,117,.3);
+}
+
+@media (max-width: 600px) {
+  #back-to-top {
+    right: 16px;
+    bottom: 18px;
+    width: 42px;
+    height: 42px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #back-to-top {
+    transition: none;
+  }
+}
