@@ -1447,3 +1447,16 @@ section::after {
     transform: translateY(-7px) rotate(-45deg);
   }
 }
+
+/* PREMIUM SMOOTH SCROLLING */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
