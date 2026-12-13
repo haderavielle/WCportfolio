@@ -1736,48 +1736,52 @@ footer {
   }
 }
 
+
 /* =========================================
-   SOFT FADED HERO BACKGROUND EDGES
+   HERO BACKGROUND — NATURAL FADED EDGES
 ========================================= */
 
 .hero::before {
-  -webkit-mask-image: linear-gradient(
-    to right,
-    transparent 0%,
-    rgba(0,0,0,.35) 8%,
-    black 22%,
-    black 78%,
-    rgba(0,0,0,.35) 92%,
-    transparent 100%
-  ) !important;
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
 
-  mask-image: linear-gradient(
-    to right,
-    transparent 0%,
-    rgba(0,0,0,.35) 8%,
-    black 22%,
-    black 78%,
-    rgba(0,0,0,.35) 92%,
-    transparent 100%
-  ) !important;
-}
+  background:
+    /* Fade left and right edges into black */
+    linear-gradient(
+      to right,
+      #080808 0%,
+      rgba(8,8,8,.82) 8%,
+      rgba(8,8,8,.35) 20%,
+      transparent 36%,
+      transparent 64%,
+      rgba(8,8,8,.35) 80%,
+      rgba(8,8,8,.82) 92%,
+      #080808 100%
+    ),
 
-/* Keep a soft fade at the bottom too */
-.hero::before {
-  -webkit-mask-image: linear-gradient(
-    to right,
-    transparent 0%,
-    black 18%,
-    black 82%,
-    transparent 100%
-  ),
-  linear-gradient(
-    to bottom,
-    black 0%,
-    black 75%,
-    transparent 100%
-  ) !important;
+    /* Fade the bottom into the page */
+    linear-gradient(
+      to bottom,
+      transparent 48%,
+      rgba(8,8,8,.55) 78%,
+      #080808 100%
+    ),
 
-  -webkit-mask-composite: source-in;
-  mask-composite: intersect;
+    /* Original background lighting */
+    radial-gradient(
+      circle at 15% 35%,
+      rgba(216,184,117,.13),
+      transparent 38%
+    ),
+
+    linear-gradient(
+      90deg,
+      rgba(8,8,8,.35),
+      rgba(8,8,8,.52)
+    ),
+
+    url("https://www.influenceramerica.com/images/about-hero.png")
+    center 42% / cover no-repeat !important;
+
+  opacity: 1 !important;
 }
