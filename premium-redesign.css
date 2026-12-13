@@ -1266,3 +1266,238 @@ button:focus-visible {
     animation: none !important;
   }
 }
+
+
+/* =========================================
+   STAGE 5 — PAGE ENTRANCE & NAVIGATION
+========================================= */
+
+/* SMOOTH SECTION NAVIGATION */
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+section[id] {
+  scroll-margin-top: 90px;
+}
+
+/* NAVIGATION LINK FEEDBACK */
+
+.navlinks a {
+  transition:
+    color .3s ease,
+    opacity .3s ease;
+}
+
+.navlinks a:hover {
+  opacity: .8;
+}
+
+/* SECTION ENTRANCE */
+
+@keyframes sectionEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero {
+  animation: sectionEntrance .9s ease both;
+}
+
+/* BACK TO TOP POLISH */
+
+.back-to-top,
+#backToTop {
+  transition:
+    transform .3s ease,
+    opacity .3s ease,
+    box-shadow .3s ease;
+}
+
+.back-to-top:hover,
+#backToTop:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px #d8b87530;
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero {
+    animation: none !important;
+  }
+}
+
+
+/* =========================================
+   STAGE 6 — MOBILE OPTIMIZATION
+========================================= */
+
+@media (max-width: 768px) {
+
+  /* Reduce expensive visual effects */
+  .hero-art,
+  .about-card,
+  .review-form {
+    animation: none !important;
+  }
+
+  /* Keep profile photo stable */
+  .hero-art .monogram {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  /* Prevent hover movement on touch screens */
+  .project:hover,
+  .service:hover,
+  .contact-link:hover {
+    transform: none !important;
+  }
+
+  /* Keep image zoom subtle */
+  .project:hover .project-image img {
+    transform: none !important;
+  }
+
+  /* Avoid oversized glow effects */
+  .hero::before {
+    opacity: .15;
+    filter: blur(10px);
+  }
+
+  /* Keep buttons responsive */
+  .btn {
+    transition:
+      background .2s ease,
+      border-color .2s ease;
+  }
+
+  /* Smooth section navigation */
+  html {
+    scroll-padding-top: 75px;
+  }
+
+  section[id] {
+    scroll-margin-top: 75px;
+  }
+}
+
+/* VERY SMALL SCREENS */
+
+@media (max-width: 380px) {
+  .hero::before {
+    width: 200px;
+    height: 200px;
+  }
+
+  .project,
+  .service {
+    transition: border-color .2s ease;
+  }
+}
+
+/* REDUCED MOTION SUPPORT */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+
+/* =========================================
+   STAGE 7 — FINAL ANIMATION POLISH
+========================================= */
+
+/* GOLD BUTTON SHIMMER */
+
+@keyframes goldShimmer {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+.btn-primary {
+  background-size: 200% auto;
+  animation: goldShimmer 5s linear infinite;
+}
+
+/* PROJECT CARD DEPTH */
+
+.project {
+  transition:
+    transform .35s ease,
+    box-shadow .35s ease,
+    border-color .35s ease;
+}
+
+.project:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 18px 40px #0008;
+}
+
+/* FOOTER ENTRANCE */
+
+@keyframes footerReveal {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+footer {
+  animation: footerReveal .9s ease both;
+}
+
+/* CONTACT INTERACTION */
+
+.contact-link:hover {
+  border-color: var(--gold-light);
+  box-shadow: 0 8px 25px #d8b87515;
+}
+
+/* DESKTOP-ONLY HOVER EFFECTS */
+
+@media (hover: hover) and (pointer: fine) {
+  .project:hover {
+    transform: translateY(-10px) scale(1.01);
+  }
+
+  .service:hover {
+    transform: translateY(-8px);
+  }
+}
+
+/* KEEP MOTION ACCESSIBLE */
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-primary,
+  footer {
+    animation: none !important;
+  }
+}
+
