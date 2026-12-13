@@ -336,21 +336,33 @@ document.querySelectorAll('.navlinks a').forEach(a => {
 });
 
  /* ACTIVE NAVIGATION INDICATOR */
-.navlinks a.active {
-  color: #f0d9a5 !important;
-  opacity: 1;
+// ACTIVE NAVIGATION ON SCROLL
+const sections = document.querySelectorAll(
+  '#home, #about, #portfolio, #services, #reviews, #contact'
+);
+
+const navLinks = document.querySelectorAll('.navlinks a');
+
+function updateActiveNav() {
+  let currentSection = 'home';
+
+  sections.forEach(section => {
+    if (section.getBoundingClientRect().top <= 150) {
+      currentSection = section.id;
+    }
+  });
+
+  navLinks.forEach(link => {
+    link.classList.toggle(
+      'active',
+      link.getAttribute('href') === '#' + currentSection
+    );
+  });
 }
 
-.navlinks a.active::after {
-  width: 100%;
-}
-
-@media (max-width: 900px) {
-  .navlinks a.active {
-    padding-left: 12px;
-    border-left: 2px solid #f0d9a5;
-  }
- }
+window.addEventListener('scroll', updateActiveNav, { passive: true });
+window.addEventListener('load', updateActiveNav);
+updateActiveNav();
 
 // Close mobile menu when clicking outside
 document.addEventListener('click', (event) => {
