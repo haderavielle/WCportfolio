@@ -1235,3 +1235,31 @@ section:not(.hero) .section-head {
     box-shadow: 0 15px 40px #0004;
   }
 }
+
+
+/* =========================================
+   ANIMATED GOLD SECTION DIVIDERS
+========================================= */
+
+section::after {
+  width: 55px;
+  opacity: .35;
+  transform: scaleX(.6);
+  transform-origin: center;
+  transition:
+    width .8s ease,
+    opacity .8s ease,
+    transform .8s ease;
+}
+
+section:hover::after {
+  width: 120px;
+  opacity: 1;
+  transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  section::after {
+    transition: none !important;
+  }
+}
