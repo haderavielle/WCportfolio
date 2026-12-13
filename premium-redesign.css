@@ -1379,3 +1379,32 @@ section::after {
     transition: none !important;
   }
 }
+
+@media (max-width: 900px) {
+  .menu {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .menu span {
+    width: 19px;
+    height: 2px;
+    background: #f0d9a5;
+    transition: transform .3s ease, opacity .3s ease;
+  }
+
+  .menu.active span:first-child {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  .menu.active span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .menu.active span:last-child {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+}
