@@ -1595,15 +1595,9 @@ body::before {
 
 
 /* =========================================
-   FIXED GOLD LIGHT — VISIBLE ON SECTIONS
+   LIQUID GOLD LIGHT — STRONGER VERSION
 ========================================= */
 
-/* Disable the old hidden effect */
-body::before {
-  display: none !important;
-}
-
-/* Put the moving light above section backgrounds */
 section:not(.hero) {
   position: relative;
   isolation: isolate;
@@ -1613,47 +1607,46 @@ section:not(.hero)::before {
   content: "";
   position: absolute;
   inset: 0;
-  z-index: 0;
+  z-index: 2;
   pointer-events: none;
+  opacity: 0.85;
+  mix-blend-mode: screen;
 
   background:
     radial-gradient(
-      ellipse at 18% 35%,
-      rgba(196, 145, 61, .19),
+      ellipse at 15% 30%,
+      rgba(218, 165, 75, 0.42),
+      transparent 48%
+    ),
+    radial-gradient(
+      ellipse at 85% 70%,
+      rgba(184, 130, 48, 0.35),
+      transparent 48%
+    ),
+    radial-gradient(
+      ellipse at 50% 5%,
+      rgba(245, 205, 125, 0.28),
       transparent 42%
-    ),
-    radial-gradient(
-      ellipse at 82% 68%,
-      rgba(157, 111, 43, .15),
-      transparent 44%
-    ),
-    radial-gradient(
-      ellipse at 52% 8%,
-      rgba(230, 190, 112, .10),
-      transparent 38%
     );
 
-  background-size: 180% 180%;
-  animation: sectionGoldFlow 18s ease-in-out infinite alternate;
+  background-size: 200% 200%;
+  animation: liquidGoldSections 12s ease-in-out infinite alternate;
 }
 
-/* Keep section content above the lighting */
 section:not(.hero) > .container {
   position: relative;
-  z-index: 1;
+  z-index: 3;
 }
 
-@keyframes sectionGoldFlow {
+@keyframes liquidGoldSections {
   0% {
-    background-position: 0% 35%;
+    background-position: 0% 20%;
   }
-
   50% {
-    background-position: 100% 65%;
+    background-position: 100% 80%;
   }
-
   100% {
-    background-position: 15% 90%;
+    background-position: 20% 100%;
   }
 }
 
