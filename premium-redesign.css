@@ -1969,3 +1969,13 @@ section.curtain-reveal.is-visible {
     right: 0;
   }
 }
+
+/* CONSISTENT ROUNDED BUTTONS */
+
+button,
+.btn,
+a.button,
+input[type="button"],
+input[type="submit"] {
+  border-radius: 14px !important;
+}
