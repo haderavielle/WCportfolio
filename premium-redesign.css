@@ -1993,11 +1993,13 @@ input[type="submit"] {
 
 /* COMPACT BLACK & GOLD CONTACT ICONS */
 #contact .contact-links {
-  display: grid;
+  display: grid !important;
   grid-template-columns: repeat(2, max-content);
+  justify-content: center !important;
+  justify-items: center;
   gap: 12px;
-  width: fit-content;
-  max-width: 100%;
+  width: 100% !important;
+  margin: 0 auto !important;
 }
 
 #contact .contact-link {
@@ -2005,8 +2007,6 @@ input[type="submit"] {
   align-items: center;
   justify-content: center;
   gap: 10px;
-  width: auto;
-  min-height: 0;
   padding: 13px 22px;
   border-radius: 999px !important;
   background: #101010;
@@ -2017,10 +2017,8 @@ input[type="submit"] {
 }
 
 #contact .contact-icon {
-  display: block;
   width: 20px !important;
   height: 20px !important;
-  max-width: 20px !important;
   object-fit: contain;
   flex: 0 0 20px;
 }
@@ -2038,26 +2036,10 @@ input[type="submit"] {
 
 @media (max-width: 480px) {
   #contact .contact-links {
-    grid-template-columns: repeat(2, max-content);
     gap: 9px;
   }
 
   #contact .contact-link {
     padding: 12px 15px;
-
-#contact .contact-links {
-  justify-content: center;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-#contact .contact-links {
-  justify-items: center;
-}
-
-#contact .contact-link {
-  justify-self: center;
-}
-     
   }
 }
