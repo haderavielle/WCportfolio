@@ -8,899 +8,1447 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
+:root{
+  --bg:#0b0b0b;
+  --panel:#141414;
+  --panel2:#1b1b1b;
+  --gold:#d5b36a;
+  --gold2:#a9843e;
+  --text:#f3eee4;
+  --muted:#99938a;
+  --line:#302a20;
+  --green:#83d69a;
+  --red:#d77979;
+}
 *{box-sizing:border-box}
-body{margin:0;background:#101010;color:#eee;font-family:Arial,sans-serif}
-header{padding:22px;background:#171717;border-bottom:1px solid #b99445}
-h1,h2{color:#d5b36a}
-main{max-width:1000px;margin:auto;padding:20px}
-section{background:#191919;padding:20px;border:1px solid #38312a;border-radius:12px;margin:18px 0}
-input,textarea,button,select{width:100%;padding:12px;margin:7px 0;border-radius:6px;border:1px solid #555;background:#242424;color:white}
-textarea{min-height:90px;resize:vertical}
-button{background:#c5a15a;color:#111;border:0;font-weight:bold;cursor:pointer}
-button:hover{opacity:.88}
-button.danger{background:#8f3434;color:white}
-button.secondary{background:#444;color:white}
-.item{border:1px solid #444;padding:14px;border-radius:8px;margin:12px 0}
-.small{font-size:13px;color:#aaa}
-.hidden{display:none}
-.actions{display:flex;gap:8px;flex-wrap:wrap}
-.actions button{flex:1;min-width:100px}
-#status{white-space:pre-wrap;color:#e0c27b}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+.small{font-size:13px;color:var(--muted);line-height:1.5}
+.gold{color:var(--gold)}
+#login{
+  width:min(420px,calc(100% - 32px));
+  margin:10vh auto;
+  padding:30px;
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:18px;
+}
+#login h1{color:var(--gold);letter-spacing:3px}
+#login input{
+  width:100%;
+  padding:14px;
+  margin:8px 0;
+  border:1px solid var(--line);
+  border-radius:9px;
+  background:#202020;
+  color:white;
+}
+.primary-btn,.gold-btn{
+  background:linear-gradient(135deg,#e1c47f,#aa843e);
+  color:#15110a;
+  border:0;
+  font-weight:bold;
+}
+.primary-btn{
+  width:100%;
+  padding:14px;
+  border-radius:9px;
+  margin-top:10px;
+}
+#dashboard{
+  min-height:100vh;
+  display:grid;
+  grid-template-columns:250px minmax(0,1fr);
+}
+.sidebar{
+  position:sticky;
+  top:0;
+  height:100vh;
+  padding:25px 16px;
+  background:#101010;
+  border-right:1px solid var(--line);
+  display:flex;
+  flex-direction:column;
+  z-index:20;
+}
+.brand{
+  padding:8px 12px 28px;
+  border-bottom:1px solid var(--line);
+}
+.brand h2{
+  color:var(--gold);
+  letter-spacing:2px;
+  font-size:18px;
+  margin:0 0 7px;
+}
+.brand span{
+  font-size:11px;
+  color:var(--muted);
+  letter-spacing:2px;
+}
+.nav-label{
+  color:#777;
+  font-size:10px;
+  letter-spacing:2px;
+  padding:24px 12px 10px;
+}
+.nav-btn{
+  width:100%;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:13px 14px;
+  margin:3px 0;
+  border:1px solid transparent;
+  border-radius:9px;
+  background:transparent;
+  color:#bcb6ac;
+  text-align:left;
+  font-size:13px;
+  transition:.2s;
+}
+.nav-btn:hover,.nav-btn.active{
+  color:var(--gold);
+  background:#211c13;
+  border-color:#49391f;
+}
+.nav-icon{
+  width:20px;
+  text-align:center;
+  font-size:16px;
+}
+.sidebar-bottom{
+  margin-top:auto;
+  padding-top:20px;
+  border-top:1px solid var(--line);
+}
+.logout-btn{
+  width:100%;
+  padding:12px;
+  border:1px solid #49302c;
+  border-radius:9px;
+  background:#211513;
+  color:#e3a29a;
+}
+.main-area{min-width:0}
+.topbar{
+  min-height:76px;
+  padding:16px 30px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  background:#101010;
+  border-bottom:1px solid var(--line);
+}
+.topbar h1{
+  font-size:19px;
+  margin:0;
+  color:var(--text);
+}
+.topbar p{margin:5px 0 0}
+.topbar-right{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.user-chip{
+  border:1px solid var(--line);
+  border-radius:30px;
+  padding:9px 13px;
+  color:var(--gold);
+  font-size:12px;
+  max-width:240px;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.mobile-menu{
+  display:none;
+  width:42px;
+  height:42px;
+  border:1px solid var(--line);
+  border-radius:9px;
+  background:#1b1b1b;
+  color:var(--gold);
+}
+.content{
+  max-width:1450px;
+  margin:auto;
+  padding:30px;
+}
+.view{display:none}
+.view.active{display:block}
+.page-heading{margin-bottom:25px}
+.page-heading h2{
+  color:var(--gold);
+  font-size:25px;
+  margin:0 0 8px;
+}
+.page-heading p{margin:0;color:var(--muted);font-size:13px}
+.stats-grid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:16px;
+  margin-bottom:24px;
+}
+.stat-card{
+  padding:21px;
+  border:1px solid var(--line);
+  border-radius:14px;
+  background:linear-gradient(145deg,#191919,#111);
+}
+.stat-card span{
+  color:var(--muted);
+  font-size:12px;
+}
+.stat-card strong{
+  display:block;
+  color:var(--gold);
+  font-size:30px;
+  margin-top:13px;
+}
+.stat-card small{
+  color:#777;
+  display:block;
+  margin-top:6px;
+}
+.panel{
+  padding:23px;
+  border:1px solid var(--line);
+  border-radius:14px;
+  background:var(--panel);
+  margin-bottom:20px;
+  min-width:0;
+}
+.panel h3{
+  color:var(--gold);
+  font-size:16px;
+  margin:0 0 17px;
+}
+.panel-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-bottom:15px;
+}
+.panel-head h3{margin:0}
+.form-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+}
+.field{min-width:0}
+.field.full{grid-column:1/-1}
+.field label{
+  display:block;
+  color:#bcb6ac;
+  font-size:12px;
+  margin:4px 0 7px;
+}
+input,textarea,select{
+  width:100%;
+  padding:12px 13px;
+  border:1px solid #39332a;
+  border-radius:8px;
+  background:#202020;
+  color:#eee;
+  outline:none;
+  margin:0 0 9px;
+}
+input:focus,textarea:focus,select:focus{
+  border-color:var(--gold2);
+}
+textarea{min-height:100px;resize:vertical}
+button.action{
+  padding:11px 15px;
+  border:0;
+  border-radius:8px;
+  font-weight:bold;
+  font-size:12px;
+}
+.gold-btn{background:var(--gold);color:#17120a}
+.secondary{background:#343434;color:#eee}
+.danger{background:#713331;color:#fff}
+.actions{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-top:12px;
+}
+.actions button{flex:1;min-width:90px}
+.item{
+  padding:16px;
+  border:1px solid #383126;
+  border-radius:11px;
+  background:#191919;
+  margin:12px 0;
+  overflow-wrap:anywhere;
+}
+.item strong{color:#e8d5ac}
+.item p{line-height:1.5}
 .status-draft{color:#e0b96c}
-.status-approved{color:#83d69a}
-.knowledge-content{white-space:pre-wrap;overflow-wrap:anywhere;color:#ccc;line-height:1.5;margin:10px 0}
-.knowledge-toolbar{display:grid;grid-template-columns:2fr 1fr;gap:8px}
-
-/* HEX INBOX */
-.hex-inbox-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.hex-inbox-head button{width:auto;min-width:110px}
-.hex-conversation{background:#202020;border:1px solid #51452f;padding:14px;border-radius:10px;margin:12px 0}
-.hex-conversation.active{border-color:#d5b36a}
+.status-approved{color:var(--green)}
+#status{
+  position:sticky;
+  bottom:12px;
+  z-index:5;
+  padding:12px 16px;
+  border:1px solid #574525;
+  border-radius:9px;
+  background:#211b10;
+  color:var(--gold);
+  white-space:pre-wrap;
+}
+.knowledge-content{
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  color:#ccc;
+  line-height:1.5;
+  margin:10px 0;
+}
+.knowledge-toolbar{
+  display:grid;
+  grid-template-columns:2fr 1fr;
+  gap:10px;
+}
+.hex-inbox-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.hex-conversation{
+  background:#202020;
+  border:1px solid #51452f;
+  padding:14px;
+  border-radius:10px;
+  margin:12px 0;
+}
+.hex-conversation.active{border-color:var(--gold)}
 .hex-conversation button{margin-top:8px}
-.hex-chat-message{padding:13px;border-radius:10px;margin:12px 0;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6}
+.hex-chat-message{
+  padding:13px;
+  border-radius:10px;
+  margin:12px 0;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  line-height:1.6;
+}
 .hex-chat-user{background:#37302a;border:1px solid #80633b}
 .hex-chat-assistant{background:#252525;border:1px solid #494949}
-.hex-chat-message strong{display:block;color:#d5b36a;margin-bottom:7px}
+.hex-chat-message strong{
+  display:block;
+  color:var(--gold);
+  margin-bottom:7px;
+}
 .hex-chat-time{display:block;color:#999;font-size:11px;margin-top:8px}
-.hex-empty{color:#aaa;text-align:center;padding:20px;border:1px dashed #51452f;border-radius:10px}
-
-@media(max-width:600px){
- main{padding:12px}
- section{padding:15px}
- .knowledge-toolbar{grid-template-columns:1fr}
- .hex-inbox-head{align-items:stretch}
- .hex-inbox-head button{width:100%}
- .actions{flex-direction:column}
- .actions button{width:100%}
+.hex-empty{
+  color:#aaa;
+  text-align:center;
+  padding:20px;
+  border:1px dashed #51452f;
+  border-radius:10px;
+}
+.inline-check{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  color:#ccc;
+  font-size:13px;
+  margin:10px 0;
+}
+.inline-check input{width:auto;margin:0}
+.empty-note{
+  padding:20px;
+  border:1px dashed var(--line);
+  border-radius:10px;
+  color:var(--muted);
+  text-align:center;
+}
+@media(max-width:1000px){
+  .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .content{padding:22px}
+}
+@media(max-width:700px){
+  #dashboard{display:block}
+  .sidebar{
+    position:fixed;
+    left:0;
+    top:0;
+    width:265px;
+    transform:translateX(-105%);
+    transition:transform .25s ease;
+    box-shadow:15px 0 45px #0009;
+  }
+  .sidebar.open{transform:translateX(0)}
+  .mobile-menu{display:block;flex-shrink:0}
+  .topbar{padding:13px 15px}
+  .topbar h1{font-size:16px}
+  .user-chip{display:none}
+  .content{padding:17px 13px}
+  .stats-grid{gap:10px}
+  .stat-card{padding:15px}
+  .stat-card strong{font-size:25px}
+  .panel{padding:16px}
+  .form-grid{grid-template-columns:1fr}
+  .field.full{grid-column:auto}
+  .knowledge-toolbar{grid-template-columns:1fr}
+  .actions{flex-direction:column}
+  .actions button{width:100%}
+}
+@media(max-width:380px){
+  .stats-grid{grid-template-columns:1fr 1fr}
+  .stat-card strong{font-size:22px}
 }
 </style>
 </head>
 
 <body>
 
-<header>
-<h1>HADE RAVIELLE</h1>
-<p>Private Admin Dashboard</p>
-</header>
-
-<main>
-
 <section id="login">
-<h2>Administrator Login</h2>
-<input id="email" type="email" placeholder="Admin email">
-<input id="password" type="password" placeholder="Password">
-<button onclick="login()">Log In</button>
-<p id="loginMessage" class="small"></p>
+  <h1>HADE RAVIELLE</h1>
+  <p class="small">PRIVATE ADMINISTRATION PORTAL</p>
+  <h2 class="gold">Administrator Login</h2>
+  <input id="email" type="email" placeholder="Admin email" autocomplete="username">
+  <input id="password" type="password" placeholder="Password" autocomplete="current-password">
+  <button class="primary-btn" onclick="login()">LOG IN</button>
+  <p id="loginMessage" class="small"></p>
 </section>
 
 <div id="dashboard" class="hidden">
 
-<p id="welcome"></p>
-<button class="secondary" onclick="logout()">Log Out</button>
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <h2>HADE RAVIELLE</h2>
+      <span>ADMINISTRATION</span>
+    </div>
 
-<!-- PROJECTS -->
-<section>
-<h2>Manage Projects</h2>
+    <div class="nav-label">MAIN MENU</div>
+    <button class="nav-btn active" data-view="overview" onclick="showView('overview',this)">
+      <span class="nav-icon">⌂</span> Dashboard
+    </button>
+    <button class="nav-btn" data-view="projectsView" onclick="showView('projectsView',this)">
+      <span class="nav-icon">▣</span> Projects
+    </button>
+    <button class="nav-btn" data-view="reviewsView" onclick="showView('reviewsView',this)">
+      <span class="nav-icon">☆</span> Reviews
+    </button>
 
-<input id="projectId" type="hidden">
-<input id="title" placeholder="Project title">
-<input id="slug" placeholder="Project slug (example: my-project)">
-<input id="category" placeholder="Category">
-<textarea id="summary" placeholder="Short summary"></textarea>
-<textarea id="description" placeholder="Full project description"></textarea>
-<input id="features" placeholder="Features, separated by commas">
-<input id="image" placeholder="Project image URL">
-<input id="website" placeholder="Project website URL">
+    <div class="nav-label">HEX MANAGEMENT</div>
+    <button class="nav-btn" data-view="knowledgeView" onclick="showView('knowledgeView',this)">
+      <span class="nav-icon">✦</span> Hex Knowledge
+    </button>
+    <button class="nav-btn" data-view="inboxView" onclick="showView('inboxView',this)">
+      <span class="nav-icon">▤</span> Hex Inbox
+    </button>
 
-<label>
-<input id="published" type="checkbox" style="width:auto">
-Publish project
-</label>
+    <div class="nav-label">CONFIGURATION</div>
+    <button class="nav-btn" data-view="settingsView" onclick="showView('settingsView',this)">
+      <span class="nav-icon">⚙</span> Website Settings
+    </button>
 
-<button onclick="saveProject()">Save Project</button>
-<button class="secondary" onclick="clearProject()">Clear Form</button>
+    <div class="sidebar-bottom">
+      <button class="logout-btn" onclick="logout()">↪ &nbsp; Log Out</button>
+    </div>
+  </aside>
 
-<div id="projects"></div>
-</section>
+  <div class="main-area">
+    <header class="topbar">
+      <div style="display:flex;align-items:center;gap:12px">
+        <button class="mobile-menu" onclick="toggleSidebar()" aria-label="Open navigation">☰</button>
+        <div>
+          <h1 id="pageTitle">Dashboard Overview</h1>
+          <p class="small" id="pageSubtitle">Your portfolio at a glance</p>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <span class="user-chip" id="welcome">Administrator</span>
+      </div>
+    </header>
 
-<!-- REVIEWS -->
-<section>
-<h2>Customer Reviews</h2>
-<div id="reviews"></div>
-</section>
+    <main class="content">
 
-<!-- HEX KNOWLEDGE -->
-<section>
-<h2>✦ Teach Hex</h2>
+      <!-- OVERVIEW -->
+      <section class="view active" id="overview">
+        <div class="page-heading">
+          <h2>Welcome back.</h2>
+          <p>Here's what's happening with your portfolio today.</p>
+        </div>
 
-<p class="small">
-Add information that Hex can use when answering visitors.
-Only approved entries are intended to be available to Hex.
-</p>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span>Total Projects</span>
+            <strong id="statProjects">—</strong>
+            <small>All portfolio projects</small>
+          </div>
+          <div class="stat-card">
+            <span>Published Projects</span>
+            <strong id="statPublished">—</strong>
+            <small>Visible on your website</small>
+          </div>
+          <div class="stat-card">
+            <span>Customer Reviews</span>
+            <strong id="statReviews">—</strong>
+            <small>Reviews received</small>
+          </div>
+          <div class="stat-card">
+            <span>Hex Conversations</span>
+            <strong id="statConversations">—</strong>
+            <small>Recorded visitor chats</small>
+          </div>
+        </div>
 
-<input id="knowledgeId" type="hidden">
+        <div class="panel">
+          <h3>Quick Actions</h3>
+          <div class="actions">
+            <button class="action gold-btn" onclick="showView('projectsView')">＋ Manage Projects</button>
+            <button class="action secondary" onclick="showView('reviewsView')">☆ View Reviews</button>
+            <button class="action secondary" onclick="showView('inboxView')">✦ Open Hex Inbox</button>
+            <button class="action secondary" onclick="showView('settingsView')">⚙ Website Settings</button>
+          </div>
+        </div>
 
-<label class="small" for="knowledgeTitle">Knowledge Title</label>
-<input id="knowledgeTitle" placeholder="Example: About Hade Ravielle">
+        <div class="panel">
+          <h3>Administration</h3>
+          <p class="small">Use the sidebar to manage your portfolio, customer reviews, Hex knowledge, visitor conversations, and website information.</p>
+          <p class="small">Changes made here are saved to your connected Supabase database.</p>
+        </div>
+      </section>
 
-<label class="small" for="knowledgeCategory">Category</label>
-<input id="knowledgeCategory" list="knowledgeCategories" placeholder="Example: About, Projects, Services, FAQs">
+      <!-- PROJECTS -->
+      <section class="view" id="projectsView">
+        <div class="page-heading">
+          <h2>Manage Projects</h2>
+          <p>Create, edit, publish, and organize your portfolio projects.</p>
+        </div>
 
-<datalist id="knowledgeCategories">
-<option value="About">
-<option value="Projects">
-<option value="Services">
-<option value="FAQs">
-<option value="Contact">
-<option value="Policies">
-<option value="Other">
-</datalist>
+        <div class="panel">
+          <h3>Project Editor</h3>
+          <input id="projectId" type="hidden">
+          <div class="form-grid">
+            <div class="field">
+              <label>Project Title</label>
+              <input id="title" placeholder="Project title">
+            </div>
+            <div class="field">
+              <label>Project Slug</label>
+              <input id="slug" placeholder="my-project">
+            </div>
+            <div class="field full">
+              <label>Category</label>
+              <input id="category" placeholder="Website design, web application...">
+            </div>
+            <div class="field full">
+              <label>Short Summary</label>
+              <textarea id="summary" placeholder="Short project summary"></textarea>
+            </div>
+            <div class="field full">
+              <label>Full Description</label>
+              <textarea id="description" placeholder="Full project description"></textarea>
+            </div>
+            <div class="field full">
+              <label>Features (separated by commas)</label>
+              <input id="features" placeholder="Responsive design, animations, dashboard">
+            </div>
+            <div class="field">
+              <label>Project Image URL</label>
+              <input id="image" placeholder="https://...">
+            </div>
+            <div class="field">
+              <label>Project Website URL</label>
+              <input id="website" placeholder="https://...">
+            </div>
+          </div>
 
-<label class="small" for="knowledgeContent">Knowledge Content</label>
-<textarea id="knowledgeContent" placeholder="Write the information you want Hex to learn..."></textarea>
+          <label class="inline-check">
+            <input id="published" type="checkbox">
+            Publish project on website
+          </label>
 
-<label class="small" for="knowledgeStatus">Knowledge Status</label>
-<select id="knowledgeStatus">
-<option value="draft">Draft — Hex will not use this</option>
-<option value="approved">Approved — Available for Hex</option>
-</select>
+          <div class="actions">
+            <button class="action gold-btn" onclick="saveProject()">Save Project</button>
+            <button class="action secondary" onclick="clearProject()">Clear Form</button>
+          </div>
+        </div>
 
-<button onclick="saveKnowledge()">Save Knowledge</button>
-<button class="secondary" onclick="clearKnowledge()">Clear Form</button>
+        <div class="panel">
+          <div class="panel-head">
+            <h3>Your Projects</h3>
+            <button class="action secondary" onclick="loadProjects()">↻ Refresh</button>
+          </div>
+          <div id="projects"></div>
+        </div>
+      </section>
 
-<hr style="border-color:#38312a;margin:22px 0">
+      <!-- REVIEWS -->
+      <section class="view" id="reviewsView">
+        <div class="page-heading">
+          <h2>Customer Reviews</h2>
+          <p>Review customer feedback and manage publication status.</p>
+        </div>
+        <div class="panel">
+          <div class="panel-head">
+            <h3>All Reviews</h3>
+            <button class="action secondary" onclick="loadReviews()">↻ Refresh</button>
+          </div>
+          <div id="reviews"></div>
+        </div>
+      </section>
 
-<h3 style="color:#d5b36a">Your Knowledge Library</h3>
+      <!-- HEX KNOWLEDGE -->
+      <section class="view" id="knowledgeView">
+        <div class="page-heading">
+          <h2>Teach Hex</h2>
+          <p>Manage the information Hex can use when answering visitors.</p>
+        </div>
 
-<div class="knowledge-toolbar">
-<input id="knowledgeSearch" placeholder="Search knowledge..." oninput="renderKnowledge()">
+        <div class="panel">
+          <h3>Knowledge Editor</h3>
+          <p class="small">Only approved entries are intended to be available to Hex.</p>
+          <input id="knowledgeId" type="hidden">
 
-<select id="knowledgeFilter" onchange="renderKnowledge()">
-<option value="all">All statuses</option>
-<option value="approved">Approved only</option>
-<option value="draft">Draft only</option>
-</select>
+          <div class="field">
+            <label for="knowledgeTitle">Knowledge Title</label>
+            <input id="knowledgeTitle" placeholder="Example: About Hade Ravielle">
+          </div>
+
+          <div class="field">
+            <label for="knowledgeCategory">Category</label>
+            <input id="knowledgeCategory" list="knowledgeCategories" placeholder="About, Projects, Services, FAQs">
+            <datalist id="knowledgeCategories">
+              <option value="About">
+              <option value="Projects">
+              <option value="Services">
+              <option value="FAQs">
+              <option value="Contact">
+              <option value="Policies">
+              <option value="Other">
+            </datalist>
+          </div>
+
+          <div class="field">
+            <label for="knowledgeContent">Knowledge Content</label>
+            <textarea id="knowledgeContent" placeholder="Write the information you want Hex to learn..."></textarea>
+          </div>
+
+          <div class="field">
+            <label for="knowledgeStatus">Knowledge Status</label>
+            <select id="knowledgeStatus">
+              <option value="draft">Draft — Hex will not use this</option>
+              <option value="approved">Approved — Available for Hex</option>
+            </select>
+          </div>
+
+          <div class="actions">
+            <button class="action gold-btn" onclick="saveKnowledge()">Save Knowledge</button>
+            <button class="action secondary" onclick="clearKnowledge()">Clear Form</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>Your Knowledge Library</h3>
+          <div class="knowledge-toolbar">
+            <input id="knowledgeSearch" placeholder="Search knowledge..." oninput="renderKnowledge()">
+            <select id="knowledgeFilter" onchange="renderKnowledge()">
+              <option value="all">All statuses</option>
+              <option value="approved">Approved only</option>
+              <option value="draft">Draft only</option>
+            </select>
+          </div>
+          <p id="knowledgeCount" class="small"></p>
+          <div id="knowledgeList"></div>
+        </div>
+      </section>
+
+      <!-- HEX INBOX -->
+      <section class="view" id="inboxView">
+        <div class="page-heading">
+          <h2>Hex Conversations</h2>
+          <p>Read conversations visitors have had with Hex.</p>
+        </div>
+
+        <div class="panel">
+          <div class="hex-inbox-head">
+            <h3>Conversation Inbox</h3>
+            <button class="action secondary" onclick="loadHexConversations()">↻ Refresh</button>
+          </div>
+          <p id="hexConversationCount" class="small">Loading conversations...</p>
+          <div id="hexConversationList"></div>
+        </div>
+
+        <div class="panel">
+          <h3>Conversation Messages</h3>
+          <p id="hexSelectedConversation" class="small">Select a conversation to read its messages.</p>
+          <p id="hexMessageCount" class="small"></p>
+          <div id="hexConversationMessages"></div>
+        </div>
+      </section>
+
+      <!-- SETTINGS -->
+      <section class="view" id="settingsView">
+        <div class="page-heading">
+          <h2>Website Settings</h2>
+          <p>Update your public profile and contact information.</p>
+        </div>
+
+        <div class="panel">
+          <h3>Profile Information</h3>
+          <div class="field">
+            <label>Display Name</label>
+            <input id="displayName" placeholder="Display name">
+          </div>
+          <div class="field">
+            <label>Biography</label>
+            <textarea id="bio" placeholder="Biography"></textarea>
+          </div>
+          <h3 style="margin-top:25px">Contact and Social Links</h3>
+          <div class="form-grid">
+            <div class="field">
+              <label>Contact Email</label>
+              <input id="contactEmail" placeholder="Contact email">
+            </div>
+            <div class="field">
+              <label>Instagram URL</label>
+              <input id="instagram" placeholder="Instagram URL">
+            </div>
+            <div class="field">
+    
+              <label>Facebook URL</label>
+              <input id="facebook" placeholder="Facebook URL">
+            </div>
+            <div class="field">
+              <label>Telegram URL</label>
+              <input id="telegram" placeholder="Telegram URL">
+            </div>
+          </div>
+          <div class="actions">
+            <button class="action gold-btn" onclick="saveSettings()">Save Website Settings</button>
+            <button class="action secondary" onclick="loadSettings()">↻ Reload Settings</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <div id="status" class="hidden"></div>
+  </div>
 </div>
-
-<p id="knowledgeCount" class="small"></p>
-<div id="knowledgeList"></div>
-</section>
-
-<!-- HEX CONVERSATION INBOX -->
-<section id="hexInbox">
-
-<div class="hex-inbox-head">
-<div>
-<h2>✦ Hex Conversations</h2>
-<p class="small">Read conversations visitors have had with Hex.</p>
-</div>
-
-<button class="secondary" onclick="loadHexConversations()">↻ Refresh</button>
-</div>
-
-<p id="hexConversationCount" class="small">Loading conversations...</p>
-
-<div id="hexConversationList"></div>
-
-<hr style="border-color:#38312a;margin:22px 0">
-
-<h3 style="color:#d5b36a">Conversation Messages</h3>
-
-<p id="hexSelectedConversation" class="small">
-Select a conversation to read its messages.
-</p>
-
-<p id="hexMessageCount" class="small"></p>
-
-<div id="hexConversationMessages"></div>
-
-</section>
-
-<!-- WEBSITE SETTINGS -->
-<section>
-<h2>Website Settings</h2>
-
-<input id="displayName" placeholder="Display name">
-<textarea id="bio" placeholder="Biography"></textarea>
-<input id="contactEmail" placeholder="Contact email">
-<input id="instagram" placeholder="Instagram URL">
-<input id="facebook" placeholder="Facebook URL">
-<input id="telegram" placeholder="Telegram URL">
-
-<button onclick="saveSettings()">Save Website Settings</button>
-</section>
-
-<p id="status"></p>
-
-</div>
-</main>
 
 <script>
 const SUPABASE_URL = "https://anphmgdkejoyjdbwkjvy.supabase.co";
 const SUPABASE_KEY = "sb_publishable_srCbNBG3D3-oF8JBUOfnBw_5eXB6Es2";
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-const db = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
+let currentUser = null;
+let projectsCache = [];
+let knowledgeCache = [];
+let selectedConversationId = null;
 
-const $ = id => document.getElementById(id);
+const pageInfo = {
+  overview: ["Dashboard Overview", "Your portfolio at a glance"],
+  projectsView: ["Projects", "Manage your portfolio projects"],
+  reviewsView: ["Customer Reviews", "Manage visitor feedback"],
+  knowledgeView: ["Hex Knowledge", "Manage Hex's knowledge library"],
+  inboxView: ["Hex Inbox", "Review visitor conversations"],
+  settingsView: ["Website Settings", "Manage your public profile"]
+};
 
-let knowledgeEntries = [];
-let selectedHexConversationId = null;
-
-function message(text){
-  $("status").textContent = text;
+function showStatus(message, isError = false) {
+  const el = document.getElementById("status");
+  el.textContent = message;
+  el.style.color = isError ? "#e59a91" : "var(--gold)";
+  el.classList.remove("hidden");
+  clearTimeout(showStatus.timer);
+  showStatus.timer = setTimeout(() => el.classList.add("hidden"), 5000);
 }
 
-/* AUTHENTICATION */
-
-async function login(){
-  $("loginMessage").textContent = "Signing in...";
-
-  const {error} = await db.auth.signInWithPassword({
-    email:$("email").value.trim(),
-    password:$("password").value
+function showView(id, button) {
+  document.querySelectorAll(".view").forEach(view => {
+    view.classList.toggle("active", view.id === id);
   });
 
-  if(error){
-    $("loginMessage").textContent = error.message;
-    return;
-  }
+  document.querySelectorAll(".nav-btn").forEach(nav => {
+    nav.classList.toggle("active", nav.dataset.view === id);
+  });
 
-  await checkAdmin();
+  const info = pageInfo[id] || pageInfo.overview;
+  document.getElementById("pageTitle").textContent = info[0];
+  document.getElementById("pageSubtitle").textContent = info[1];
+
+  document.getElementById("sidebar").classList.remove("open");
+
+  if (id === "projectsView") loadProjects();
+  if (id === "reviewsView") loadReviews();
+  if (id === "knowledgeView") loadKnowledge();
+  if (id === "inboxView") loadHexConversations();
+  if (id === "settingsView") loadSettings();
 }
 
-async function checkAdmin(){
-  const {data:{user},error:userError} = await db.auth.getUser();
+function toggleSidebar() {
+  document.getElementById("sidebar").classList.toggle("open");
+}
 
-  if(userError || !user){
-    $("login").classList.remove("hidden");
-    $("dashboard").classList.add("hidden");
+async function login() {
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+  const message = document.getElementById("loginMessage");
+
+  message.textContent = "Signing in...";
+
+  const { data, error } = await db.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  if (error) {
+    message.textContent = error.message;
     return;
   }
 
-  const {data,error} = await db.rpc("is_admin");
+  const { data: adminResult, error: adminError } =
+    await db.rpc("is_admin");
 
-  if(error || data !== true){
-    $("loginMessage").textContent =
-      "This account is not authorized as an administrator.";
+  if (adminError || adminResult !== true) {
+    await db.auth.signOut();
+    message.textContent = "This account does not have administrator access.";
+    return;
+  }
 
+  currentUser = data.user;
+  message.textContent = "";
+  await openDashboard();
+}
+
+async function openDashboard() {
+  document.getElementById("login").classList.add("hidden");
+  document.getElementById("dashboard").classList.remove("hidden");
+  document.getElementById("welcome").textContent =
+    currentUser?.email || "Administrator";
+
+  await Promise.allSettled([
+    loadProjects(),
+    loadReviews(),
+    loadKnowledge(),
+    loadHexConversations(),
+    loadSettings()
+  ]);
+
+  updateStats();
+}
+
+async function logout() {
+  await db.auth.signOut();
+  currentUser = null;
+  document.getElementById("dashboard").classList.add("hidden");
+  document.getElementById("login").classList.remove("hidden");
+  document.getElementById("password").value = "";
+}
+
+async function checkSession() {
+  const { data } = await db.auth.getSession();
+  if (!data.session) return;
+
+  const { data: adminResult, error } = await db.rpc("is_admin");
+
+  if (error || adminResult !== true) {
     await db.auth.signOut();
     return;
   }
 
-  $("login").classList.add("hidden");
-  $("dashboard").classList.remove("hidden");
-
-  $("welcome").textContent = "Signed in as " + user.email;
-
-  await Promise.all([
-    loadProjects(),
-    loadReviews(),
-    loadSettings(),
-    loadKnowledge(),
-    loadHexConversations()
-  ]);
+  currentUser = data.session.user;
+  await openDashboard();
 }
 
-async function logout(){
-  await db.auth.signOut();
-  location.reload();
-}
+/* =========================
+   PROJECT MANAGEMENT
+========================= */
 
-/* PROJECTS */
+async function loadProjects() {
+  const container = document.getElementById("projects");
+  container.innerHTML = '<p class="small">Loading projects...</p>';
 
-async function loadProjects(){
-  const {data,error} = await db.from("projects")
+  const { data, error } = await db
+    .from("projects")
     .select("*")
-    .order("created_at",{ascending:false});
+    .order("created_at", { ascending: false });
 
-  if(error){
-    message(error.message);
+  if (error) {
+    container.innerHTML = '<p class="empty-note">Could not load projects.</p>';
+    showStatus("Projects: " + error.message, true);
     return;
   }
 
-  $("projects").innerHTML = "";
-
-  (data||[]).forEach(p=>{
-    const div = document.createElement("div");
-    div.className = "item";
-
-    const heading = document.createElement("strong");
-    heading.textContent = p.title;
-
-    const info = document.createElement("p");
-    info.className = "small";
-    info.textContent =
-      (p.category||"Uncategorized")+" · "+
-      (p.published?"Published":"Unpublished");
-
-    const edit = document.createElement("button");
-    edit.textContent = "Edit";
-    edit.onclick = ()=>editProject(p);
-
-    const toggle = document.createElement("button");
-    toggle.className = "secondary";
-    toggle.textContent = p.published?"Unpublish":"Publish";
-    toggle.onclick = ()=>toggleProject(p);
-
-    const del = document.createElement("button");
-    del.className = "danger";
-    del.textContent = "Delete";
-    del.onclick = ()=>deleteProject(p.id);
-
-    const actions = document.createElement("div");
-    actions.className = "actions";
-    actions.append(edit,toggle,del);
-
-    div.append(heading,info,actions);
-    $("projects").append(div);
-  });
+  projectsCache = data || [];
+  renderProjects();
+  updateStats();
 }
 
-function editProject(p){
-  $("projectId").value = p.id;
-  $("title").value = p.title||"";
-  $("slug").value = p.slug||"";
-  $("category").value = p.category||"";
-  $("summary").value = p.summary||"";
-  $("description").value = p.description||"";
-  $("features").value = (p.features||[]).join(", ");
-  $("image").value = p.image_url||"";
-  $("website").value = p.website_url||"";
-  $("published").checked = !!p.published;
+function renderProjects() {
+  const container = document.getElementById("projects");
 
-  window.scrollTo(0,0);
-}
-
-function clearProject(){
-  [
-    "projectId","title","slug","category","summary",
-    "description","features","image","website"
-  ].forEach(id=>$(id).value="");
-
-  $("published").checked = false;
-}
-
-async function saveProject(){
-  const title = $("title").value.trim();
-  const slug = $("slug").value.trim();
-
-  if(!title||!slug){
-    message("Please enter a project title and slug.");
+  if (!projectsCache.length) {
+    container.innerHTML = '<div class="empty-note">No projects found.</div>';
     return;
   }
 
-  const record = {
-    title,
-    slug,
-    category:$("category").value.trim(),
-    summary:$("summary").value.trim(),
-    description:$("description").value.trim(),
-    features:$("features").value.split(",")
-      .map(x=>x.trim()).filter(Boolean),
-    image_url:$("image").value.trim()||null,
-    website_url:$("website").value.trim()||null,
-    published:$("published").checked
+  container.innerHTML = projectsCache.map(project => `
+    <div class="item">
+      <strong>${escapeHTML(project.title || "Untitled project")}</strong>
+      <p class="small">${escapeHTML(project.category || "Uncategorized")}</p>
+      <p>${escapeHTML(project.summary || "")}</p>
+      <p class="small">
+        Status:
+        <span class="${project.published ? "status-approved" : "status-draft"}">
+          ${project.published ? "Published" : "Draft"}
+        </span>
+      </p>
+      <div class="actions">
+        <button class="action gold-btn" onclick="editProject('${project.id}')">Edit</button>
+        <button class="action secondary" onclick="toggleProject('${project.id}')">
+          ${project.published ? "Unpublish" : "Publish"}
+        </button>
+        <button class="action danger" onclick="deleteProject('${project.id}')">Delete</button>
+      </div>
+    </div>
+  `).join("");
+}
+
+async function saveProject() {
+  const id = document.getElementById("projectId").value;
+
+  const project = {
+    title: document.getElementById("title").value.trim(),
+    slug: document.getElementById("slug").value.trim(),
+    category: document.getElementById("category").value.trim(),
+    summary: document.getElementById("summary").value.trim(),
+    description: document.getElementById("description").value.trim(),
+    features: document.getElementById("features").value
+      .split(",").map(value => value.trim()).filter(Boolean),
+    image_url: document.getElementById("image").value.trim(),
+    website_url: document.getElementById("website").value.trim(),
+    published: document.getElementById("published").checked
   };
 
-  const id = $("projectId").value;
-
-  const result = id
-    ? await db.from("projects").update(record).eq("id",id)
-    : await db.from("projects").insert(record);
-
-  if(result.error){
-    message(result.error.message);
+  if (!project.title || !project.slug) {
+    showStatus("Project title and slug are required.", true);
     return;
   }
 
-  message("Project saved successfully.");
+  const query = id
+    ? db.from("projects").update(project).eq("id", id)
+    : db.from("projects").insert(project);
+
+  const { error } = await query;
+
+  if (error) {
+    showStatus("Could not save project: " + error.message, true);
+    return;
+  }
+
   clearProject();
   await loadProjects();
+  showStatus("Project saved successfully.");
 }
 
-async function toggleProject(p){
-  const {error} = await db.from("projects")
-    .update({published:!p.published})
-    .eq("id",p.id);
+function editProject(id) {
+  const project = projectsCache.find(item => String(item.id) === String(id));
+  if (!project) return;
 
-  if(error){
-    message(error.message);
-    return;
-  }
+  document.getElementById("projectId").value = project.id;
+  document.getElementById("title").value = project.title || "";
+  document.getElementById("slug").value = project.slug || "";
+  document.getElementById("category").value = project.category || "";
+  document.getElementById("summary").value = project.summary || "";
+  document.getElementById("description").value = project.description || "";
+  document.getElementById("features").value =
+    Array.isArray(project.features) ? project.features.join(", ") : "";
+  document.getElementById("image").value = project.image_url || "";
+  document.getElementById("website").value = project.website_url || "";
+  document.getElementById("published").checked = !!project.published;
 
-  await loadProjects();
-}
-
-async function deleteProject(id){
-  if(!confirm("Permanently delete this project?"))return;
-
-  const {error} = await db.from("projects")
-    .delete()
-    .eq("id",id);
-
-  if(error){
-    message(error.message);
-    return;
-  }
-
-  message("Project deleted.");
-  await loadProjects();
-}
-
-/* REVIEWS */
-
-async function loadReviews(){
-  const {data,error} = await db.from("reviews")
-    .select("*")
-    .order("created_at",{ascending:false});
-
-  if(error){
-    message(error.message);
-    return;
-  }
-
-  $("reviews").innerHTML = "";
-
-  (data||[]).forEach(r=>{
-    const div = document.createElement("div");
-    div.className = "item";
-
-    const name = document.createElement("strong");
-    name.textContent =
-      r.customer_name+" · "+"★".repeat(r.rating);
-
-    const feedback = document.createElement("p");
-    feedback.textContent = r.feedback;
-
-    const state = document.createElement("p");
-    state.className = "small";
-    state.textContent = r.approved
-      ?"Approved"
-      :"Pending approval";
-
-    const approve = document.createElement("button");
-    approve.textContent = r.approved?"Unapprove":"Approve";
-    approve.onclick = ()=>approveReview(r.id,!r.approved);
-
-    const del = document.createElement("button");
-    del.className = "danger";
-    del.textContent = "Delete";
-    del.onclick = ()=>deleteReview(r.id);
-
-    const actions = document.createElement("div");
-    actions.className = "actions";
-    actions.append(approve,del);
-
-    div.append(name,feedback,state,actions);
-    $("reviews").append(div);
+  document.querySelector("#projectsView .panel").scrollIntoView({
+    behavior: "smooth",
+    block: "start"
   });
 }
 
-async function approveReview(id,approved){
-  const {error} = await db.from("reviews")
-    .update({approved})
-    .eq("id",id);
+function clearProject() {
+  document.getElementById("projectId").value = "";
+  ["title", "slug", "category", "summary", "description",
+   "features", "image", "website"].forEach(id => {
+    document.getElementById(id).value = "";
+  });
+  document.getElementById("published").checked = false;
+}
 
-  if(error){
-    message(error.message);
+async function toggleProject(id) {
+  const project = projectsCache.find(item => String(item.id) === String(id));
+  if (!project) return;
+
+  const { error } = await db.from("projects")
+    .update({ published: !project.published })
+    .eq("id", id);
+
+  if (error) {
+    showStatus(error.message, true);
     return;
   }
 
-  await loadReviews();
+  await loadProjects();
+  showStatus("Project status updated.");
 }
 
-async function deleteReview(id){
-  if(!confirm("Delete this review permanently?"))return;
+async function deleteProject(id) {
+  if (!confirm("Delete this project permanently?")) return;
 
-  const {error} = await db.from("reviews")
+  const { error } = await db.from("projects")
     .delete()
-    .eq("id",id);
+    .eq("id", id);
 
-  if(error){
-    message(error.message);
+  if (error) {
+    showStatus(error.message, true);
+    return;
+  }
+
+  await loadProjects();
+  showStatus("Project deleted.");
+}
+
+/* =========================
+   REVIEWS
+========================= */
+
+async function loadReviews() {
+  const container = document.getElementById("reviews");
+  container.innerHTML = '<p class="small">Loading reviews...</p>';
+
+  const { data, error } = await db
+    .from("reviews")
+    .select("*")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    container.innerHTML = '<p class="empty-note">Could not load reviews.</p>';
+    showStatus("Reviews: " + error.message, true);
+    return;
+  }
+
+  const reviews = data || [];
+
+  if (!reviews.length) {
+    container.innerHTML = '<div class="empty-note">No reviews yet.</div>';
+    updateStats();
+    return;
+  }
+
+  container.innerHTML = reviews.map(review => `
+    <div class="item">
+      <strong>${escapeHTML(review.customer_name || review.name || "Anonymous")}</strong>
+      <p class="gold">${"★".repeat(Math.max(0, Math.min(5, Number(review.rating) || 0)))}</p>
+      <p>${escapeHTML(review.feedback || review.review || review.comment || "")}</p>
+      <p class="small">${review.created_at ? new Date(review.created_at).toLocaleString() : ""}</p>
+      <p class="small">Status: ${review.approved ? "Approved" : "Pending"}</p>
+      <div class="actions">
+        <button class="action gold-btn" onclick="setReviewStatus('${review.id}',true)">Approve</button>
+        <button class="action secondary" onclick="setReviewStatus('${review.id}',false)">Unapprove</button>
+        <button class="action danger" onclick="deleteReview('${review.id}')">Delete</button>
+      </div>
+    </div>
+  `).join("");
+
+  updateStats();
+}
+
+async function setReviewStatus(id, approved) {
+  const { error } = await db.from("reviews")
+    .update({ approved })
+    .eq("id", id);
+
+  if (error) {
+    showStatus("Review update failed: " + error.message, true);
     return;
   }
 
   await loadReviews();
+  showStatus("Review status updated.");
 }
 
-/* WEBSITE SETTINGS */
+async function deleteReview(id) {
+  if (!confirm("Delete this review permanently?")) return;
 
-async function loadSettings(){
-  const {data,error} = await db.from("site_settings")
+  const { error } = await db.from("reviews")
+    .delete()
+    .eq("id", id);
+
+  if (error) {
+    showStatus(error.message, true);
+    return;
+  }
+
+  await loadReviews();
+  showStatus("Review deleted.");
+}
+
+/* =========================
+   HEX KNOWLEDGE
+========================= */
+
+async function loadKnowledge() {
+  const { data, error } = await db
+    .from("hex_knowledge")
     .select("*")
-    .eq("id",1)
-    .maybeSingle();
+    .order("created_at", { ascending: false });
 
-  if(error){
-    message(error.message);
+  if (error) {
+    document.getElementById("knowledgeList").innerHTML =
+      '<div class="empty-note">Could not load knowledge entries.</div>';
+    showStatus("Hex knowledge: " + error.message, true);
     return;
   }
 
-  if(!data)return;
-
-  $("displayName").value = data.display_name||"";
-  $("bio").value = data.biography||"";
-  $("contactEmail").value = data.email||"";
-  $("instagram").value = data.instagram_url||"";
-  $("facebook").value = data.facebook_url||"";
-  $("telegram").value = data.telegram_url||"";
-}
-
-async function saveSettings(){
-  const record = {
-    display_name:$("displayName").value.trim(),
-    biography:$("bio").value.trim(),
-    email:$("contactEmail").value.trim(),
-    instagram_url:$("instagram").value.trim(),
-    facebook_url:$("facebook").value.trim(),
-    telegram_url:$("telegram").value.trim()
-  };
-
-  const {error} = await db.from("site_settings")
-    .update(record)
-    .eq("id",1);
-
-  if(error){
-    message(error.message);
-    return;
-  }
-
-  message("Website settings saved.");
-}
-
-/* HEX KNOWLEDGE MANAGER */
-
-async function loadKnowledge(){
-  const {data,error} = await db.from("hex_knowledge")
-    .select("*")
-    .order("updated_at",{ascending:false});
-
-  if(error){
-    message("Could not load Hex knowledge: "+error.message);
-    return;
-  }
-
-  knowledgeEntries = data||[];
+  knowledgeCache = data || [];
   renderKnowledge();
 }
 
-function renderKnowledge(){
-  const list = $("knowledgeList");
-  const search = $("knowledgeSearch").value.trim().toLowerCase();
-  const filter = $("knowledgeFilter").value;
+function renderKnowledge() {
+  const container = document.getElementById("knowledgeList");
+  const search = document.getElementById("knowledgeSearch").value.toLowerCase();
+  const filter = document.getElementById("knowledgeFilter").value;
 
-  list.innerHTML = "";
-
-  const filtered = knowledgeEntries.filter(k=>{
+  const filtered = knowledgeCache.filter(item => {
     const matchesSearch =
-      (k.title||"").toLowerCase().includes(search) ||
-      (k.category||"").toLowerCase().includes(search) ||
-      (k.content||"").toLowerCase().includes(search);
+      (item.title || "").toLowerCase().includes(search) ||
+      (item.content || "").toLowerCase().includes(search) ||
+      (item.category || "").toLowerCase().includes(search);
 
-    return matchesSearch &&
-      (filter==="all" || k.status===filter);
+    const matchesStatus = filter === "all" || item.status === filter;
+    return matchesSearch && matchesStatus;
   });
 
-  const approvedCount =
-    knowledgeEntries.filter(k=>k.status==="approved").length;
+  document.getElementById("knowledgeCount").textContent =
+    `${filtered.length} of ${knowledgeCache.length} entries`;
 
-  $("knowledgeCount").textContent =
-    knowledgeEntries.length+" entries · "+
-    approvedCount+" approved · "+
-    (knowledgeEntries.length-approvedCount)+" drafts";
-
-  if(filtered.length===0){
-    list.textContent = "No matching knowledge entries found.";
+  if (!filtered.length) {
+    container.innerHTML = '<div class="empty-note">No matching knowledge entries.</div>';
     return;
   }
 
-  filtered.forEach(k=>{
-    const div = document.createElement("div");
-    div.className = "item";
-
-    const heading = document.createElement("strong");
-    heading.textContent = k.title;
-
-    const category = document.createElement("p");
-    category.className = "small";
-    category.textContent = "Category: "+k.category;
-
-    const status = document.createElement("p");
-    status.className = "small "+
-      (k.status==="approved"?"status-approved":"status-draft");
-
-    status.textContent = k.status==="approved"
-      ?"● Approved — available for Hex"
-      :"● Draft — not available for Hex";
-
-    const content = document.createElement("p");
-    content.className = "knowledge-content";
-    content.textContent = k.content;
-
-    const edit = document.createElement("button");
-    edit.textContent = "Edit";
-    edit.onclick = ()=>editKnowledge(k);
-
-    const toggle = document.createElement("button");
-    toggle.className = "secondary";
-    toggle.textContent = k.status==="approved"
-      ?"Move to Draft"
-      :"Approve for Hex";
-    toggle.onclick = ()=>toggleKnowledge(k);
-
-    const del = document.createElement("button");
-    del.className = "danger";
-    del.textContent = "Delete";
-    del.onclick = ()=>deleteKnowledge(k.id);
-
-    const actions = document.createElement("div");
-    actions.className = "actions";
-    actions.append(edit,toggle,del);
-
-    div.append(heading,category,status,content,actions);
-    list.append(div);
-  });
+  container.innerHTML = filtered.map(item => `
+    <div class="item">
+      <strong>${escapeHTML(item.title || "Untitled")}</strong>
+      <p class="small">${escapeHTML(item.category || "Uncategorized")} ·
+        <span class="${item.status === "approved" ? "status-approved" : "status-draft"}">
+          ${escapeHTML(item.status || "draft")}
+        </span>
+      </p>
+      <div class="knowledge-content">${escapeHTML(item.content || "")}</div>
+      <div class="actions">
+        <button class="action gold-btn" onclick="editKnowledge('${item.id}')">Edit</button>
+        <button class="action secondary" onclick="toggleKnowledge('${item.id}')">
+          ${item.status === "approved" ? "Set Draft" : "Approve"}
+        </button>
+        <button class="action danger" onclick="deleteKnowledge('${item.id}')">Delete</button>
+      </div>
+    </div>
+  `).join("");
 }
 
-function clearKnowledge(){
-  $("knowledgeId").value = "";
-  $("knowledgeTitle").value = "";
-  $("knowledgeCategory").value = "";
-  $("knowledgeContent").value = "";
-  $("knowledgeStatus").value = "draft";
-}
-
-function editKnowledge(k){
-  $("knowledgeId").value = k.id;
-  $("knowledgeTitle").value = k.title||"";
-  $("knowledgeCategory").value = k.category||"";
-  $("knowledgeContent").value = k.content||"";
-  $("knowledgeStatus").value = k.status||"draft";
-
-  $("knowledgeTitle").scrollIntoView({
-    behavior:"smooth",
-    block:"center"
-  });
-}
-
-async function saveKnowledge(){
-  const title = $("knowledgeTitle").value.trim();
-  const category = $("knowledgeCategory").value.trim();
-  const content = $("knowledgeContent").value.trim();
-  const status = $("knowledgeStatus").value;
-  const id = $("knowledgeId").value;
-
-  if(!title||!category||!content){
-    message("Please fill in the knowledge title, category, and content.");
-    return;
-  }
-
-  if(!["draft","approved"].includes(status)){
-    message("Invalid knowledge status.");
-    return;
-  }
-
-  const record = {
-    title,
-    category,
-    content,
-    status,
-    updated_at:new Date().toISOString()
+async function saveKnowledge() {
+  const id = document.getElementById("knowledgeId").value;
+  const entry = {
+    title: document.getElementById("knowledgeTitle").value.trim(),
+    category: document.getElementById("knowledgeCategory").value.trim(),
+    content: document.getElementById("knowledgeContent").value.trim(),
+    status: document.getElementById("knowledgeStatus").value
   };
 
-  const result = id
-    ? await db.from("hex_knowledge").update(record).eq("id",id)
-    : await db.from("hex_knowledge").insert(record);
-
-  if(result.error){
-    message("Could not save knowledge: "+result.error.message);
+  if (!entry.title || !entry.content) {
+    showStatus("Knowledge title and content are required.", true);
     return;
   }
 
-  message(id
-    ?"Hex knowledge updated successfully."
-    :"New knowledge added successfully.");
+  const query = id
+    ? db.from("hex_knowledge").update(entry).eq("id", id)
+    : db.from("hex_knowledge").insert(entry);
+
+  const { error } = await query;
+
+  if (error) {
+    showStatus("Could not save knowledge: " + error.message, true);
+    return;
+  }
 
   clearKnowledge();
   await loadKnowledge();
+  showStatus("Knowledge saved.");
 }
 
-async function toggleKnowledge(k){
-  const newStatus = k.status==="approved"?"draft":"approved";
+function editKnowledge(id) {
+  const item = knowledgeCache.find(entry => String(entry.id) === String(id));
+  if (!item) return;
 
-  const {error} = await db.from("hex_knowledge")
-    .update({
-      status:newStatus,
-      updated_at:new Date().toISOString()
-    })
-    .eq("id",k.id);
+  document.getElementById("knowledgeId").value = item.id;
+  document.getElementById("knowledgeTitle").value = item.title || "";
+  document.getElementById("knowledgeCategory").value = item.category || "";
+  document.getElementById("knowledgeContent").value = item.content || "";
+  document.getElementById("knowledgeStatus").value = item.status || "draft";
 
-  if(error){
-    message("Could not change status: "+error.message);
+  document.querySelector("#knowledgeView .panel").scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+}
+
+function clearKnowledge() {
+  document.getElementById("knowledgeId").value = "";
+  document.getElementById("knowledgeTitle").value = "";
+  document.getElementById("knowledgeCategory").value = "";
+  document.getElementById("knowledgeContent").value = "";
+  document.getElementById("knowledgeStatus").value = "draft";
+}
+
+async function toggleKnowledge(id) {
+  const item = knowledgeCache.find(entry => String(entry.id) === String(id));
+  if (!item) return;
+
+  const status = item.status === "approved" ? "draft" : "approved";
+
+  const { error } = await db.from("hex_knowledge")
+    .update({ status })
+    .eq("id", id);
+
+  if (error) {
+    showStatus(error.message, true);
     return;
   }
 
-  message(newStatus==="approved"
-    ?"Knowledge approved for Hex."
-    :"Knowledge moved to drafts.");
-
   await loadKnowledge();
+  showStatus("Knowledge status updated.");
 }
 
-async function deleteKnowledge(id){
-  if(!confirm("Permanently delete this knowledge entry?"))return;
+async function deleteKnowledge(id) {
+  if (!confirm("Delete this knowledge entry permanently?")) return;
 
-  const {error} = await db.from("hex_knowledge")
+  const { error } = await db.from("hex_knowledge")
     .delete()
-    .eq("id",id);
+    .eq("id", id);
 
-  if(error){
-    message("Could not delete knowledge: "+error.message);
+  if (error) {
+    showStatus(error.message, true);
     return;
   }
 
-  message("Knowledge entry deleted.");
   await loadKnowledge();
+  showStatus("Knowledge deleted.");
 }
 
-/* HEX CONVERSATION INBOX */
+/* =========================
+   HEX INBOX
+========================= */
 
-async function loadHexConversations(){
-  const list = $("hexConversationList");
-  const count = $("hexConversationCount");
+async function loadHexConversations() {
+  const list = document.getElementById("hexConversationList");
+  list.innerHTML = '<p class="small">Loading conversations...</p>';
 
-  list.innerHTML = "Loading conversations...";
-  count.textContent = "Loading conversations...";
+  const { data, error } = await db
+    .from("hex_conversations")
+    .select("*")
+    .order("created_at", { ascending: false });
 
-  
-  const {data,error} = await db.from("hex_conversations")
-    .select("id,visitor_id,consent_given,started_at,last_message_at")
-    .order("last_message_at",{ascending:false});
-
-  if(error){
-    list.textContent =
-      "Could not load conversations: "+error.message;
-    count.textContent = "Inbox could not be loaded.";
-    message("Hex inbox: "+error.message);
+  if (error) {
+    list.innerHTML = '<div class="empty-note">Could not load conversations.</div>';
+    showStatus("Hex inbox: " + error.message, true);
     return;
   }
 
-  const rows = data||[];
-  list.innerHTML = "";
+  const conversations = data || [];
 
-  count.textContent = rows.length+" conversation(s) found.";
+  document.getElementById("hexConversationCount").textContent =
+    `${conversations.length} conversations`;
 
-  if(rows.length===0){
-    const empty = document.createElement("div");
-    empty.className = "hex-empty";
-    empty.textContent = "No Hex conversations have been recorded yet.";
-    list.append(empty);
+  if (!conversations.length) {
+    list.innerHTML = '<div class="empty-note">No conversations recorded yet.</div>';
+    updateStats();
     return;
   }
 
-  rows.forEach(c=>{
-    const div = document.createElement("div");
-    div.className = "hex-conversation";
+  list.innerHTML = conversations.map(conversation => `
+    <div class="hex-conversation ${String(selectedConversationId) === String(conversation.id) ? "active" : ""}">
+      <strong>${escapeHTML(conversation.visitor_name || conversation.name || "Website visitor")}</strong>
+      <p class="small">${escapeHTML(conversation.visitor_email || conversation.email || "")}</p>
+      <p class="small">${conversation.created_at ? new Date(conversation.created_at).toLocaleString() : ""}</p>
+      <button class="action gold-btn" onclick="selectHexConversation('${conversation.id}')">Read Conversation</button>
+    </div>
+  `).join("");
 
-    const heading = document.createElement("strong");
-    heading.textContent =
-      "Conversation · "+String(c.id).slice(0,8);
-
-    const details = document.createElement("p");
-    details.className = "small";
-    details.textContent =
-      "Visitor: "+(c.visitor_id||"Unknown")+
-      "\nStarted: "+
-      (c.started_at
-        ?new Date(c.started_at).toLocaleString()
-        :"Unknown")+
-      "\nLast message: "+
-      (c.last_message_at
-        ?new Date(c.last_message_at).toLocaleString()
-        :"Unknown")+
-      "\nConsent: "+(c.consent_given?"Given":"Not recorded");
-
-    const button = document.createElement("button");
-    button.type = "button";
-    button.textContent = "Read Conversation";
-
-    button.addEventListener("click",async ()=>{
-      document.querySelectorAll(".hex-conversation")
-        .forEach(item=>item.classList.remove("active"));
-
-      div.classList.add("active");
-      await loadHexMessages(c);
-    });
-
-    div.append(heading,details,button);
-    list.append(div);
-  });
+  updateStats();
 }
 
-/* LOAD CONVERSATION MESSAGES */
+async function selectHexConversation(id) {
+  selectedConversationId = id;
 
-async function loadHexMessages(conversation){
-  selectedHexConversationId = conversation.id;
+  document.getElementById("hexSelectedConversation").textContent =
+    "Selected conversation: " + id;
 
-  $("hexSelectedConversation").textContent =
-    "Conversation ID: "+conversation.id;
+  const messages = document.getElementById("hexConversationMessages");
+  messages.innerHTML = '<p class="small">Loading messages...</p>';
 
-  $("hexMessageCount").textContent = "Loading messages...";
-  $("hexConversationMessages").textContent = "Loading messages...";
+  await loadHexConversations();
 
-  const {data,error} = await db.from("hex_messages")
-    .select("id,conversation_id,role,content,created_at")
-    .eq("conversation_id",conversation.id)
-    .order("created_at",{ascending:true});
+  const { data, error } = await db
+    .from("hex_messages")
+    .select("*")
+    .eq("conversation_id", id)
+    .order("created_at", { ascending: true });
 
-  if(error){
-    $("hexMessageCount").textContent =
-      "Could not load messages.";
-
-    $("hexConversationMessages").textContent =
-      error.message;
-
-    message("Hex messages: "+error.message);
+  if (error) {
+    messages.innerHTML = '<div class="empty-note">Could not load messages.</div>';
+    showStatus("Hex messages: " + error.message, true);
     return;
   }
 
-  const messages = data||[];
-  const container = $("hexConversationMessages");
+  const rows = data || [];
+  document.getElementById("hexMessageCount").textContent =
+    `${rows.length} messages`;
 
-  container.innerHTML = "";
-
-  $("hexMessageCount").textContent =
-    messages.length+" message(s) in this conversation.";
-
-  if(messages.length===0){
-    container.textContent =
-      "This conversation has no messages.";
+  if (!rows.length) {
+    messages.innerHTML = '<div class="empty-note">No messages found for this conversation.</div>';
     return;
   }
 
-  messages.forEach(m=>{
-    const div = document.createElement("div");
+  messages.innerHTML = rows.map(message => {
+    const role = String(message.role || message.sender || "user").toLowerCase();
+    const isAssistant = role.includes("assistant") || role.includes("hex");
 
-    div.className = "hex-chat-message "+
-      (m.role==="user"
-        ?"hex-chat-user"
-        :"hex-chat-assistant");
-
-    const role = document.createElement("strong");
-    role.textContent =
-      m.role==="user"?"Visitor":"Hex";
-
-    const content = document.createElement("div");
-    content.textContent = m.content||"";
-
-    const time = document.createElement("span");
-    time.className = "hex-chat-time";
-    time.textContent = m.created_at
-      ?new Date(m.created_at).toLocaleString()
-      :"";
-
-    div.append(role,content,time);
-    container.append(div);
-  });
+    return `
+      <div class="hex-chat-message ${isAssistant ? "hex-chat-assistant" : "hex-chat-user"}">
+        <strong>${isAssistant ? "HEX" : "VISITOR"}</strong>
+        ${escapeHTML(message.content || message.message || message.text || "")}
+        <span class="hex-chat-time">
+          ${message.created_at ? new Date(message.created_at).toLocaleString() : ""}
+        </span>
+      </div>
+    `;
+  }).join("");
 }
 
-/* AUTH STATE */
+/* =========================
+   WEBSITE SETTINGS
+========================= */
 
-db.auth.onAuthStateChange((event,session)=>{
-  if(event==="SIGNED_OUT"){
-    $("login").classList.remove("hidden");
-    $("dashboard").classList.add("hidden");
+async function loadSettings() {
+  const { data, error } = await db
+    .from("site_settings")
+    .select("*")
+    .limit(1)
+    .maybeSingle();
+
+  if (error) {
+    showStatus("Settings: " + error.message, true);
+    return;
   }
-});
 
-/* INITIALIZE ADMIN DASHBOARD */
+  if (!data) return;
 
-checkAdmin();
+  document.getElementById("displayName").value = data.display_name || "";
+  document.getElementById("bio").value = data.biography || "";
+  document.getElementById("contactEmail").value = data.email || "";
+  document.getElementById("instagram").value = data.instagram_url || "";
+  document.getElementById("facebook").value = data.facebook_url || "";
+  document.getElementById("telegram").value = data.telegram_url || "";
+}
 
+async function saveSettings() {
+  const settings = {
+    display_name: document.getElementById("displayName").value.trim(),
+    biography: document.getElementById("bio").value.trim(),
+    email: document.getElementById("contactEmail").value.trim(),
+    instagram_url: document.getElementById("instagram").value.trim(),
+    facebook_url: document.getElementById("facebook").value.trim(),
+    telegram_url: document.getElementById("telegram").value.trim()
+  };
+
+  const { data: existing, error: readError } = await db
+    .from("site_settings")
+    .select("id")
+    .limit(1)
+    .maybeSingle();
+
+  if (readError) {
+    showStatus("Could not check settings: " + readError.message, true);
+    return;
+  }
+
+  const query = existing?.id
+    ? db.from("site_settings").update(settings).eq("id", existing.id)
+    : db.from("site_settings").insert(settings);
+
+  const { error } = await query;
+
+  if (error) {
+    showStatus("Could not save settings: " + error.message, true);
+    return;
+  }
+
+  showStatus("Website settings saved.");
+}
+
+/* =========================
+   DASHBOARD STATISTICS
+========================= */
+
+async function updateStats() {
+  const [projectsResult, reviewsResult, conversationsResult] =
+    await Promise.all([
+      db.from("projects").select("id,published"),
+      db.from("reviews").select("id"),
+      db.from("hex_conversations").select("id")
+    ]);
+
+  if (!projectsResult.error) {
+    const rows = projectsResult.data || [];
+    document.getElementById("statProjects").textContent = rows.length;
+    document.getElementById("statPublished").textContent =
+      rows.filter(row => row.published).length;
+  }
+
+  if (!reviewsResult.error) {
+    document.getElementById("statReviews").textContent =
+      (reviewsResult.data || []).length;
+  }
+
+  if (!conversationsResult.error) {
+    document.getElementById("statConversations").textContent =
+      (conversationsResult.data || []).length;
+  }
+}
+
+/* =========================
+   HELPERS
+========================= */
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, character => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  })[character]);
+}
+
+checkSession();
 </script>
+
 </body>
 </html>
