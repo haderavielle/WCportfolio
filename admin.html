@@ -1366,7 +1366,39 @@ async function deleteKnowledge(id) {
    HEX INBOX
 ========================= */
 
+async function diagnoseHexInbox() {
+  const output = document.getElementById("hexDiagnosticOutput");
 
+  output.textContent = "Checking admin session and inbox access...";
+
+  const { data: { user }, error: authError } =
+    await db.auth.getUser();
+
+  const { data: conversations, error: convError } = await db
+    .from("hex_conversations")
+    .select("id,last_message_at")
+    .order("last_message_at", { ascending: false })
+    .limit(10);
+
+  const { data: messages, error: msgError } = await db
+    .from("hex_messages")
+    .select("conversation_id,role,content,created_at")
+    .eq(
+      "conversation_id",
+      "27bb5594-f4f3-40b9-8651-40c4d49ce0ef"
+    )
+    .order("created_at", { ascending: true });
+
+  output.textContent = JSON.stringify({
+    signed_in: !!user,
+    auth_error: authError?.message || null,
+    conversation_count: conversations?.length ?? null,
+    conversation_error: convError?.message || null,
+    test_message_count: messages?.length ?? null,
+    message_error: msgError?.message || null
+  }, null, 2);
+}
+  
 async function loadHexConversations() {
   const list = document.getElementById("hexConversationList");
   list.innerHTML = '<p class="small">Loading conversations...</p>';
