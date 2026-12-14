@@ -79,8 +79,7 @@ const shimmerObserver = new IntersectionObserver((entries) => {
 container.querySelectorAll(".project").forEach(card => {
   shimmerObserver.observe(card);
 });
-    
-    });
+  
   }
 
   // PROJECT DETAILS
