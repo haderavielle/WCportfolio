@@ -1592,3 +1592,73 @@ body::before {
     animation: none !important;
   }
 }
+
+
+/* =========================================
+   FIXED GOLD LIGHT — VISIBLE ON SECTIONS
+========================================= */
+
+/* Disable the old hidden effect */
+body::before {
+  display: none !important;
+}
+
+/* Put the moving light above section backgrounds */
+section:not(.hero) {
+  position: relative;
+  isolation: isolate;
+}
+
+section:not(.hero)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      ellipse at 18% 35%,
+      rgba(196, 145, 61, .19),
+      transparent 42%
+    ),
+    radial-gradient(
+      ellipse at 82% 68%,
+      rgba(157, 111, 43, .15),
+      transparent 44%
+    ),
+    radial-gradient(
+      ellipse at 52% 8%,
+      rgba(230, 190, 112, .10),
+      transparent 38%
+    );
+
+  background-size: 180% 180%;
+  animation: sectionGoldFlow 18s ease-in-out infinite alternate;
+}
+
+/* Keep section content above the lighting */
+section:not(.hero) > .container {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes sectionGoldFlow {
+  0% {
+    background-position: 0% 35%;
+  }
+
+  50% {
+    background-position: 100% 65%;
+  }
+
+  100% {
+    background-position: 15% 90%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  section:not(.hero)::before {
+    animation: none !important;
+  }
+}
