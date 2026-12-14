@@ -1739,55 +1739,39 @@ section.curtain-reveal.is-visible {
   }
 }
 
-/* GOLD LIGHT SWEEP ON PROJECT CARDS */
+/* GOLD SHIMMER SWEEP */
 
 .project {
   position: relative;
   overflow: hidden;
 }
 
-.project::after {
-  content: "";
+.project-shimmer {
   position: absolute;
-  top: -60%;
-  left: -100%;
-  width: 55%;
-  height: 220%;
-  z-index: 10;
+  top: -50%;
+  left: -45%;
+  width: 40%;
+  height: 200%;
+  z-index: 20;
   pointer-events: none;
-  opacity: 0;
 
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(255, 225, 165, 0.55),
-    rgba(255, 245, 215, 0.2),
+    rgba(255, 225, 165, 0.75),
+    rgba(255, 255, 235, 0.35),
     transparent
   );
 
-  transform: rotate(25deg);
+  transform: translateX(0) rotate(25deg);
+  animation: projectGoldSweep 1s ease-out forwards;
 }
 
-.project.shimmer-in::after {
-  animation: goldCardSweep 1.5s ease-in-out forwards;
-}
-
-@keyframes goldCardSweep {
-  0% {
-    left: -100%;
-    opacity: 0;
+@keyframes projectGoldSweep {
+  from {
+    transform: translateX(0) rotate(25deg);
   }
-  15% {
-    opacity: 1;
-  }
-  100% {
-    left: 150%;
-    opacity: 0;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .project.shimmer-in::after {
-    animation: none;
+  to {
+    transform: translateX(450%) rotate(25deg);
   }
 }
