@@ -2011,7 +2011,7 @@ input[type="submit"] {
   border-radius: 999px !important;
   background: #101010;
   color: #e4c47e;
-  font-size: 17px;
+  font-size: 17px !important;
   font-weight: 600;
   white-space: nowrap;
 }
@@ -2026,7 +2026,7 @@ input[type="submit"] {
 }
 
 #contact .contact-link span {
-  font-size: 1317px;
+  font-size: 17px !important;
   font-weight: 600;
 }
 
