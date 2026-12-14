@@ -1738,3 +1738,54 @@ section.curtain-reveal.is-visible {
     display: none;
   }
 }
+
+/* GOLD LIGHT SWEEP ON PROJECT CARDS */
+
+.project {
+  position: relative;
+  overflow: hidden;
+}
+
+.project::after {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -80%;
+  width: 45%;
+  height: 200%;
+  pointer-events: none;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 220, 150, 0.28),
+    transparent
+  );
+
+  transform: rotate(25deg);
+  opacity: 0;
+}
+
+.project.shimmer-in::after {
+  animation: goldCardSweep 1.3s ease-in-out forwards;
+}
+
+@keyframes goldCardSweep {
+  0% {
+    left: -80%;
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    left: 140%;
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project.shimmer-in::after {
+    animation: none;
+  }
+}
