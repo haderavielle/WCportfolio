@@ -460,5 +460,33 @@ if (backToTop) {
 })();
 </script>
  
+<script>
+(() => {
+  const sections = document.querySelectorAll(
+    "section:not(.hero)"
+  );
+
+  if (!("IntersectionObserver" in window)) {
+    sections.forEach(section =>
+      section.classList.add("is-visible")
+    );
+    return;
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.02 });
+
+  sections.forEach(section => {
+    section.classList.add("curtain-reveal");
+    observer.observe(section);
+  });
+})();
+      </script>
  
 </body>                                                                                                                         
