@@ -52,8 +52,34 @@
       </article>
     `).join("");
 
-    container.querySelectorAll(".project").forEach((card, i) => {
-      card.addEventListener("click", () => openLiveProject(data[i]));
+     container.querySelectorAll(".project").forEach((card, i) => {
+  card.addEventListener("click", () => openLiveProject(data[i]));
+});
+
+const shimmerObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+
+    const card = entry.target;
+    const shine = document.createElement("span");
+
+    shine.className = "project-shimmer";
+    card.appendChild(shine);
+
+    shine.addEventListener("animationend", () => {
+      shine.remove();
+    });
+
+    shimmerObserver.unobserve(card);
+  });
+}, {
+  threshold: 0.2
+});
+
+container.querySelectorAll(".project").forEach(card => {
+  shimmerObserver.observe(card);
+});
+    
     });
   }
 
