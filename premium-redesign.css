@@ -1994,37 +1994,39 @@ input[type="submit"] {
 /* COMPACT BLACK & GOLD CONTACT ICONS */
 #contact .contact-links {
   display: grid !important;
-  grid-template-columns: repeat(2, max-content);
-  justify-content: center !important;
-  justify-items: center;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   gap: 12px;
   width: 100% !important;
+  max-width: 360px;
   margin: 0 auto !important;
 }
 
 #contact .contact-link {
-  display: inline-flex;
+  box-sizing: border-box;
+  display: flex !important;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  padding: 13px 22px;
+  gap: 9px;
+  width: 100% !important;
+  min-height: 52px;
+  padding: 10px 12px;
   border-radius: 999px !important;
   background: #101010;
   color: #e4c47e;
-  font-size: 17px !important;
+  font-size: clamp(12px, 3.5vw, 16px) !important;
   font-weight: 600;
   white-space: nowrap;
 }
 
 #contact .contact-icon {
-  width: 20px !important;
-  height: 20px !important;
+  width: 19px !important;
+  height: 19px !important;
+  flex: 0 0 19px;
   object-fit: contain;
-  flex: 0 0 20px;
 }
 
 #contact .contact-link span {
-  font-size: 17px !important;
+  font-size: inherit !important;
   font-weight: 600;
 }
 
@@ -2040,9 +2042,12 @@ input[type="submit"] {
   }
 
   #contact .contact-link {
-    padding: 12px 15px;
+    min-height: 48px;
+    padding: 9px 8px;
+    font-size: clamp(11px, 3.2vw, 14px) !important;
   }
 }
+
 
 /* FORCE CENTER CONTACT BUTTON GROUP */
 #contact .contact-grid > div:last-child {
