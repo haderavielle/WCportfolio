@@ -56,21 +56,38 @@
   card.addEventListener("click", () => openLiveProject(data[i]));
 });
 
-const shimmerObserver = new IntersectionObserver((entries) => {
+const shimmerTimers = new WeakMap();
+
+function playProjectShimmer(card) {
+  card.querySelector(".project-shimmer")?.remove();
+
+  const shine = document.createElement("span");
+  shine.className = "project-shimmer";
+  card.appendChild(shine);
+
+  shine.addEventListener("animationend", () => {
+    shine.remove();
+  });
+}
+
+const shimmerObserver = new IntersectionObserver(entries => {
   entries.forEach(entry => {
-    if (!entry.isIntersecting) return;
-
     const card = entry.target;
-    const shine = document.createElement("span");
 
-    shine.className = "project-shimmer";
-    card.appendChild(shine);
+    if (entry.isIntersecting) {
+      if (!shimmerTimers.has(card)) {
+        playProjectShimmer(card);
 
-    shine.addEventListener("animationend", () => {
-      shine.remove();
-    });
+        const timer = setInterval(() => {
+          playProjectShimmer(card);
+        }, 4000);
 
-    shimmerObserver.unobserve(card);
+        shimmerTimers.set(card, timer);
+      }
+    } else {
+      clearInterval(shimmerTimers.get(card));
+      shimmerTimers.delete(card);
+    }
   });
 }, {
   threshold: 0.2
