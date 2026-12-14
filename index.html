@@ -461,12 +461,8 @@ if (backToTop) {
 </script>
  
 <script>
-(() => {
-  const sections = document.querySelectorAll(
-    "section:not(.hero)"
-  );
-
-  if (!("IntersectionObserver" in window)) {
+  
+  const (!("IntersectionObserver" in window)) {
     sections.forEach(section =>
       section.classList.add("is-visible")
     );
