@@ -138,10 +138,11 @@ container.querySelectorAll(".project").forEach(card => {
     list.innerHTML = data.length
       ? data.map(r => `
           <div class="review-item">
-            <strong>${escapeHTML(r.customer_name)}</strong>
-            <div class="stars">${"★".repeat(r.rating)}</div>
-            <p>${escapeHTML(r.feedback)}</p>
-          </div>
+  <strong>${escapeHTML(r.customer_name)}</strong>
+  <div class="stars">${"★".repeat(r.rating)}</div>
+  <p>${escapeHTML(r.feedback)}</p>
+  <p class="small">${r.created_at ? new Date(r.created_at).toLocaleDateString() : ""}</p>
+</div>
         `).join("")
       : '<p class="note">No approved reviews yet.</p>';
   }
