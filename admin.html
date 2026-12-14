@@ -832,6 +832,24 @@ let projectsCache = [];
 let knowledgeCache = [];
 let selectedConversationId = null;
 
+  function getHexReadConversations() {
+  try {
+    return JSON.parse(localStorage.getItem("hexReadConversations") || "[]");
+  } catch {
+    return [];
+  }
+}
+
+function markHexConversationRead(id) {
+  const read = getHexReadConversations();
+  const key = String(id);
+
+  if (!read.includes(key)) {
+    read.push(key);
+    localStorage.setItem("hexReadConversations", JSON.stringify(read));
+  }
+}
+
 const pageInfo = {
   overview: ["Dashboard Overview", "Your portfolio at a glance"],
   projectsView: ["Projects", "Manage your portfolio projects"],
