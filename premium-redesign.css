@@ -1655,3 +1655,34 @@ section:not(.hero) > .container {
     animation: none !important;
   }
 }
+
+/* =========================================
+   CURTAIN SECTION REVEAL
+========================================= */
+
+@supports (animation-timeline: view()) {
+  section:not(.hero) > .container {
+    animation: curtainOpen linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 40%;
+  }
+
+  @keyframes curtainOpen {
+    from {
+      clip-path: inset(0 0 100% 0);
+      opacity: 0.35;
+    }
+
+    to {
+      clip-path: inset(0 0 0 0);
+      opacity: 1;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  section:not(.hero) > .container {
+    animation: none !important;
+    clip-path: none !important;
+  }
+}
