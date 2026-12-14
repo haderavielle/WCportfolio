@@ -1404,8 +1404,9 @@ async function loadHexConversations() {
   list.innerHTML = '<p class="small">Loading conversations...</p>';
 
   const { data, error } = await db
-    .from("hex_conversations")
-    .select("*");
+  .from("hex_conversations")
+  .select("*")
+  .order("last_message_at", { ascending: false });
 
   if (error) {
     list.innerHTML = '<div class="empty-note">Could not load conversations.</div>';
