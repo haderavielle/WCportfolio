@@ -1538,30 +1538,57 @@ html {
 
 
 /* =========================================
-   ANIMATED LIQUID GOLD BACKGROUND
+   VISIBLE LIQUID GOLD ATMOSPHERE
 ========================================= */
 
 body {
-  background-size: 180% 180%, 180% 180%, auto;
-  animation: liquidGoldDrift 22s ease-in-out infinite alternate;
+  isolation: isolate;
 }
 
-@keyframes liquidGoldDrift {
+body::before {
+  content: "";
+  position: fixed;
+  inset: -20%;
+  z-index: -1;
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      ellipse at 20% 30%,
+      rgba(190, 140, 55, .22),
+      transparent 35%
+    ),
+    radial-gradient(
+      ellipse at 80% 65%,
+      rgba(150, 105, 35, .18),
+      transparent 38%
+    ),
+    radial-gradient(
+      ellipse at 55% 10%,
+      rgba(220, 180, 100, .12),
+      transparent 30%
+    );
+
+  filter: blur(45px);
+  animation: liquidGoldFlow 14s ease-in-out infinite alternate;
+}
+
+@keyframes liquidGoldFlow {
   0% {
-    background-position: 0% 0%, 100% 45%, center;
+    transform: translate3d(-5%, -3%, 0) scale(1);
   }
 
   50% {
-    background-position: 45% 35%, 65% 65%, center;
+    transform: translate3d(4%, 3%, 0) scale(1.12);
   }
 
   100% {
-    background-position: 100% 20%, 0% 80%, center;
+    transform: translate3d(-2%, 6%, 0) scale(1.05);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  body {
+  body::before {
     animation: none !important;
   }
 }
