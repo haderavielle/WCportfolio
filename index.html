@@ -505,11 +505,16 @@ if (backToTop) {
 <script>
 document.querySelectorAll(".project").forEach(card => {
   card.addEventListener("pointerdown", () => {
-    card.classList.remove("shimmer-in");
+    card.querySelector(".project-shimmer")?.remove();
 
-    void card.offsetWidth;
+    const shine = document.createElement("span");
+    shine.className = "project-shimmer";
 
-    card.classList.add("shimmer-in");
+    card.appendChild(shine);
+
+    shine.addEventListener("animationend", () => {
+      shine.remove();
+    });
   });
 });
 </script>
