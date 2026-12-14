@@ -503,28 +503,15 @@ if (backToTop) {
 </script>
 
 <script>
-(() => {
-  const cards = document.querySelectorAll(".project");
+document.querySelectorAll(".project").forEach(card => {
+  card.addEventListener("pointerdown", () => {
+    card.classList.remove("shimmer-in");
 
-  if (!("IntersectionObserver" in window)) {
-    cards.forEach(card => card.classList.add("shimmer-in"));
-    return;
-  }
+    void card.offsetWidth;
 
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("shimmer-in");
-        console.log("GOLD SHIMMER TRIGGERED");
-        observer.unobserve(entry.target);
-      }
-    });
-  }, {
-    threshold: 0.25
+    card.classList.add("shimmer-in");
   });
-
-  cards.forEach(card => observer.observe(card));
-})();
+});
 </script>
  
 </body>                                                                                                                         
