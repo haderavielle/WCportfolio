@@ -761,6 +761,20 @@ button.action{
             <button class="action secondary" onclick="loadHexConversations()">↻ Refresh</button>
           </div>
           <p id="hexConversationCount" class="small">Loading conversations...</p>
+          <button class="action gold-btn" onclick="diagnoseHexInbox()">
+  Check Inbox Access
+</button>
+
+<pre id="hexDiagnosticOutput" style="
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  background:#101010;
+  color:#d5b36a;
+  padding:14px;
+  border-radius:10px;
+  margin-top:12px;
+  font-size:12px;
+"></pre>
           <div id="hexConversationList"></div>
         </div>
 
