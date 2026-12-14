@@ -1379,7 +1379,7 @@ async function loadHexConversations() {
   }
 
   list.innerHTML = conversations.map(conversation => `
-    <div class="hex-conversation ${String(selectedConversationId) === String(conversation.id) ? "active" : ""}">
+    <div class="hex-conversation ${String(selectedConversationId) === String(conversation.id) ? "active" : ""} ${getHexReadConversations().includes(String(conversation.id)) ? "" : "unread"}">
       <strong>${escapeHTML(conversation.visitor_name || conversation.name || "Website visitor")}</strong>
       <p class="small">${escapeHTML(conversation.visitor_email || conversation.email || "")}</p>
       <button class="action gold-btn" onclick="selectHexConversation('${conversation.id}')">Read Conversation</button>
