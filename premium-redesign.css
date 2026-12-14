@@ -2070,3 +2070,52 @@ input[type="submit"] {
 #contact .contact-link {
   justify-self: center !important;
 }
+
+
+/* FINAL CONTACT BUTTON SIZE FIX */
+#contact .contact-links {
+  display: grid !important;
+  grid-template-columns: repeat(2, 145px) !important;
+  justify-content: center !important;
+  justify-items: stretch !important;
+  gap: 12px !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 auto !important;
+}
+
+#contact .contact-link {
+  box-sizing: border-box !important;
+  width: 145px !important;
+  height: 50px !important;
+  min-height: 50px !important;
+  padding: 8px 10px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  font-size: clamp(11px, 3vw, 14px) !important;
+  white-space: nowrap !important;
+}
+
+#contact .contact-link span {
+  font-size: inherit !important;
+  line-height: 1 !important;
+}
+
+#contact .contact-icon {
+  width: 18px !important;
+  height: 18px !important;
+  flex: 0 0 18px !important;
+}
+
+@media (max-width: 380px) {
+  #contact .contact-links {
+    grid-template-columns: repeat(2,  minmax(0, 135px)) !important;
+  }
+
+  #contact .contact-link {
+    width: 100% !important;
+    font-size: 11px !important;
+  }
+}
