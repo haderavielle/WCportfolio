@@ -61,6 +61,11 @@ const shimmerTimers = new WeakMap();
 function playProjectShimmer(card) {
   card.querySelector(".project-shimmer")?.remove();
 
+  // Force the browser to register the removal before restarting.
+  void card.offsetWidth;
+
+  const shine = document.createElement("span");
+    
   const shine = document.createElement("span");
   shine.className = "project-shimmer";
   card.appendChild(shine);
