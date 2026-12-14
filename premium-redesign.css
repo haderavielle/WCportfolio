@@ -1749,37 +1749,39 @@ section.curtain-reveal.is-visible {
 .project::after {
   content: "";
   position: absolute;
-  top: -50%;
-  left: -80%;
-  width: 45%;
-  height: 200%;
+  top: -60%;
+  left: -100%;
+  width: 55%;
+  height: 220%;
+  z-index: 10;
   pointer-events: none;
+  opacity: 0;
 
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(255, 220, 150, 0.28),
+    rgba(255, 225, 165, 0.55),
+    rgba(255, 245, 215, 0.2),
     transparent
   );
 
   transform: rotate(25deg);
-  opacity: 0;
 }
 
 .project.shimmer-in::after {
-  animation: goldCardSweep 1.3s ease-in-out forwards;
+  animation: goldCardSweep 1.5s ease-in-out forwards;
 }
 
 @keyframes goldCardSweep {
   0% {
-    left: -80%;
+    left: -100%;
     opacity: 0;
   }
-  20% {
+  15% {
     opacity: 1;
   }
   100% {
-    left: 140%;
+    left: 150%;
     opacity: 0;
   }
 }
