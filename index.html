@@ -254,11 +254,15 @@ padding: 25px;
 </section>  <section id="portfolio">  
  <div class="container">  
   <div class="section-head"><div class="eyebrow">Selected work</div><h2>My Portfolio</h2><p class="section-intro">A closer look at the websites I've created. Select a project to explore its details and features.</p></div>  
+  <div class="project-carousel">
+  <button class="project-arrow prev" type="button" aria-label="Previous projects" onclick="document.querySelector('.projects').scrollBy({left:-350,behavior:'smooth'})">‹</button>
   <div class="projects">  
    <article class="project" onclick="openProject(0)"><div class="project-image"><div><span>HR.</span><small>AUTHOR PORTFOLIO</small></div></div><div class="project-info"><h3>Author Portfolio</h3><p>A personal author website showcasing writing, identity, and creative work.</p><span class="view">VIEW PROJECT ↗</span></div></article>  
    <article class="project" onclick="openProject(1)"><div class="project-image"><div><span>PROJECT 02</span><small>YOUR NEXT SHOWCASE</small></div></div><div class="project-info"><h3>Project Showcase</h3><p>Replace this sample with details of another website you've created.</p><span class="view">VIEW PROJECT ↗</span></div></article>  
    <article class="project" onclick="openProject(2)"><div class="project-image"><div><span>PROJECT 03</span><small>YOUR NEXT SHOWCASE</small></div></div><div class="project-info"><h3>Creative Website</h3><p>Add another project here and let visitors discover what makes it special.</p><span class="view">VIEW PROJECT ↗</span></div></article>  
-  </div>  
+  </div> 
+     <button class="project-arrow next" type="button" aria-label="Next projects" onclick="document.querySelector('.projects').scrollBy({left:350,behavior:'smooth'})">›</button>
+  </div>
   <p class="note">These are starter portfolio entries. We'll replace the samples with your real projects.</p>  
  </div>  
 </section>  <section id="services">  
