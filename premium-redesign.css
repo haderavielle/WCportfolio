@@ -1535,3 +1535,33 @@ html {
     transition: none;
   }
 }
+
+
+/* =========================================
+   ANIMATED LIQUID GOLD BACKGROUND
+========================================= */
+
+body {
+  background-size: 180% 180%, 180% 180%, auto;
+  animation: liquidGoldDrift 22s ease-in-out infinite alternate;
+}
+
+@keyframes liquidGoldDrift {
+  0% {
+    background-position: 0% 0%, 100% 45%, center;
+  }
+
+  50% {
+    background-position: 45% 35%, 65% 65%, center;
+  }
+
+  100% {
+    background-position: 100% 20%, 0% 80%, center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body {
+    animation: none !important;
+  }
+}
