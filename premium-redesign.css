@@ -1970,12 +1970,22 @@ section.curtain-reveal.is-visible {
   }
 }
 
-/* CONSISTENT ROUNDED BUTTONS */
+/* GLOBAL ROUNDED BUTTON STYLE */
 
 button,
+button.menu,
+button.close,
+.review-form button.submit,
+.rating button,
 .btn,
 a.button,
 input[type="button"],
 input[type="submit"] {
   border-radius: 14px !important;
+}
+
+/* Keep circular navigation controls circular */
+.project-arrow,
+#back-to-top {
+  border-radius: 50% !important;
 }
