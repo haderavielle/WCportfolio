@@ -1748,6 +1748,7 @@ section.curtain-reveal.is-visible {
 
 .project-shimmer {
   position: absolute;
+  display: block;
   top: -50%;
   left: -45%;
   width: 40%;
