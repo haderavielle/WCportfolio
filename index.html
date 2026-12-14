@@ -501,5 +501,29 @@ if (backToTop) {
   });
 })();
 </script>
+
+<script>
+(() => {
+  const cards = document.querySelectorAll(".project");
+
+  if (!("IntersectionObserver" in window)) {
+    cards.forEach(card => card.classList.add("shimmer-in"));
+    return;
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("shimmer-in");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: 0.25
+  });
+
+  cards.forEach(card => observer.observe(card));
+})();
+</script>
  
 </body>                                                                                                                         
