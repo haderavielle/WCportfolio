@@ -1392,7 +1392,6 @@ async function loadHexConversations() {
 async function selectHexConversation(id) {
   selectedConversationId = id;
   markHexConversationRead(id);
-  await loadHexConversations();
   
   document.getElementById("hexSelectedConversation").textContent =
     "Selected conversation: " + id;
