@@ -2043,3 +2043,25 @@ input[type="submit"] {
     padding: 12px 15px;
   }
 }
+
+/* FORCE CENTER CONTACT BUTTON GROUP */
+#contact .contact-grid > div:last-child {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  text-align: center !important;
+  width: 100% !important;
+}
+
+#contact .contact-links {
+  display: grid !important;
+  grid-template-columns: repeat(2, max-content) !important;
+  justify-content: center !important;
+  justify-items: center !important;
+  width: 100% !important;
+  margin: 0 auto !important;
+}
+
+#contact .contact-link {
+  justify-self: center !important;
+}
