@@ -1995,53 +1995,54 @@ input[type="submit"] {
 #contact .contact-links {
   display: grid;
   grid-template-columns: repeat(2, max-content);
+  gap: 12px;
   width: fit-content;
   max-width: 100%;
-  gap: 8px;
 }
 
 #contact .contact-link {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  width: fit-content;
+  justify-content: center;
+  gap: 10px;
+  width: auto;
   min-height: 0;
-  padding: 8px 11px;
+  padding: 13px 22px;
   border-radius: 999px !important;
   background: #101010;
   color: #e4c47e;
-  font-size: 11px;
-  line-height: 1;
+  font-size: 13px;
+  font-weight: 600;
   white-space: nowrap;
 }
 
 #contact .contact-icon {
   display: block;
-  width: 15px !important;
-  height: 15px !important;
-  max-width: 15px !important;
+  width: 20px !important;
+  height: 20px !important;
+  max-width: 20px !important;
   object-fit: contain;
-  flex: 0 0 15px;
+  flex: 0 0 20px;
 }
 
 #contact .contact-link span {
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 600;
-  line-height: 1;
 }
 
 #contact .contact-link:hover {
   border-color: #c9a45d;
   background: #1c1811;
-  transform: translateY(-2px);
+  transform: translateY(-3px);
 }
 
 @media (max-width: 480px) {
   #contact .contact-links {
-    gap: 7px;
+    grid-template-columns: repeat(2, max-content);
+    gap: 9px;
   }
 
   #contact .contact-link {
-    padding: 8px 10px;
+    padding: 12px 15px;
   }
 }
