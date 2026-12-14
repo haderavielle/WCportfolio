@@ -327,6 +327,23 @@ button.action{
   gap:10px;
   flex-wrap:wrap;
 }
+
+  #hexConversationList{
+  display:flex;
+  gap:12px;
+  overflow-x:auto;
+  padding:8px 2px 14px;
+  scroll-snap-type:x mandatory;
+  -webkit-overflow-scrolling:touch;
+}
+
+#hexConversationList .hex-conversation{
+  flex:0 0 270px;
+  min-width:270px;
+  margin:0;
+  scroll-snap-align:start;
+}
+  
 .hex-conversation{
   position:relative;
   background:#202020;
