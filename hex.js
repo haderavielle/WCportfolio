@@ -532,6 +532,7 @@
 
     if (/^(hello hex|hi hex|hey hex)[!. ]*$/.test(text)) {
       return {
+        key: "greeting",
         reply: "Hiii! You called? I'm always happy to see you!",
         mascot: "wave"
       };
@@ -542,6 +543,7 @@
       text.includes("who made you")
     ) {
       return {
+        key: "creator",
         reply: "I was created for Hade Ravielle's portfolio. He's the creative mind behind this little corner of the internet!",
         mascot: "heart"
       };
@@ -552,6 +554,7 @@
       text.includes("tell me a secret")
     ) {
       return {
+        key: "secret",
         reply: "Here's a tiny secret: you're one of the few visitors who discovered my hidden reactions. Keep exploring!",
         mascot: "kiss"
       };
@@ -562,6 +565,7 @@
       text.includes("are you friends with hade")
     ) {
       return {
+        key: "hade",
         reply: "I'm Hade's digital assistant! My job is to help visitors discover his work.",
         mascot: "celebrate"
       };
@@ -572,6 +576,7 @@
       text.includes("show me a dance")
     ) {
       return {
+        key: "dance",
         reply: "I don't have a dance animation yet, but here's my happiest reaction!",
         mascot: "celebrate"
       };
@@ -600,22 +605,13 @@
 
     $("hex-input").value = "";
 
+    const sendButton = $("hex-form").querySelector(
+      'button[type="submit"]'
+    );
+
+    sendButton.disabled = true;
+
     const egg = getEasterEgg(message);
-
-    if (egg) {
-      setTimeout(() => {
-        addMessage(egg.reply, "assistant");
-        setMascot(egg.mascot);
-        saveMessages();
-
-        busy = false;
-        $("hex-form").querySelector('button[type="submit"]').disabled = false;
-        $("hex-input").focus();
-      }, 650);
-
-      $("hex-form").querySelector('button[type="submit"]').disabled = true;
-      return;
-    }
 
     const typing = document.createElement("div");
     typing.className = "hex-typing";
@@ -623,19 +619,25 @@
 
     $("hex-messages").appendChild(typing);
 
-    const sendButton = $("hex-form").querySelector(
-      'button[type="submit"]'
-    );
-
-    sendButton.disabled = true;
-
     try {
-      const data = await invokeFunction({
-        action: "message",
-        conversation_id: conversationId,
-        session_token: sessionToken,
-        message
-      });
+      let data;
+
+      if (egg) {
+        data = await invokeFunction({
+          action: "easter_egg",
+          conversation_id: conversationId,
+          session_token: sessionToken,
+          message,
+          egg_key: egg.key
+        });
+      } else {
+        data = await invokeFunction({
+          action: "message",
+          conversation_id: conversationId,
+          session_token: sessionToken,
+          message
+        });
+      }
 
       typing.remove();
 
@@ -644,13 +646,15 @@
         "assistant"
       );
 
-      setMascot("celebrate");
+      setMascot(egg ? egg.mascot : "celebrate");
       saveMessages();
+
     } catch (error) {
       typing.remove();
 
       showError(error.message || "Message could not be sent.");
       setMascot("crying");
+
     } finally {
       busy = false;
       sendButton.disabled = false;
@@ -736,4 +740,4 @@
   startWelcome();
 
 })();
-        
+      
