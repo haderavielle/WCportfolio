@@ -1989,3 +1989,38 @@ input[type="submit"] {
 #back-to-top {
   border-radius: 50% !important;
 }
+
+
+/* BLACK & GOLD CONTACT SOCIAL ICONS */
+#contact .contact-link {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 64px;
+  border: 1px solid rgba(201, 164, 93, 0.35);
+  border-radius: 18px !important;
+  background: linear-gradient(145deg, #151515, #090909);
+  color: #e4c47e;
+  text-decoration: none;
+}
+
+#contact .contact-icon {
+  width: 25px;
+  height: 25px;
+  object-fit: contain;
+  flex-shrink: 0;
+  filter: drop-shadow(0 0 5px rgba(201, 164, 93, 0.2));
+}
+
+#contact .contact-link span {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+#contact .contact-link:hover {
+  border-color: #c9a45d;
+  background: linear-gradient(145deg, #211b10, #101010);
+  box-shadow: 0 8px 25px rgba(201, 164, 93, 0.12);
+  transform: translateY(-4px);
+}
